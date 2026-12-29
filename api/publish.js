@@ -1,28 +1,34 @@
+async function hashPass(value) {
+  const data = new TextEncoder().encode(`${value}:f4h_v1`);
+  const digest = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+function getCookie(cookieHeader, name) {
+  const parts = (cookieHeader || '').split(';');
+  for (const part of parts) {
+    const [k, ...v] = part.trim().split('=');
+    if (k === name) return v.join('=');
+  }
+  return '';
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  // Ověření hesla stejného jako v middleware.js
   const expectedPass = process.env.ADMIN_PASSWORD;
   if (!expectedPass) {
     return res.status(500).json({ error: 'Chybí ADMIN_PASSWORD na Vercelu.' });
   }
 
-  const auth = req.headers.authorization || '';
-  if (!auth.startsWith('Basic ')) {
-    return res.status(401).json({ error: 'Neautorizováno.' });
-  }
-
-  try {
-    const decoded = Buffer.from(auth.slice(6), 'base64').toString('utf8');
-    const idx = decoded.indexOf(':');
-    const pass = idx >= 0 ? decoded.slice(idx + 1) : '';
-    if (pass !== expectedPass) {
-      return res.status(401).json({ error: 'Neplatné heslo.' });
-    }
-  } catch {
-    return res.status(401).json({ error: 'Neplatná autorizace.' });
+  const expectedToken = await hashPass(expectedPass);
+  const actualToken = getCookie(req.headers.cookie, 'f4h_auth');
+  if (!actualToken || actualToken !== expectedToken) {
+    return res.status(401).json({ error: 'Přihlášení vypršelo — obnov stránku a přihlas se znovu.' });
   }
 
   const token = process.env.GITHUB_TOKEN;
@@ -30,10 +36,12 @@ export default async function handler(req, res) {
   const branch = process.env.GITHUB_BRANCH || 'main';
 
   if (!token || !repo) {
-    return res.status(500).json({ error: 'Chybí GITHUB_TOKEN nebo GITHUB_REPO na Vercelu.' });
+    return res.status(500).json({
+      error: `Chybí na Vercelu: ${!token ? 'GITHUB_TOKEN ' : ''}${!repo ? 'GITHUB_REPO' : ''}`.trim(),
+    });
   }
 
-  const state = req.body;
+  const state = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body;
   if (!state || typeof state !== 'object') {
     return res.status(400).json({ error: 'Neplatná data.' });
   }
@@ -68,11 +76,11 @@ export default async function handler(req, res) {
 
     if (!putRes.ok) {
       const errText = await putRes.text();
-      return res.status(putRes.status).json({ error: 'Chyba GitHub API', details: errText });
+      return res.status(putRes.status).json({ error: `Chyba GitHub API (${putRes.status})`, details: errText });
     }
 
     return res.status(200).json({ ok: true });
-  } catch (err) {
+  } catch {
     return res.status(500).json({ error: 'Serverová chyba při ukládání na GitHub.' });
   }
 }

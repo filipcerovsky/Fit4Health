@@ -98,7 +98,7 @@
       </nav>
       <div class="side-footer">
         <a href="/" target="_blank" rel="noopener" class="btn"><i data-lucide="external-link"></i><span>Náhled webu</span></a>
-        <button type="button" class="btn btn-danger" id="logoutBtn"><i data-lucide="log-out"></i><span>Zpět na web</span></button>
+        <button type="button" class="btn btn-danger" id="logoutBtn"><i data-lucide="log-out"></i><span>Odhlásit se</span></button>
       </div>
     </aside>
 
@@ -155,7 +155,7 @@
           <div class="card-head"><h3>Stav zabezpečení a integrací</h3></div>
           <ul class="status-list">
             <li><span class="dot-ok"></span><span><strong>Formspree formulář:</strong> <code>https://formspree.io/f/xpprbezo</code></span></li>
-            <li><span class="dot-ok"></span><span><strong>Přihlášení /admin:</strong> HTTP Basic Auth přes <code>middleware.js</code> (bez hesla se zdroják nenačte)</span></li>
+            <li><span class="dot-ok"></span><span><strong>Přihlášení /admin:</strong> Login page + HttpOnly cookie přes <code>middleware.js</code> a <code>/api/login</code> (bez hesla se zdroják nenačte)</span></li>
             <li><span class="dot-ok"></span><span><strong>GitHub publikování:</strong> Serverový endpoint <code>POST /api/publish</code></span></li>
           </ul>
           <div class="actions" style="margin-top:1.2rem;">
@@ -408,7 +408,8 @@
       }
     }
 
-    $("#logoutBtn").addEventListener("click", () => {
+    $("#logoutBtn").addEventListener("click", async () => {
+      await fetch("/api/logout", { method: "POST" }).catch(() => {});
       sessionStorage.clear();
       window.location.href = "/";
     });
