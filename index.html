@@ -1,0 +1,4173 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Adéla Čeřovská — Osobní trenérka, masáže &amp; výživa | Prostějov</title>
+  <meta name="description" content="Osobní fitness trénink, relaxační a regenerační masáže a výživové poradenství v Prostějově. Klidný, individuální přístup k síle i regeneraci těla." />
+  <meta name="theme-color" content="#0C0B0A" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:title" content="Adéla Čeřovská — Fitness, Masáže &amp; Výživa | Prostějov" />
+  <meta property="og:description" content="Síla, klid a vědomá péče o vaše tělo. Individuální trénink, masáže a výživové poradenství v Prostějově." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C0B0A'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23D4AF7A' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='26' fill='%23D4AF7A'%3EA%C4%8C%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script id="ld-json" type="application/ld+json">{}</script>
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ac-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS — DARK (default) & LIGHT
+       ===================================================================== */
+    :root {
+      --bg: #0C0B0A;
+      --bg-elevated: #141210;
+      --bg-massage: #17110D;
+      --surface: rgba(28, 24, 21, 0.72);
+      --surface-solid: #1C1815;
+      --border: rgba(218, 195, 162, 0.14);
+      --border-strong: rgba(218, 195, 162, 0.30);
+      --text: #F5F0E8;
+      --text-muted: #AFA598;
+      --text-soft: #7E756A;
+      --accent: #D4AF7A;
+      --accent-hover: #E5C697;
+      --accent-2: #7B9682;
+      --accent-warm: #C27E5D;
+      --accent-ink: #0C0B0A;
+      --hero-scrim: linear-gradient(180deg, rgba(12,11,10,0.72) 0%, rgba(12,11,10,0.44) 40%, rgba(12,11,10,0.88) 100%);
+      --map-filter: grayscale(0.88) invert(0.92) contrast(0.92) sepia(0.18) brightness(0.82);
+      --shadow-soft: 0 24px 64px rgba(0, 0, 0, 0.42);
+      --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.28);
+
+      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --container: min(1240px, 100% - 2 * clamp(1.25rem, 4vw, 3rem));
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-pill: 999px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --nav-h: 76px;
+    }
+
+    [data-theme="light"] {
+      --bg: #F7F3ED;
+      --bg-elevated: #EFE9DF;
+      --bg-massage: #EDE3D8;
+      --surface: rgba(255, 253, 250, 0.78);
+      --surface-solid: #FFFDF9;
+      --border: rgba(34, 27, 21, 0.10);
+      --border-strong: rgba(34, 27, 21, 0.24);
+      --text: #1B1714;
+      --text-muted: #5B5249;
+      --text-soft: #847A70;
+      --accent: #9A6B43;
+      --accent-hover: #7E5431;
+      --accent-2: #4A6252;
+      --accent-warm: #A75F41;
+      --accent-ink: #FFFDF9;
+      --hero-scrim: linear-gradient(180deg, rgba(16,13,10,0.68) 0%, rgba(16,13,10,0.42) 45%, rgba(16,13,10,0.82) 100%);
+      --map-filter: grayscale(0.55) sepia(0.20) contrast(0.95) brightness(0.98);
+      --shadow-soft: 0 24px 60px rgba(34, 27, 21, 0.10);
+      --shadow-card: 0 10px 30px rgba(34, 27, 21, 0.06);
+    }
+
+    /* =====================================================================
+       RESET & BASE
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-stopped { overflow: hidden; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.03rem);
+      overflow-x: clip;
+      transition: background-color 0.45s var(--ease-out), color 0.45s var(--ease-out);
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { background: none; border: 0; cursor: pointer; padding: 0; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+    .lucide {
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.4;
+      flex-shrink: 0;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { width: var(--container); margin-inline: auto; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Grain overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-warm), var(--accent), var(--accent-2));
+      transform-origin: 0% 50%;
+      transform: scaleX(0);
+      z-index: 1001;
+      pointer-events: none;
+    }
+
+    /* Typography helpers */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.15rem;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.75;
+    }
+    .eyebrow--warm { color: var(--accent-warm); }
+    .eyebrow--sage { color: var(--accent-2); }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+    h1 em, h2 em, h3 em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+    .accent-warm em { color: var(--accent-warm); }
+    .accent-sage em { color: var(--accent-2); }
+
+    .section-title { font-size: clamp(2.3rem, 4.6vw, 4rem); }
+    .section-lead {
+      color: var(--text-muted);
+      max-width: 58ch;
+      margin: 1rem 0 0;
+      font-size: clamp(0.98rem, 1.08vw, 1.08rem);
+      font-weight: 300;
+    }
+
+    section {
+      position: relative;
+      padding-block: clamp(4.5rem, 9vw, 8.5rem);
+      overflow-x: clip;
+    }
+
+    /* Placeholder badge styling */
+    .placeholder-tag {
+      display: inline-block;
+      padding: 0.08em 0.42em;
+      border-radius: 4px;
+      border: 1px dashed var(--border-strong);
+      background: rgba(212, 175, 122, 0.07);
+      color: var(--text-muted);
+      font-size: 0.88em;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    /* =====================================================================
+       BUTTONS & MAGNETIC
+       ===================================================================== */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.9rem 1.65rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border-strong);
+      transition: transform 0.35s var(--ease-out), border-color 0.3s, background-color 0.3s, color 0.3s;
+      overflow: hidden;
+      isolation: isolate;
+      white-space: nowrap;
+    }
+    .btn .lucide {
+      width: 16px; height: 16px;
+      transition: transform 0.35s var(--ease-out);
+    }
+    .btn:hover .arrow-move { transform: translateX(4px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .btn-primary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--accent-hover);
+      transform: translateY(102%);
+      transition: transform 0.4s var(--ease-out);
+      z-index: -1;
+    }
+    .btn-primary:hover::before { transform: translateY(0); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      backdrop-filter: blur(12px);
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-warm {
+      background: var(--accent-warm);
+      color: #FFFDF9;
+      border-color: var(--accent-warm);
+    }
+    .btn-warm:hover { filter: brightness(1.08); }
+
+    .btn-sm { padding: 0.62rem 1.15rem; font-size: 0.8rem; }
+
+    /* =====================================================================
+       PRELOADER
+       ===================================================================== */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0C0B0A;
+      color: #F5F0E8;
+      clip-path: inset(0% 0% 0% 0%);
+      transition: clip-path 0.85s var(--ease-out), opacity 0.6s ease;
+    }
+    .preloader.is-done {
+      clip-path: inset(0% 0% 100% 0%);
+      pointer-events: none;
+    }
+    .preloader-monogram { width: 84px; height: 84px; margin-bottom: 1.25rem; }
+    .preloader-line {
+      width: 160px;
+      height: 1px;
+      background: rgba(218, 195, 162, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+    .preloader-line-fill {
+      position: absolute;
+      inset: 0;
+      background: #D4AF7A;
+      transform-origin: 0% 50%;
+      transform: scaleX(0);
+    }
+    .preloader-meta {
+      margin-top: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #AFA598;
+    }
+    .preloader-count { color: #D4AF7A; font-variant-numeric: tabular-nums; min-width: 2.2ch; text-align: right; }
+
+    /* =====================================================================
+       CUSTOM CURSOR (desktop pointer: fine)
+       ===================================================================== */
+    .custom-cursor {
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 1500;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      display: none;
+    }
+    @media (pointer: fine) and (hover: hover) {
+      .custom-cursor { display: block; }
+    }
+    .custom-cursor.is-visible { opacity: 1; }
+    .cursor-ring {
+      position: absolute;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      transition: width 0.3s var(--ease-out), height 0.3s var(--ease-out), background-color 0.25s, border-color 0.25s;
+    }
+    .cursor-label {
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity 0.2s, transform 0.25s var(--ease-out);
+      white-space: nowrap;
+    }
+    .custom-cursor.is-active .cursor-ring {
+      width: 78px; height: 78px;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .custom-cursor.is-active .cursor-label {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* =====================================================================
+       IMAGE FALLBACK WRAPPER
+       ===================================================================== */
+    .media-frame {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1b1713 0%, #2a2119 55%, #16120e 100%);
+    }
+    [data-theme="light"] .media-frame {
+      background: linear-gradient(135deg, #e7dfd3 0%, #d8ccbc 55%, #efe9df 100%);
+    }
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease-out), opacity 0.5s ease;
+    }
+    .media-frame.is-portrait img { object-position: top center; }
+    .media-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.6rem;
+      color: var(--accent);
+      opacity: 0.55;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .media-frame.is-broken img { opacity: 0; }
+    .media-frame.is-broken .media-fallback { display: flex; }
+
+    /* =====================================================================
+       NAVIGATION
+       ===================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 800;
+      padding: 0.9rem clamp(0.75rem, 3vw, 2rem);
+      transition: padding 0.4s var(--ease-out);
+      pointer-events: none;
+    }
+    .nav-shell {
+      pointer-events: auto;
+      max-width: 1320px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: #F5F0E8;
+      transition: background-color 0.4s var(--ease-out), border-color 0.4s var(--ease-out), backdrop-filter 0.4s, box-shadow 0.4s, color 0.35s;
+    }
+    .site-header.is-scrolled .nav-shell {
+      background: var(--surface);
+      border-color: var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-card);
+      color: var(--text);
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .brand-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.72;
+      margin-top: 0.16rem;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: clamp(0.9rem, 1.5vw, 1.65rem);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      position: relative;
+      font-size: 0.79rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      opacity: 0.82;
+      padding-block: 0.25rem;
+      transition: opacity 0.25s, color 0.25s;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -2px;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.35s var(--ease-out);
+    }
+    .nav-links a:hover, .nav-links a.is-active { opacity: 1; color: var(--accent); }
+    .nav-links a.is-active::after, .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
+    .icon-btn {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.25s, background-color 0.25s, color 0.25s;
+    }
+    .site-header.is-scrolled .icon-btn { border-color: var(--border); }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .nav-cta { display: none; }
+    .nav-toggle {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .site-header.is-scrolled .nav-toggle { border-color: var(--border); }
+    .nav-toggle span {
+      width: 17px; height: 1.5px;
+      background: currentColor;
+      transition: transform 0.35s var(--ease-out), opacity 0.25s;
+    }
+    .nav-toggle.is-open span:first-child { transform: translateY(3.25px) rotate(45deg); }
+    .nav-toggle.is-open span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+
+    @media (min-width: 1080px) {
+      .nav-links { display: flex; }
+      .nav-cta { display: inline-flex; }
+      .nav-toggle { display: none; }
+    }
+
+    /* Mobile fullscreen menu */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 790;
+      background: var(--bg);
+      padding: 6.5rem 1.75rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      clip-path: circle(0% at calc(100% - 2.5rem) 2.5rem);
+      transition: clip-path 0.65s var(--ease-out), opacity 0.4s ease;
+    }
+    .mobile-menu.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      clip-path: circle(150% at calc(100% - 2.5rem) 2.5rem);
+    }
+    .mobile-menu-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+    .mobile-menu-links a {
+      display: flex;
+      align-items: baseline;
+      gap: 0.9rem;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 8vw, 2.8rem);
+      padding-block: 0.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu-links span {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.14em;
+    }
+    .mobile-menu-footer { display: grid; gap: 0.9rem; padding-top: 1.5rem; }
+
+    /* =====================================================================
+       1. HERO
+       ===================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      padding: 0;
+      display: flex;
+      align-items: flex-end;
+      color: #F5F0E8;
+      overflow: hidden;
+    }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-media img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 32%;
+      transform: scale(1.06);
+      will-change: transform;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: var(--hero-scrim);
+    }
+    .hero-ambient {
+      position: absolute;
+      width: 48vw; height: 48vw;
+      max-width: 680px; max-height: 680px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 122, 0.18), transparent 68%);
+      top: -12%; right: -8%;
+      z-index: 1;
+      filter: blur(50px);
+      pointer-events: none;
+      animation: ambientFloat 14s ease-in-out infinite alternate;
+    }
+    @keyframes ambientFloat {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(-4%, 6%) scale(1.08); }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: var(--container);
+      margin-inline: auto;
+      padding: 7.5rem 0 clamp(3rem, 6vh, 4.5rem);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      align-items: end;
+    }
+    @media (min-width: 960px) {
+      .hero-inner { grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.55fr); }
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #E5C697;
+      margin-bottom: 1.3rem;
+    }
+    .hero-eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    .hero-title {
+      font-size: clamp(2.85rem, 6.9vw, 6rem);
+      line-height: 0.99;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: #F5F0E8;
+    }
+    .hero-title .line-mask { display: block; overflow: hidden; padding-bottom: 0.06em; }
+    .hero-title .line-inner { display: inline-block; }
+    .hero-title em { color: #D4AF7A; font-style: italic; }
+
+    .hero-sub {
+      margin: 1.5rem 0 2rem;
+      max-width: 52ch;
+      color: rgba(245, 240, 232, 0.8);
+      font-size: clamp(0.98rem, 1.15vw, 1.12rem);
+      font-weight: 300;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center; }
+    .hero-actions .btn-ghost {
+      color: #F5F0E8;
+      border-color: rgba(245, 240, 232, 0.32);
+      background: rgba(12, 11, 10, 0.35);
+    }
+    .hero-actions .btn-ghost:hover { border-color: #D4AF7A; color: #D4AF7A; }
+
+    .hero-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      margin-top: 1.8rem;
+      font-size: 0.84rem;
+      color: rgba(245, 240, 232, 0.82);
+    }
+    .hero-quick a, .hero-quick button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.25s;
+    }
+    .hero-quick a:hover, .hero-quick button:hover { color: #D4AF7A; }
+
+    .hero-guide-card {
+      justify-self: start;
+      width: 100%;
+      max-width: 340px;
+      padding: 1.35rem 1.45rem;
+      border-radius: var(--radius-md);
+      background: rgba(20, 18, 16, 0.62);
+      border: 1px solid rgba(218, 195, 162, 0.22);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: #F5F0E8;
+      transition: transform 0.35s var(--ease-out), border-color 0.3s;
+    }
+    @media (min-width: 960px) { .hero-guide-card { justify-self: end; } }
+    .hero-guide-card:hover { transform: translateY(-4px); border-color: rgba(212, 175, 122, 0.5); }
+    .hero-guide-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.7rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #D4AF7A;
+    }
+    .hero-guide-card h3 { font-size: 1.4rem; margin-bottom: 0.45rem; color: #F5F0E8; }
+    .hero-guide-card p { font-size: 0.82rem; color: rgba(245, 240, 232, 0.74); margin: 0 0 1rem; }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 1.35rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(245, 240, 232, 0.62);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    @media (min-width: 1024px) { .scroll-indicator { display: flex; } }
+    .scroll-line {
+      width: 1px; height: 34px;
+      background: linear-gradient(180deg, rgba(212, 175, 122, 0.9), transparent);
+      animation: pulseLine 2.2s ease-in-out infinite;
+    }
+    @keyframes pulseLine {
+      0%, 100% { transform: scaleY(0.6); opacity: 0.45; transform-origin: top; }
+      50% { transform: scaleY(1); opacity: 1; transform-origin: top; }
+    }
+
+    /* =====================================================================
+       2. MARQUEE
+       ===================================================================== */
+    .marquee-section {
+      padding: 0;
+      border-block: 1px solid var(--border);
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+    .marquee-track-wrap {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      padding-block: 1.05rem;
+    }
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      padding-right: 2.25rem;
+      flex-shrink: 0;
+      animation: marqueeLoop 38s linear infinite;
+    }
+    .marquee-section:hover .marquee-track { animation-play-state: paused; }
+    .marquee-track--reverse {
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      padding-block: 0.78rem;
+    }
+    .marquee-track--reverse .marquee-track {
+      animation-direction: reverse;
+      animation-duration: 46s;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.25rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .marquee-item .lucide { width: 13px; height: 13px; color: var(--accent); }
+    @keyframes marqueeLoop {
+      from { transform: translateX(0); }
+      to { transform: translateX(-100%); }
+    }
+
+    /* =====================================================================
+       3. MANIFESTO
+       ===================================================================== */
+    .manifesto {
+      text-align: center;
+      padding-block: clamp(5rem, 10vw, 9.5rem);
+    }
+    .manifesto-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4vw, 3.35rem);
+      line-height: 1.24;
+      font-weight: 400;
+      max-width: 24ch;
+      margin: 0 auto 3.75rem;
+    }
+    .manifesto-word {
+      display: inline-block;
+      opacity: 0.18;
+      transition: opacity 0.25s linear;
+      margin-right: 0.2em;
+    }
+    .manifesto-word.is-lit { opacity: 1; }
+    .manifesto-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+      max-width: 960px;
+      margin-inline: auto;
+      text-align: left;
+    }
+    .pillar-card {
+      padding: 1.65rem;
+      border-top: 1px solid var(--border-strong);
+      background: transparent;
+    }
+    .pillar-card .lucide { color: var(--accent); width: 22px; height: 22px; margin-bottom: 1rem; }
+    .pillar-card h3 { font-family: var(--font-sans); font-size: 0.96rem; font-weight: 600; margin-bottom: 0.45rem; }
+    .pillar-card p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+
+    /* =====================================================================
+       4. ABOUT (Sticky Split)
+       ===================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2.5rem, 6vw, 5.5rem);
+      align-items: start;
+    }
+    @media (min-width: 920px) {
+      .about-grid { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); }
+    }
+    .about-visual { position: relative; max-width: 440px; width: 100%; margin-inline: auto; }
+    @media (min-width: 920px) { .about-visual { position: sticky; top: 7rem; } }
+    .arch-frame {
+      aspect-ratio: 3 / 4;
+      border-radius: 999px 999px 20px 20px;
+      border: 1px solid var(--border-strong);
+      padding: 10px;
+      background: var(--bg-elevated);
+    }
+    .arch-frame .media-frame {
+      width: 100%; height: 100%;
+      border-radius: 999px 999px 12px 12px;
+    }
+    .seal-badge {
+      position: absolute;
+      right: -18px;
+      bottom: 22px;
+      width: 122px; height: 122px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .seal-badge svg { width: 108px; height: 108px; animation: spinSlow 24s linear infinite; }
+    .seal-center {
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+    .about-content p { color: var(--text-muted); font-size: 1.02rem; margin: 1.25rem 0 0; max-width: 58ch; }
+    .about-rows {
+      margin-top: 2.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .about-row {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 1rem;
+      padding: 1.3rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .about-row-icon {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .about-row h3 { font-family: var(--font-sans); font-size: 0.92rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .about-row p { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+    .about-cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2.1rem; }
+
+    /* =====================================================================
+       5. SERVICES (Bento Grid + Spotlight)
+       ===================================================================== */
+    .services-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+    @media (min-width: 720px) { .bento-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1080px) {
+      .bento-grid { grid-template-columns: repeat(12, 1fr); }
+      .bento-col-7 { grid-column: span 7; }
+      .bento-col-5 { grid-column: span 5; }
+      .bento-col-4 { grid-column: span 4; }
+      .bento-col-6 { grid-column: span 6; }
+    }
+
+    .spotlight-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      padding: clamp(1.5rem, 2.6vw, 2.15rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 250px;
+      transition: border-color 0.35s, transform 0.35s var(--ease-out), box-shadow 0.35s;
+      transform-style: preserve-3d;
+      --mx: 50%;
+      --my: 50%;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(380px circle at var(--mx) var(--my), rgba(212, 175, 122, 0.13), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 0;
+    }
+    .spotlight-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-card); }
+    .spotlight-card:hover::before { opacity: 1; }
+    .spotlight-card > * { position: relative; z-index: 1; }
+
+    .service-card--featured {
+      min-height: 360px;
+      justify-content: flex-end;
+      color: #F5F0E8;
+    }
+    .service-card-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0 !important;
+    }
+    .service-card-bg img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-out); }
+    .spotlight-card:hover .service-card-bg img { transform: scale(1.05); }
+    .service-card-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12,11,10,0.18) 0%, rgba(12,11,10,0.88) 100%);
+    }
+    .service-icon-wrap {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      margin-bottom: 1.4rem;
+      background: rgba(212, 175, 122, 0.06);
+    }
+    .service-card--warm .service-icon-wrap { color: #E5A584; border-color: rgba(194, 126, 93, 0.45); background: rgba(194, 126, 93, 0.16); }
+    .service-card--sage .service-icon-wrap { color: var(--accent-2); border-color: rgba(123, 150, 130, 0.35); background: rgba(123, 150, 130, 0.08); }
+
+    .service-card h3 { font-size: clamp(1.45rem, 2.2vw, 1.9rem); margin-bottom: 0.55rem; }
+    .service-card p { margin: 0 0 1.35rem; font-size: 0.9rem; color: var(--text-muted); }
+    .service-card--featured p { color: rgba(245, 240, 232, 0.8); }
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .service-card--featured .service-footer { border-color: rgba(245, 240, 232, 0.18); }
+    .service-meta { font-size: 0.75rem; color: var(--text-soft); letter-spacing: 0.04em; }
+    .service-card--featured .service-meta { color: rgba(245, 240, 232, 0.75); }
+    .link-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent);
+      transition: gap 0.25s;
+    }
+    .service-card--featured .link-arrow { color: #E5C697; }
+    .link-arrow:hover { gap: 0.65rem; }
+
+    /* =====================================================================
+       6. MASSAGES (Warm ambient + Sticky crossfade)
+       ===================================================================== */
+    .massages-section {
+      background: var(--bg-massage);
+      border-block: 1px solid var(--border);
+      transition: background-color 0.5s ease;
+    }
+    .massage-bokeh {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      opacity: 0.16;
+    }
+    .massage-bokeh--1 {
+      width: 440px; height: 440px;
+      background: var(--accent-warm);
+      top: 4%; left: -120px;
+    }
+    .massage-bokeh--2 {
+      width: 380px; height: 380px;
+      background: var(--accent);
+      bottom: 8%; right: -100px;
+      opacity: 0.11;
+    }
+
+    .massage-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .massage-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2rem, 4.5vw, 4rem);
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .massage-split { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); }
+    }
+    .massage-sticky { position: relative; }
+    @media (min-width: 960px) { .massage-sticky { position: sticky; top: 6.5rem; } }
+
+    .massage-stage {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #1a120d;
+    }
+    .massage-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 0.65s var(--ease-out), transform 0.95s var(--ease-out);
+    }
+    .massage-stage img.is-active { opacity: 1; transform: scale(1); }
+    .massage-stage-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 48%, rgba(16, 11, 8, 0.86) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      color: #F5F0E8;
+      pointer-events: none;
+    }
+    .massage-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.7rem; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.72rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 500;
+      border: 1px solid rgba(245, 240, 232, 0.25);
+      background: rgba(16, 11, 8, 0.52);
+      backdrop-filter: blur(8px);
+      color: #F5F0E8;
+    }
+    .chip--muted {
+      border-color: var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      backdrop-filter: none;
+    }
+    .massage-stage-title { font-family: var(--font-display); font-size: 1.65rem; color: #F5F0E8; }
+
+    .massage-list { display: grid; gap: 1rem; }
+    .massage-item {
+      padding: 1.5rem 1.6rem;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      transition: border-color 0.3s, transform 0.3s var(--ease-out), background-color 0.3s;
+      cursor: pointer;
+    }
+    .massage-item:hover, .massage-item.is-active {
+      border-color: var(--accent-warm);
+      transform: translateX(4px);
+    }
+    .massage-item.is-active {
+      background: var(--surface-solid);
+      box-shadow: var(--shadow-card);
+    }
+    .massage-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .massage-item h3 { font-size: clamp(1.35rem, 2vw, 1.65rem); }
+    .massage-price {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-warm);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .massage-item p { margin: 0 0 1rem; font-size: 0.89rem; color: var(--text-muted); }
+    .massage-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+    .intensity-dots { display: inline-flex; align-items: center; gap: 4px; }
+    .intensity-dots i {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      display: inline-block;
+    }
+    .intensity-dots i.is-on { background: var(--accent-warm); }
+    .massage-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+    .massage-flow {
+      margin-top: 3.75rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.75rem;
+    }
+    .flow-step-num {
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      color: var(--accent-warm);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .flow-step h4 { font-family: var(--font-sans); font-size: 0.94rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .flow-step p { margin: 0; font-size: 0.86rem; color: var(--text-muted); }
+
+    /* =====================================================================
+       7. NUTRITION + CALCULATOR
+       ===================================================================== */
+    .nutrition-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+    @media (min-width: 960px) { .nutrition-grid { grid-template-columns: 1fr 1.05fr; } }
+
+    .nutrition-visual { position: relative; }
+    .nutrition-photo { aspect-ratio: 4 / 5; border-radius: var(--radius-lg); border: 1px solid var(--border); }
+    .nutrition-quote-card {
+      position: relative;
+      margin: -3.25rem 1.25rem 0;
+      padding: 1.45rem 1.6rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-soft);
+      z-index: 2;
+    }
+    .nutrition-quote-card p {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      line-height: 1.25;
+      font-style: italic;
+      color: var(--text);
+    }
+
+    .timeline-steps {
+      position: relative;
+      padding-left: 2.4rem;
+      margin-top: 2rem;
+      display: grid;
+      gap: 2rem;
+    }
+    .timeline-rail {
+      position: absolute;
+      left: 9px; top: 8px; bottom: 8px;
+      width: 1px;
+      background: var(--border);
+    }
+    .timeline-rail-fill {
+      width: 100%; height: 100%;
+      background: var(--accent-2);
+      transform-origin: top center;
+      transform: scaleY(0);
+    }
+    .timeline-step { position: relative; }
+    .timeline-dot {
+      position: absolute;
+      left: -2.4rem; top: 4px;
+      width: 19px; height: 19px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1.5px solid var(--accent-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .timeline-dot::after {
+      content: "";
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent-2);
+    }
+    .timeline-step h3 { font-family: var(--font-sans); font-size: 0.98rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .timeline-step p { margin: 0; font-size: 0.89rem; color: var(--text-muted); }
+
+    /* Collapsible Calculator */
+    .calc-panel {
+      margin-top: 2.5rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+    .calc-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1.45rem;
+      text-align: left;
+      font-weight: 500;
+    }
+    .calc-toggle-left { display: flex; align-items: center; gap: 0.75rem; }
+    .calc-toggle-left .lucide { color: var(--accent-2); }
+    .calc-chevron { transition: transform 0.35s var(--ease-out); }
+    .calc-panel.is-open .calc-chevron { transform: rotate(180deg); }
+    .calc-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.45s var(--ease-out);
+    }
+    .calc-panel.is-open .calc-body { grid-template-rows: 1fr; }
+    .calc-body-inner { overflow: hidden; }
+    .calc-form {
+      padding: 0 1.45rem 1.5rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 1rem;
+      padding-top: 1.25rem;
+    }
+    .calc-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.85rem;
+    }
+    .calc-field label {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.03em;
+    }
+    .calc-field input, .calc-field select {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+    .calc-stat {
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+    }
+    .calc-stat-label { font-size: 0.7rem; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.08em; }
+    .calc-stat-val {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      color: var(--accent-2);
+      font-variant-numeric: tabular-nums;
+      margin-top: 0.15rem;
+    }
+    .calc-note { font-size: 0.75rem; color: var(--text-soft); margin: 0.35rem 0 0; }
+
+    /* =====================================================================
+       8. GALLERY + SLIDING PILL
+       ===================================================================== */
+    .filter-bar {
+      position: relative;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      padding: 0.32rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      margin-top: 2rem;
+      max-width: 100%;
+    }
+    .filter-pill-indicator {
+      position: absolute;
+      top: 0.32rem; left: 0;
+      height: calc(100% - 0.64rem);
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      transition: transform 0.38s var(--ease-out), width 0.38s var(--ease-out);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .filter-btn {
+      position: relative;
+      z-index: 1;
+      padding: 0.5rem 1.05rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+    .filter-btn.is-active { color: var(--accent-ink); }
+
+    .gallery-grid {
+      margin-top: 2.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    @media (min-width: 1024px) {
+      .gallery-grid { grid-template-columns: repeat(4, 1fr); grid-auto-flow: dense; }
+      .gallery-item.is-wide { grid-column: span 2; }
+      .gallery-item.is-tall { grid-row: span 2; }
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      aspect-ratio: 4 / 3;
+      background: var(--bg-elevated);
+    }
+    .gallery-item.is-tall { aspect-ratio: 3 / 4; height: 100%; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease-out); }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 1rem 1.1rem 0.95rem;
+      background: linear-gradient(transparent, rgba(12,11,10,0.86));
+      color: #F5F0E8;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s, transform 0.35s var(--ease-out);
+      font-size: 0.82rem;
+    }
+    .gallery-item:hover .gallery-caption { opacity: 1; transform: translateY(0); }
+    .gallery-demo-note {
+      margin-top: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* =====================================================================
+       9. PRICING + 3D GIFT CARD
+       ===================================================================== */
+    .pricing-list {
+      margin-top: 2.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .pricing-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem 1.5rem;
+      align-items: center;
+      padding: 1.45rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: background-color 0.25s;
+    }
+    .pricing-row:hover { background: var(--bg-elevated); }
+    .pricing-row h3 { font-size: clamp(1.25rem, 1.8vw, 1.55rem); margin-bottom: 0.25rem; }
+    .pricing-row p { margin: 0; font-size: 0.87rem; color: var(--text-muted); }
+    .pricing-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1rem;
+    }
+    .pricing-val {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* 3D Gift Voucher */
+    .voucher-wrap {
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      align-items: center;
+      padding: clamp(1.75rem, 4vw, 3rem);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+    @media (min-width: 900px) { .voucher-wrap { grid-template-columns: 1.05fr 0.95fr; } }
+    .voucher-stage { perspective: 1100px; display: flex; justify-content: center; }
+    .voucher-card {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      aspect-ratio: 1.62 / 1;
+      border-radius: 20px;
+      padding: 1.6rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #F5F0E8;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(212, 175, 122, 0.26), transparent 55%),
+        linear-gradient(135deg, #1a1511 0%, #0e0c0a 55%, #231912 100%);
+      border: 1px solid rgba(212, 175, 122, 0.42);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 50%;
+    }
+    .voucher-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(280px circle at var(--mx) var(--my), rgba(229, 198, 151, 0.26), transparent 65%);
+      pointer-events: none;
+    }
+    .voucher-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: #D4AF7A; }
+    .voucher-title { font-family: var(--font-display); font-size: clamp(1.65rem, 3vw, 2.2rem); line-height: 1.08; color: #F5F0E8; }
+    .voucher-bottom { display: flex; justify-content: space-between; align-items: flex-end; font-size: 0.78rem; color: #AFA598; }
+
+    /* =====================================================================
+       10. FIRST MEETING STEPS
+       ===================================================================== */
+    .steps-grid {
+      margin-top: 2.75rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.15rem;
+    }
+    .step-card {
+      padding: 1.6rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+    }
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.9rem;
+    }
+    .step-card h3 { font-family: var(--font-sans); font-size: 0.98rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .step-card p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+
+    /* =====================================================================
+       11. TESTIMONIALS (hidden by default via SITE_CONFIG.SHOW_TESTIMONIALS)
+       ===================================================================== */
+    .testimonials-section[hidden] { display: none; }
+    .testimonial-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    .testimonial-card {
+      padding: 1.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+    }
+
+    /* =====================================================================
+       12. FAQ ACCORDION
+       ===================================================================== */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+    @media (min-width: 960px) { .faq-grid { grid-template-columns: 0.72fr 1.28fr; } }
+    .faq-list { border-top: 1px solid var(--border); }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.3rem 0;
+      text-align: left;
+      font-weight: 500;
+      font-size: 0.98rem;
+      color: var(--text);
+      transition: color 0.25s;
+    }
+    .faq-q:hover { color: var(--accent); }
+    .faq-plus {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.35s var(--ease-out), border-color 0.25s;
+    }
+    .faq-item.is-open .faq-plus { transform: rotate(45deg); border-color: var(--accent); color: var(--accent); }
+    .faq-a {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.42s var(--ease-out);
+    }
+    .faq-item.is-open .faq-a { grid-template-rows: 1fr; }
+    .faq-a-inner { overflow: hidden; }
+    .faq-a-inner p { margin: 0 0 1.35rem; font-size: 0.92rem; color: var(--text-muted); max-width: 64ch; }
+
+    /* =====================================================================
+       13. CONTACT & FORM
+       ===================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2rem, 5vw, 3.5rem);
+      margin-top: 2.75rem;
+      align-items: start;
+    }
+    @media (min-width: 960px) { .contact-grid { grid-template-columns: 0.92fr 1.08fr; } }
+
+    .contact-cards { display: grid; gap: 1rem; }
+    .contact-card {
+      padding: 1.5rem 1.6rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+    }
+    .contact-card--phone {
+      border-color: var(--border-strong);
+      background: linear-gradient(135deg, var(--surface-solid), var(--bg-elevated));
+    }
+    .contact-card-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .contact-phone-num {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.4vw, 2.55rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .contact-btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .contact-meta-list { display: grid; gap: 0.85rem; margin-top: 0.25rem; }
+    .contact-meta-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .contact-meta-row .lucide { color: var(--accent); margin-top: 0.2rem; }
+    .contact-meta-row strong { display: block; color: var(--text); font-weight: 500; font-size: 0.82rem; }
+
+    .map-frame {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+    .map-frame iframe {
+      width: 100%;
+      height: 220px;
+      border: 0;
+      filter: var(--map-filter);
+      transition: filter 0.4s ease;
+    }
+    .map-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+    .map-links a { color: var(--accent); display: inline-flex; align-items: center; gap: 0.3rem; }
+
+    /* Form */
+    .form-card {
+      padding: clamp(1.6rem, 3.2vw, 2.5rem);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      box-shadow: var(--shadow-soft);
+    }
+    .form-grid { display: grid; gap: 1.15rem; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr; gap: 1.15rem; }
+    @media (min-width: 600px) { .form-row-2 { grid-template-columns: 1fr 1fr; } }
+
+    .field { position: relative; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 1.25rem 1rem 0.55rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.94rem;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .field label {
+      position: absolute;
+      left: 1rem; top: 0.95rem;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      pointer-events: none;
+      transform-origin: left top;
+      transition: transform 0.25s var(--ease-out), color 0.25s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(212, 175, 122, 0.16);
+    }
+    .field input:focus + label,
+    .field input:not(:placeholder-shown) + label,
+    .field textarea:focus + label,
+    .field textarea:not(:placeholder-shown) + label,
+    .field select + label {
+      transform: translateY(-0.56rem) scale(0.76);
+      color: var(--accent);
+    }
+    .field.is-error input, .field.is-error select, .field.is-error textarea { border-color: #c95b4e; }
+    .field-error {
+      display: none;
+      font-size: 0.76rem;
+      color: #df776a;
+      margin-top: 0.35rem;
+    }
+    .field.is-error .field-error { display: block; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .is-shaking { animation: shake 0.35s ease; }
+
+    .char-counter { text-align: right; font-size: 0.72rem; color: var(--text-soft); margin-top: 0.25rem; }
+
+    .time-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.45rem; }
+    .time-pill {
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      transition: all 0.25s;
+    }
+    .time-pill.is-selected {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .consent-row input { width: 17px; height: 17px; margin-top: 0.18rem; accent-color: var(--accent); flex-shrink: 0; }
+    .consent-row button { color: var(--accent); text-decoration: underline; }
+
+    .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+
+    .spinner {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      animation: spinSlow 0.7s linear infinite;
+      display: none;
+    }
+    .btn.is-loading .spinner { display: inline-block; }
+
+    /* Form result card */
+    .form-result { display: none; text-align: center; padding: 1.5rem 0.5rem; }
+    .form-result.is-visible { display: block; }
+    .checkmark-svg { width: 64px; height: 64px; margin: 0 auto 1.1rem; }
+    .checkmark-circle {
+      stroke: var(--accent-2);
+      stroke-width: 2;
+      stroke-dasharray: 166;
+      stroke-dashoffset: 166;
+      fill: none;
+    }
+    .checkmark-path {
+      stroke: var(--accent-2);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      fill: none;
+    }
+    .form-result.is-visible .checkmark-circle { animation: drawStroke 0.65s var(--ease-out) forwards; }
+    .form-result.is-visible .checkmark-path { animation: drawStroke 0.45s 0.45s var(--ease-out) forwards; }
+    @keyframes drawStroke { to { stroke-dashoffset: 0; } }
+
+    .recap-box {
+      text-align: left;
+      margin: 1.25rem 0;
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+    }
+
+    /* =====================================================================
+       14. MOBILE DOCK
+       ===================================================================== */
+    .mobile-dock {
+      position: fixed;
+      left: 0.85rem; right: 0.85rem;
+      bottom: calc(0.8rem + env(safe-area-inset-bottom, 0px));
+      z-index: 750;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.35rem;
+      padding: 0.4rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.4s var(--ease-out), opacity 0.35s;
+    }
+    .mobile-dock.is-hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }
+    .mobile-dock a, .mobile-dock button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 0.5rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+    .mobile-dock .dock-primary { background: var(--accent); color: var(--accent-ink); }
+    @media (min-width: 768px) { .mobile-dock { display: none; } }
+
+    /* =====================================================================
+       BACK TO TOP
+       ===================================================================== */
+    .back-top {
+      position: fixed;
+      right: 1.35rem;
+      bottom: 1.5rem;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 740;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: opacity 0.3s, transform 0.35s var(--ease-out);
+    }
+    @media (min-width: 768px) { .back-top { display: flex; } }
+    .back-top.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-top svg { position: absolute; inset: -1px; width: 48px; height: 48px; transform: rotate(-90deg); }
+    .back-top circle { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-dasharray: 138; stroke-dashoffset: 138; }
+
+    /* =====================================================================
+       15. FOOTER
+       ===================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+      padding: clamp(3.5rem, 6vw, 5.5rem) 0 calc(2.5rem + env(safe-area-inset-bottom, 0px));
+      overflow: hidden;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2.25rem;
+      margin-bottom: 3rem;
+    }
+    .footer-col h4 {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; font-size: 0.88rem; color: var(--text-muted); }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 11.2vw, 9.8rem);
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+      text-align: center;
+      color: var(--text);
+      opacity: 0.08;
+      user-select: none;
+      margin: 1.5rem 0 2rem;
+      white-space: nowrap;
+    }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+    @media (max-width: 767px) { .site-footer { padding-bottom: 6.25rem; } }
+
+    /* =====================================================================
+       MODALS, LIGHTBOX & TOAST
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(8, 7, 6, 0.74);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .modal-dialog {
+      position: relative;
+      width: min(620px, 100%);
+      max-height: 88svh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      box-shadow: var(--shadow-soft);
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.38s var(--ease-out);
+    }
+    .modal-backdrop.is-open .modal-dialog { transform: translateY(0) scale(1); }
+    .modal-close {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+    .modal-dialog h3 { font-size: clamp(1.65rem, 3vw, 2.2rem); margin-bottom: 0.65rem; padding-right: 2.2rem; }
+    .modal-list { margin: 1rem 0 1.4rem; padding-left: 1.15rem; color: var(--text-muted); font-size: 0.92rem; display: grid; gap: 0.45rem; }
+
+    /* Wizard */
+    .wizard-options { display: grid; gap: 0.65rem; margin: 1.25rem 0; }
+    .wizard-opt {
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      text-align: left;
+      transition: border-color 0.25s, background-color 0.25s;
+    }
+    .wizard-opt:hover { border-color: var(--accent); background: rgba(212, 175, 122, 0.08); }
+    .wizard-opt strong { display: block; font-size: 0.94rem; }
+    .wizard-opt span { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1300;
+      background: rgba(8, 7, 6, 0.94);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox.is-open { opacity: 1; pointer-events: auto; }
+    .lightbox img {
+      max-width: min(92vw, 1100px);
+      max-height: 76svh;
+      border-radius: var(--radius-sm);
+      object-fit: contain;
+    }
+    .lightbox-bar {
+      position: absolute;
+      top: 1rem; left: 1.25rem; right: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #F5F0E8;
+      font-size: 0.82rem;
+    }
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 240, 232, 0.25);
+      background: rgba(12, 11, 10, 0.55);
+      color: #F5F0E8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-prev { left: 1rem; }
+    .lightbox-next { right: 1rem; }
+    .lightbox-cap { color: rgba(245, 240, 232, 0.8); font-size: 0.86rem; margin-top: 0.9rem; text-align: center; }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      top: 5.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1600;
+      display: grid;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+    .toast {
+      padding: 0.72rem 1.15rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.83rem;
+      box-shadow: var(--shadow-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      animation: toastIn 0.35s var(--ease-out);
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .manifesto-word { opacity: 1 !important; }
+      .preloader { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <!-- Custom cursor (desktop only) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="cursor-ring"><span class="cursor-label" id="cursorLabel"></span></div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <svg class="preloader-monogram" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="48" cy="48" r="44" stroke="#D4AF7A" stroke-opacity="0.28" stroke-width="1" />
+      <text x="50%" y="55%" text-anchor="middle" dominant-baseline="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="34" fill="#D4AF7A" letter-spacing="2">AČ</text>
+    </svg>
+    <div class="preloader-line"><div class="preloader-line-fill" id="preloaderFill"></div></div>
+    <div class="preloader-meta">
+      <span>Prostějov · Wellness &amp; Fitness</span>
+      <span class="preloader-count" id="preloaderCount">00</span>
+    </div>
+  </div>
+
+  <!-- 0. Navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-shell" aria-label="Hlavní navigace">
+      <a href="#uvod" class="brand" data-cursor="DOMŮ">
+        <span class="brand-name" data-cfg="brandName">Adéla Čeřovská</span>
+        <span class="brand-sub" data-cfg="brandSub">Prostějov · Fitness &amp; Masáže</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#o-mne">O mně</a></li>
+        <li><a href="#sluzby">Služby</a></li>
+        <li><a href="#masaze">Masáže</a></li>
+        <li><a href="#vyziva">Výživa</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#cenik">Ceník</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Přepnout světlý a tmavý motiv" data-cursor="MOTIV">
+          <i data-lucide="sun" id="themeIconSun"></i>
+          <i data-lucide="moon" id="themeIconMoon" style="display:none;"></i>
+        </button>
+        <button class="icon-btn" type="button" data-action="instagram" aria-label="Instagram" data-cursor="INSTAGRAM">
+          <i data-lucide="instagram"></i>
+        </button>
+        <a href="#kontakt" class="btn btn-primary btn-sm nav-cta magnetic" data-cursor="REZERVACE">
+          <span>Rezervovat</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Fullscreen Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <ul class="mobile-menu-links">
+      <li><a href="#o-mne"><span>01</span>O mně</a></li>
+      <li><a href="#sluzby"><span>02</span>Služby</a></li>
+      <li><a href="#masaze"><span>03</span>Masáže</a></li>
+      <li><a href="#vyziva"><span>04</span>Výživa</a></li>
+      <li><a href="#galerie"><span>05</span>Galerie</a></li>
+      <li><a href="#cenik"><span>06</span>Ceník</a></li>
+      <li><a href="#faq"><span>07</span>FAQ</a></li>
+      <li><a href="#kontakt"><span>08</span>Kontakt</a></li>
+    </ul>
+    <div class="mobile-menu-footer">
+      <a href="tel:+420000000000" class="btn btn-primary" data-cfg-href="phoneHref">
+        <i data-lucide="phone"></i>
+        <span data-cfg="phoneDisplay">000 000 000</span>
+      </a>
+      <button type="button" class="btn btn-ghost" data-action="instagram">
+        <i data-lucide="instagram"></i>
+        <span data-cfg="instagramHandle">@[doplnit_instagram]</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="uvod">
+    <!-- 1. HERO -->
+    <section class="hero" aria-label="Úvodní sekce">
+      <div class="hero-media" id="heroMedia">
+        <img
+          src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85"
+          alt="Klidný interiér fitness studia s teplým osvětlením"
+          fetchpriority="high"
+          onerror="this.parentElement.classList.add('is-broken')"
+        />
+        <div class="media-fallback"><i data-lucide="sparkles"></i><span>Dočasný vizuál studia</span></div>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-ambient" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div>
+          <div class="hero-eyebrow" data-cfg="heroEyebrow">Prostějov · Trénink, masáže &amp; výživa</div>
+          <h1 class="hero-title">
+            <span class="line-mask"><span class="line-inner">Síla, klid a</span></span>
+            <span class="line-mask"><span class="line-inner">vědomá péče o vaše <em>tělo.</em></span></span>
+          </h1>
+          <p class="hero-sub">
+            Individuální prostor v Prostějově pro smysluplný pohyb, uvolňující masáže a přirozenou výživu. Bez spěchu, s respektem k vašemu tempu i každodennímu životu.
+          </p>
+          <div class="hero-actions">
+            <a href="#kontakt" class="btn btn-primary magnetic" data-select-service="Osobní fitness trénink (1 na 1)" data-cursor="REZERVACE">
+              <span>Domluvit si termín</span>
+              <i data-lucide="arrow-right" class="arrow-move"></i>
+            </a>
+            <a href="#masaze" class="btn btn-ghost magnetic" data-cursor="MASÁŽ">
+              <span>Objevit masáže</span>
+            </a>
+          </div>
+          <div class="hero-quick">
+            <a href="tel:+420000000000" data-cfg-href="phoneHref" data-cursor="ZAVOLAT">
+              <i data-lucide="phone"></i>
+              <span data-cfg="phoneDisplay">000 000 000</span>
+            </a>
+            <button type="button" data-action="instagram" data-cursor="INSTAGRAM">
+              <i data-lucide="instagram"></i>
+              <span data-cfg="instagramHandle">@[doplnit_instagram]</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="hero-guide-card" id="openWizardFromHero" data-cursor="DETAIL">
+          <div class="hero-guide-card-top">
+            <span>Krátký průvodce</span>
+            <i data-lucide="compass"></i>
+          </div>
+          <h3>Nevíte, čím začít?</h3>
+          <p>Ve třech otázkách vám pomohu vybrat službu nebo masáž, která sedne vašemu cíli i náladě.</p>
+          <span class="link-arrow">Spustit průvodce <i data-lucide="arrow-right"></i></span>
+        </button>
+      </div>
+
+      <div class="scroll-indicator" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- 2. MARQUEE -->
+    <div class="marquee-section" aria-label="Hlavní oblasti péče">
+      <div class="marquee-track-wrap">
+        <div class="marquee-track">
+          <span class="marquee-item">Osobní trénink <i data-lucide="sparkles"></i></span>
+          <span class="marquee-item">Masáže &amp; regenerace <i data-lucide="sparkles"></i></span>
+          <span class="marquee-item">Výživové poradenství <i data-lucide="sparkles"></i></span>
+          <span class="marquee-item">Prostějov <i data-lucide="sparkles"></i></span>
+          <span class="marquee-item">Individuální přístup <i data-lucide="sparkles"></i></span>
+        </div>
+        <div class="marquee-track" aria-hidden="true">
+          <span class="marquee-item">Osobní trénink <i data-lucide="sparkles"></i></span>
+          <span class="marquee-item">Masáže &amp; regenerace <i data-lucide="sparkles"></i></span>
+          <span class="marquee-item">Výživové poradenství <i data-lucide="sparkles"></i></span>
+          <span class="marquee-item">Prostějov <i data-lucide="sparkles"></i></span>
+          <span class="marquee-item">Individuální přístup <i data-lucide="sparkles"></i></span>
+        </div>
+      </div>
+      <div class="marquee-track-wrap marquee-track--reverse">
+        <div class="marquee-track">
+          <span class="marquee-item">Bez extrémů <i data-lucide="flower-2"></i></span>
+          <span class="marquee-item">Udržitelný pohyb <i data-lucide="flower-2"></i></span>
+          <span class="marquee-item">Klidná regenerace <i data-lucide="flower-2"></i></span>
+          <span class="marquee-item">Zdravá záda &amp; mobilita <i data-lucide="flower-2"></i></span>
+          <span class="marquee-item">Rovnováha těla i mysli <i data-lucide="flower-2"></i></span>
+        </div>
+        <div class="marquee-track" aria-hidden="true">
+          <span class="marquee-item">Bez extrémů <i data-lucide="flower-2"></i></span>
+          <span class="marquee-item">Udržitelný pohyb <i data-lucide="flower-2"></i></span>
+          <span class="marquee-item">Klidná regenerace <i data-lucide="flower-2"></i></span>
+          <span class="marquee-item">Zdravá záda &amp; mobilita <i data-lucide="flower-2"></i></span>
+          <span class="marquee-item">Rovnováha těla i mysli <i data-lucide="flower-2"></i></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. MANIFESTO -->
+    <section class="manifesto" id="filozofie">
+      <div class="container">
+        <div class="eyebrow">Filozofie</div>
+        <p class="manifesto-quote" id="manifestoQuote">
+          „Pevné tělo není cíl za každou cenu. Je to místo, kde se dobře dýchá, kde bolest zad nemá poslední slovo a kde pohyb přirozeně potkává klidnou regeneraci.“
+        </p>
+        <div class="manifesto-pillars">
+          <div class="pillar-card reveal-up">
+            <i data-lucide="heart-handshake"></i>
+            <h3>Individuální tempo</h3>
+            <p>Každý začíná jinde. Plán stavíme podle vašeho těla, možností i skutečného denního režimu.</p>
+          </div>
+          <div class="pillar-card reveal-up">
+            <i data-lucide="scale"></i>
+            <h3>Pohyb i regenerace</h3>
+            <p>Síla vzniká v rovnováze. Trénink a vědomý odpočinek u masáže se navzájem přirozeně doplňují.</p>
+          </div>
+          <div class="pillar-card reveal-up">
+            <i data-lucide="leaf"></i>
+            <h3>Bez extrémů</h3>
+            <p>Žádné přísné zákazy ani krátkodobé výzvy. Soustředíme se na návyky, které vydrží dlouhodobě.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT -->
+    <section id="o-mne">
+      <div class="container about-grid">
+        <div class="about-visual reveal-up">
+          <!-- Dočasná ilustrační portrétní fotografie — po dodání nahradit skutečnou fotkou Adély Čeřovské -->
+          <div class="arch-frame">
+            <div class="media-frame is-portrait">
+              <img
+                src="https://images.unsplash.com/photo-1550345332-09e3ac987658?auto=format&fit=crop&w=1200&q=85"
+                alt="Dočasná ilustrační fotografie pro sekci O mně — Adéla Čeřovská"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('is-broken')"
+              />
+              <div class="media-fallback"><i data-lucide="user"></i><span>Dočasný portrét</span></div>
+            </div>
+          </div>
+          <div class="seal-badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <path id="sealCircle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+              </defs>
+              <text fill="currentColor" font-size="8.4" letter-spacing="2.8" font-family="Plus Jakarta Sans, sans-serif">
+                <textPath href="#sealCircle">• PROSTĚJOV • FITNESS &amp; MASÁŽE • ROVNOVÁHA </textPath>
+              </text>
+            </svg>
+            <span class="seal-center">AČ</span>
+          </div>
+        </div>
+
+        <div class="reveal-up">
+          <div class="eyebrow">O mně</div>
+          <h2 class="section-title"><span data-cfg="brandName">Adéla Čeřovská</span> — váš prostor pro <em>pohyb i klid</em></h2>
+          <p>
+            Věřím, že péče o tělo má být lidská, srozumitelná a dlouhodobě udržitelná. Ať už chcete získat jistotu ve cvičení, ulevit ztuhlým zádům po náročných dnech, nebo si konečně udělat jasno ve stravování, vše stavíme na individuálním rozhovoru a klidném přístupu.
+          </p>
+
+          <div class="about-rows">
+            <div class="about-row">
+              <div class="about-row-icon"><i data-lucide="route"></i></div>
+              <div>
+                <h3>Sportovní cesta &amp; praxe</h3>
+                <p><span data-cfg="experienceText">[DOPLNIT: vaše praxe a vzdělání]</span></p>
+              </div>
+            </div>
+            <div class="about-row">
+              <div class="about-row-icon"><i data-lucide="award"></i></div>
+              <div>
+                <h3>Certifikace &amp; vzdělání</h3>
+                <p><span data-cfg="certificationsText">[DOPLNIT: absolvované kurzy a certifikace]</span></p>
+              </div>
+            </div>
+            <div class="about-row">
+              <div class="about-row-icon"><i data-lucide="map-pin"></i></div>
+              <div>
+                <h3>Kde se potkáme</h3>
+                <p><span data-cfg="city">Prostějov</span> — <span data-cfg="address">[DOPLNIT: adresa studia v Prostějově]</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-cta-row">
+            <a href="tel:+420000000000" class="btn btn-primary magnetic" data-cfg-href="phoneHref" data-cursor="ZAVOLAT">
+              <i data-lucide="phone"></i>
+              <span>Zavolat</span>
+            </a>
+            <button type="button" class="btn btn-ghost magnetic" data-action="instagram" data-cursor="INSTAGRAM">
+              <i data-lucide="instagram"></i>
+              <span data-cfg="instagramHandle">@[doplnit_instagram]</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SERVICES (Bento) -->
+    <section id="sluzby">
+      <div class="container">
+        <div class="services-head reveal-up">
+          <div>
+            <div class="eyebrow">Služby</div>
+            <h2 class="section-title">Co pro vaše tělo <em>připravuji</em></h2>
+          </div>
+          <p class="section-lead">Vyberte si jednu oblast, nebo pohyb, regeneraci a výživu přirozeně propojte.</p>
+        </div>
+
+        <div class="bento-grid" id="servicesGrid">
+          <!-- Populated cleanly from SITE_CONFIG.services -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MASSAGES (Warm ambient + Sticky crossfade) -->
+    <section class="massages-section accent-warm" id="masaze">
+      <div class="massage-bokeh massage-bokeh--1" aria-hidden="true"></div>
+      <div class="massage-bokeh massage-bokeh--2" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="massage-head reveal-up">
+          <div>
+            <div class="eyebrow eyebrow--warm">Masáže &amp; regenerace</div>
+            <h2 class="section-title">Zpomalte a nechte tělo <em>vydechnout</em></h2>
+            <p class="section-lead">Teplé světlo, klidná atmosféra a dotek přizpůsobený tomu, co vaše svaly i mysl zrovna potřebují.</p>
+          </div>
+          <button type="button" class="btn btn-warm magnetic" id="openWizardFromMassages" data-cursor="DETAIL">
+            <i data-lucide="compass"></i>
+            <span>Nevím, jakou masáž vybrat</span>
+          </button>
+        </div>
+
+        <div class="massage-split">
+          <div class="massage-sticky">
+            <div class="massage-stage" id="massageStage">
+              <!-- Images crossfade dynamically from SITE_CONFIG.massages -->
+              <div class="massage-stage-overlay">
+                <div class="massage-chips">
+                  <span class="chip" id="msChipAtmosphere">Atmosféra: Klidná</span>
+                  <span class="chip" id="msChipFocus">Zaměření: Celé tělo</span>
+                  <span class="chip" id="msChipDuration">Délka: [DOPLNIT min]</span>
+                </div>
+                <div class="massage-stage-title" id="msStageTitle">Relaxační aroma masáž</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="massage-list" id="massageList">
+            <!-- Populated from SITE_CONFIG.massages -->
+          </div>
+        </div>
+
+        <div class="massage-flow reveal-up">
+          <div class="flow-step">
+            <div class="flow-step-num">01</div>
+            <h4>Příchod a domluva</h4>
+            <p>Krátce si řekneme, co vás trápí, jakou intenzitu máte rádi a na co se zaměříme.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">02</div>
+            <h4>Samotná masáž v klidu</h4>
+            <p>Nerušící prostředí a tempo přizpůsobené vám — ať jde o uvolnění, nebo hlubší práci se svaly.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">03</div>
+            <h4>Čas na doznění</h4>
+            <p>Žádný spěch hned ze stolu. Chvilka pro vydechnutí a případná jednoduchá doporučení po masáži.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. NUTRITION -->
+    <section class="accent-sage" id="vyziva">
+      <div class="container nutrition-grid">
+        <div class="nutrition-visual reveal-up">
+          <div class="media-frame nutrition-photo">
+            <img
+              src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1400&q=85"
+              alt="Pestrá vyvážená miska čerstvých surovin"
+              loading="lazy"
+              onerror="this.parentElement.classList.add('is-broken')"
+            />
+            <div class="media-fallback"><i data-lucide="salad"></i><span>Dočasný vizuál výživy</span></div>
+          </div>
+          <div class="nutrition-quote-card">
+            <p>„Skutečné jídlo. Bez hladovění a zbytečných zákazů.“</p>
+          </div>
+        </div>
+
+        <div class="reveal-up">
+          <div class="eyebrow eyebrow--sage">Výživové poradenství</div>
+          <h2 class="section-title">Jídlo, které dává <em>energii</em> i smysl</h2>
+          <p class="section-lead">Místo přísných diet hledáme srozumitelnou strukturu, která zapadne do vašeho běžného týdne.</p>
+
+          <div class="timeline-steps" id="nutritionTimeline">
+            <div class="timeline-rail" aria-hidden="true"><div class="timeline-rail-fill" id="nutritionRailFill"></div></div>
+            <div class="timeline-step">
+              <div class="timeline-dot"></div>
+              <h3>01 · Úvodní rozhovor</h3>
+              <p>Podíváme se na vaše návyky, denní režim, chutě i dosavadní zkušenosti bez hodnocení.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-dot"></div>
+              <h3>02 · Srozumitelný plán</h3>
+              <p>Jednoduchá doporučení pro skladbu talíře, pitný režim a energii během dne.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-dot"></div>
+              <h3>03 · Postupné úpravy</h3>
+              <p>Kroky, které zvládnete v reálném životě — v práci, doma i na cestách.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-dot"></div>
+              <h3>04 · Dlouhodobá opora</h3>
+              <p>Průběžné ladění podle toho, jak se cítíte a jak se vyvíjejí vaše cíle.</p>
+            </div>
+          </div>
+
+          <!-- Collapsible Mifflin-St Jeor Calculator -->
+          <div class="calc-panel" id="calcPanel">
+            <button type="button" class="calc-toggle" id="calcToggle" aria-expanded="false" aria-controls="calcBody">
+              <span class="calc-toggle-left">
+                <i data-lucide="calculator"></i>
+                <span>Orientační kalkulačka denní energie a pitného režimu</span>
+              </span>
+              <i data-lucide="chevron-down" class="calc-chevron"></i>
+            </button>
+            <div class="calc-body" id="calcBody">
+              <div class="calc-body-inner">
+                <div class="calc-form">
+                  <div class="calc-row">
+                    <div class="calc-field">
+                      <label for="calcSex">Pohlaví</label>
+                      <select id="calcSex">
+                        <option value="female" selected>Žena</option>
+                        <option value="male">Muž</option>
+                      </select>
+                    </div>
+                    <div class="calc-field">
+                      <label for="calcAge">Věk (roky)</label>
+                      <input type="number" id="calcAge" min="15" max="99" value="28" />
+                    </div>
+                    <div class="calc-field">
+                      <label for="calcHeight">Výška (cm)</label>
+                      <input type="number" id="calcHeight" min="130" max="230" value="168" />
+                    </div>
+                    <div class="calc-field">
+                      <label for="calcWeight">Váha (kg)</label>
+                      <input type="number" id="calcWeight" min="35" max="220" value="64" />
+                    </div>
+                  </div>
+                  <div class="calc-row">
+                    <div class="calc-field">
+                      <label for="calcActivity">Úroveň aktivity</label>
+                      <select id="calcActivity">
+                        <option value="1.2">Sedavá (minimum pohybu)</option>
+                        <option value="1.375" selected>Lehká (1–3× týdně pohyb)</option>
+                        <option value="1.55">Střední (3–5× týdně pohyb)</option>
+                        <option value="1.725">Vysoká (6–7× týdně pohyb)</option>
+                      </select>
+                    </div>
+                    <div class="calc-field">
+                      <label for="calcGoal">Cíl</label>
+                      <select id="calcGoal">
+                        <option value="-350">Mírná redukce</option>
+                        <option value="0" selected>Udržení &amp; energie</option>
+                        <option value="250">Podpora růstu síly / svalů</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="calc-results">
+                    <div class="calc-stat">
+                      <div class="calc-stat-label">BMR (klidový výdej)</div>
+                      <div class="calc-stat-val" id="resBmr">1 380 kcal</div>
+                    </div>
+                    <div class="calc-stat">
+                      <div class="calc-stat-label">Orientační příjem</div>
+                      <div class="calc-stat-val" id="resTdee">1 900 kcal</div>
+                    </div>
+                    <div class="calc-stat">
+                      <div class="calc-stat-label">Pitný režim</div>
+                      <div class="calc-stat-val" id="resWater">2,2 l</div>
+                    </div>
+                  </div>
+                  <p class="calc-note">Výpočet vychází ze vzorce Mifflin–St Jeor a je čistě orientační. Nenahrazuje individuální konzultaci ani odborné zdravotní doporučení.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. GALLERY -->
+    <section id="galerie">
+      <div class="container">
+        <div class="reveal-up">
+          <div class="eyebrow">Galerie</div>
+          <h2 class="section-title">Nahlédnutí do <em>atmosféry</em></h2>
+          <div class="filter-bar" id="galleryFilters" role="tablist" aria-label="Filtr galerie">
+            <div class="filter-pill-indicator" id="galleryPill"></div>
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Vše</button>
+            <button type="button" class="filter-btn" data-filter="trenink" role="tab" aria-selected="false">Trénink</button>
+            <button type="button" class="filter-btn" data-filter="masaze" role="tab" aria-selected="false">Masáže</button>
+            <button type="button" class="filter-btn" data-filter="vyziva" role="tab" aria-selected="false">Výživa</button>
+            <button type="button" class="filter-btn" data-filter="atmosfera" role="tab" aria-selected="false">Atmosféra</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+        <p class="gallery-demo-note" id="galleryDemoNote">
+          <i data-lucide="info"></i>
+          <span>Zobrazené fotografie jsou dočasné ilustrační snímky a před spuštěním webu je lze snadno nahradit vlastními.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 9. PRICING + 3D GIFT CARD -->
+    <section id="cenik">
+      <div class="container">
+        <div class="reveal-up">
+          <div class="eyebrow">Ceník</div>
+          <h2 class="section-title">Přehledné <em>služby</em> a možnosti</h2>
+          <p class="section-lead">Konkrétní ceny a délky doplníte na jediném místě v objektu <code>SITE_CONFIG</code>.</p>
+
+          <div class="filter-bar" id="pricingTabs" role="tablist" aria-label="Kategorie ceníku">
+            <div class="filter-pill-indicator" id="pricingPill"></div>
+            <button type="button" class="filter-btn is-active" data-price-tab="treninky" role="tab" aria-selected="true">Osobní tréninky</button>
+            <button type="button" class="filter-btn" data-price-tab="masaze" role="tab" aria-selected="false">Masáže</button>
+            <button type="button" class="filter-btn" data-price-tab="vyziva" role="tab" aria-selected="false">Výživa</button>
+            <button type="button" class="filter-btn" data-price-tab="balicky" role="tab" aria-selected="false">Balíčky</button>
+          </div>
+        </div>
+
+        <div class="pricing-list" id="pricingList"></div>
+
+        <!-- 3D Gift Voucher -->
+        <div class="voucher-wrap reveal-up">
+          <div>
+            <div class="eyebrow">Dárkový poukaz</div>
+            <h3 class="section-title" style="font-size: clamp(1.9rem, 3.2vw, 2.75rem);">Darujte čas pro <em>sebe</em></h3>
+            <p class="section-lead" style="margin-bottom: 1.5rem;">
+              Dárkový poukaz na masáž, osobní trénink nebo individuální konzultaci v Prostějově. Vystavení na jméno i hodnotu dle domluvy.
+            </p>
+            <button type="button" class="btn btn-primary magnetic" data-select-service="Dárkový poukaz" data-cursor="DETAIL">
+              <span>Poptat dárkový poukaz</span>
+              <i data-lucide="arrow-right" class="arrow-move"></i>
+            </button>
+          </div>
+          <div class="voucher-stage">
+            <div class="voucher-card" id="voucherCard" data-cursor="DETAIL">
+              <div class="voucher-top">
+                <span>Dárkový poukaz</span>
+                <span data-cfg="city">Prostějov</span>
+              </div>
+              <div class="voucher-title">Chvíle síly, klidu<br />&amp; regenerace</div>
+              <div class="voucher-bottom">
+                <span data-cfg="brandName">Adéla Čeřovská</span>
+                <span>Hodnota: <span data-cfg="voucherValue">[DOPLNIT Kč]</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FIRST MEETING STEPS -->
+    <section id="prvni-setkani">
+      <div class="container">
+        <div class="reveal-up">
+          <div class="eyebrow">Jak to probíhá</div>
+          <h2 class="section-title">První setkání bez <em>stresu</em></h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card reveal-up">
+            <div class="step-num">01</div>
+            <h3>Ozvete se</h3>
+            <p>Stačí krátký telefonát, zpráva na Instagramu nebo vyplněný formulář níže.</p>
+          </div>
+          <div class="step-card reveal-up">
+            <div class="step-num">02</div>
+            <h3>Krátká domluva</h3>
+            <p>Společně sladíme vhodný termín i to, zda chcete začít tréninkem, masáží nebo výživou.</p>
+          </div>
+          <div class="step-card reveal-up">
+            <div class="step-num">03</div>
+            <h3>První návštěva</h3>
+            <p>V klidu si projdeme vaše potřeby a rovnou se zaměříme na první příjemný krok.</p>
+          </div>
+          <div class="step-card reveal-up">
+            <div class="step-num">04</div>
+            <h3>Společná cesta</h3>
+            <p>Pokračujeme tempem, které vám vyhovuje a dává dlouhodobý smysl.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. TESTIMONIALS (controlled by SITE_CONFIG.SHOW_TESTIMONIALS) -->
+    <section class="testimonials-section" id="reference" hidden>
+      <div class="container">
+        <div class="eyebrow">Reference</div>
+        <h2 class="section-title">Slova <em>klientů</em></h2>
+        <div class="testimonial-track" id="testimonialsTrack"></div>
+      </div>
+    </section>
+
+    <!-- 12. FAQ -->
+    <section id="faq">
+      <div class="container faq-grid">
+        <div class="reveal-up">
+          <div class="eyebrow">Časté dotazy</div>
+          <h2 class="section-title">Co vás může <em>zajímat</em></h2>
+          <p class="section-lead">Nenašli jste odpověď na svou otázku? Napište nebo zavolejte — ráda vše projdu individuálně.</p>
+        </div>
+        <div class="faq-list reveal-up" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- 13. CONTACT & FORM -->
+    <section id="kontakt">
+      <div class="container">
+        <div class="reveal-up">
+          <div class="eyebrow">Kontakt &amp; rezervace</div>
+          <h2 class="section-title">Domluvme si váš <em>termín</em></h2>
+          <p class="section-lead">Vyberte si způsob, který je vám nejbližší. Všechny kontaktní údaje jsou řízené z <code>SITE_CONFIG</code>.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left column -->
+          <div class="contact-cards reveal-up">
+            <div class="contact-card contact-card--phone">
+              <div class="contact-card-label"><i data-lucide="phone"></i><span>Telefon</span></div>
+              <a href="tel:+420000000000" class="contact-phone-num" data-cfg-href="phoneHref" data-cfg="phoneDisplay" data-cursor="ZAVOLAT">000 000 000</a>
+              <div class="contact-btn-row">
+                <a href="tel:+420000000000" class="btn btn-primary btn-sm magnetic" data-cfg-href="phoneHref" data-cursor="ZAVOLAT">
+                  <i data-lucide="phone-call"></i><span>Zavolat hned</span>
+                </a>
+                <button type="button" class="btn btn-ghost btn-sm" id="copyPhoneBtn">
+                  <i data-lucide="copy"></i><span>Kopírovat číslo</span>
+                </button>
+                <a href="#" class="btn btn-ghost btn-sm" id="whatsappBtn" style="display:none;" target="_blank" rel="noopener">
+                  <i data-lucide="message-circle"></i><span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-card-label"><i data-lucide="instagram"></i><span>Instagram</span></div>
+              <div style="font-size: 1.15rem; font-weight: 500; margin-bottom: 0.75rem;" data-cfg="instagramHandle">@[doplnit_instagram]</div>
+              <button type="button" class="btn btn-ghost btn-sm" data-action="instagram" data-cursor="INSTAGRAM">
+                <i data-lucide="external-link"></i><span>Otevřít profil</span>
+              </button>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-meta-list">
+                <div class="contact-meta-row">
+                  <i data-lucide="mail"></i>
+                  <div><strong>E-mail</strong><span data-cfg="email">[DOPLNIT: kontaktní e-mail]</span></div>
+                </div>
+                <div class="contact-meta-row">
+                  <i data-lucide="map-pin"></i>
+                  <div><strong>Adresa</strong><span data-cfg="address">[DOPLNIT: adresa studia v Prostějově]</span></div>
+                </div>
+                <div class="contact-meta-row">
+                  <i data-lucide="clock"></i>
+                  <div><strong>Otevírací doba</strong><span data-cfg="openingHours">[DOPLNIT: otevírací doba dle objednání]</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="map-frame">
+              <iframe
+                title="Mapa centra Prostějova"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=17.0958%2C49.4619%2C17.1278%2C49.4819&amp;layer=mapnik&amp;marker=49.4719%2C17.1118"
+              ></iframe>
+              <div class="map-links">
+                <span>Orientační poloha: Prostějov</span>
+                <div style="display:flex; gap:0.9rem;">
+                  <a href="https://maps.google.com/?q=49.4719,17.1118" target="_blank" rel="noopener">Google Maps <i data-lucide="arrow-up-right"></i></a>
+                  <a href="https://mapy.cz/zakladni?x=17.1118&y=49.4719&z=14" target="_blank" rel="noopener">Mapy.cz <i data-lucide="arrow-up-right"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column: Form -->
+          <div class="form-card reveal-up">
+            <form id="contactForm" class="form-grid" novalidate>
+              <div class="hp-field" aria-hidden="true">
+                <label for="websiteHp">Nevyplňujte</label>
+                <input type="text" id="websiteHp" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="field" data-field="name">
+                <input type="text" id="fName" name="name" placeholder=" " required autocomplete="name" />
+                <label for="fName">Jméno a příjmení *</label>
+                <div class="field-error">Prosím zadejte své jméno.</div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field" data-field="phone">
+                  <input type="tel" id="fPhone" name="phone" placeholder=" " required autocomplete="tel" />
+                  <label for="fPhone">Telefon *</label>
+                  <div class="field-error">Prosím uveďte platné telefonní číslo.</div>
+                </div>
+                <div class="field" data-field="email">
+                  <input type="email" id="fEmail" name="email" placeholder=" " autocomplete="email" />
+                  <label for="fEmail">E-mail (volitelný)</label>
+                  <div class="field-error">Zkontrolujte prosím formát e-mailu.</div>
+                </div>
+              </div>
+
+              <div class="field" data-field="service">
+                <select id="fService" name="service" required></select>
+                <label for="fService">Služba</label>
+                <div class="field-error">Vyberte prosím službu.</div>
+              </div>
+
+              <div>
+                <span style="font-size:0.78rem; color:var(--text-soft);">Preferovaný čas</span>
+                <div class="time-pills" id="timePills">
+                  <button type="button" class="time-pill is-selected" data-time="Ráno / dopoledne">Ráno / dopoledne</button>
+                  <button type="button" class="time-pill" data-time="Odpoledne">Odpoledne</button>
+                  <button type="button" class="time-pill" data-time="Podvečer">Podvečer</button>
+                  <button type="button" class="time-pill" data-time="Kdykoliv dle domluvy">Kdykoliv</button>
+                </div>
+              </div>
+
+              <div class="field" data-field="message">
+                <textarea id="fMessage" name="message" maxlength="800" placeholder=" "></textarea>
+                <label for="fMessage">Krátká zpráva (cíl, potíže, dotaz…)</label>
+                <div class="char-counter"><span id="charCount">0</span> / 800</div>
+              </div>
+
+              <div class="field" data-field="consent">
+                <div class="consent-row">
+                  <input type="checkbox" id="fConsent" name="consent" required />
+                  <label for="fConsent" style="position:static; transform:none; pointer-events:auto; color:var(--text-muted); font-size:0.82rem;">
+                    Souhlasím se zpracováním osobních údajů za účelem odpovědi na poptávku (<button type="button" id="openGdprFromForm">GDPR informace</button>).
+                  </label>
+                </div>
+                <div class="field-error">Pro odeslání je potřeba potvrdit souhlas.</div>
+              </div>
+
+              <button type="submit" class="btn btn-primary magnetic" id="submitBtn" style="width:100%;">
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Odeslat poptávku</span>
+                <i data-lucide="send"></i>
+              </button>
+            </form>
+
+            <!-- Confirmation state -->
+            <div class="form-result" id="formResult" aria-live="polite">
+              <svg class="checkmark-svg" viewBox="0 0 52 52">
+                <circle class="checkmark-circle" cx="26" cy="26" r="25" />
+                <path class="checkmark-path" d="M14 27l7.5 7.5L38 18" />
+              </svg>
+              <h3 id="formResultTitle">Poptávka je připravena</h3>
+              <p id="formResultDesc" style="color:var(--text-muted); font-size:0.92rem; margin:0.5rem 0 0;"></p>
+              <div class="recap-box" id="formRecap"></div>
+              <div class="contact-btn-row" style="justify-content:center;">
+                <button type="button" class="btn btn-primary btn-sm" id="copyMessageBtn">
+                  <i data-lucide="copy"></i><span>Zkopírovat zprávu</span>
+                </button>
+                <a href="#" class="btn btn-ghost btn-sm" id="mailtoRecapBtn">
+                  <i data-lucide="mail"></i><span>Otevřít v e-mailu</span>
+                </a>
+                <a href="tel:+420000000000" class="btn btn-ghost btn-sm" data-cfg-href="phoneHref">
+                  <i data-lucide="phone"></i><span>Zavolat</span>
+                </a>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="resetFormBtn" style="margin-top:1.1rem;">Poslat další zprávu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 14. Mobile Bottom Dock -->
+  <nav class="mobile-dock" id="mobileDock" aria-label="Rychlé akce">
+    <a href="tel:+420000000000" data-cfg-href="phoneHref"><i data-lucide="phone"></i><span>Zavolat</span></a>
+    <button type="button" data-action="instagram"><i data-lucide="instagram"></i><span>Instagram</span></button>
+    <a href="#kontakt" class="dock-primary"><i data-lucide="calendar"></i><span>Napsat</span></a>
+  </nav>
+
+  <!-- Back to top -->
+  <button type="button" class="back-top" id="backTop" aria-label="Zpět nahoru">
+    <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" id="backTopCircle" /></svg>
+    <i data-lucide="arrow-up"></i>
+  </button>
+
+  <!-- 15. FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin:0; max-width:30ch;">
+            Osobní fitness trénink, relaxační a regenerační masáže a výživové poradenství v Prostějově.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigace</h4>
+          <ul>
+            <li><a href="#o-mne">O mně</a></li>
+            <li><a href="#sluzby">Služby</a></li>
+            <li><a href="#masaze">Masáže &amp; regenerace</a></li>
+            <li><a href="#vyziva">Výživové poradenství</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Informace</h4>
+          <ul>
+            <li><a href="#galerie">Galerie</a></li>
+            <li><a href="#cenik">Ceník</a></li>
+            <li><a href="#faq">Časté dotazy</a></li>
+            <li><button type="button" id="openGdprFromFooter" style="color:inherit;">Ochrana údajů (GDPR)</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kontakt</h4>
+          <ul>
+            <li><a href="tel:+420000000000" data-cfg-href="phoneHref" data-cfg="phoneDisplay">000 000 000</a></li>
+            <li><span data-cfg="email">[DOPLNIT: kontaktní e-mail]</span></li>
+            <li><span data-cfg="address">[DOPLNIT: adresa studia v Prostějově]</span></li>
+            <li><button type="button" data-action="instagram" data-cfg="instagramHandle" style="color:var(--accent);">@[doplnit_instagram]</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">ADÉLA ČEŘOVSKÁ</div>
+
+      <div class="footer-bottom">
+        <span>© <span id="yearNow">2026</span> <span data-cfg="brandName">Adéla Čeřovská</span></span>
+        <span>IČO: <span data-cfg="ico">[DOPLNIT: IČO]</span></span>
+        <span><button type="button" id="openGdprFromBottom" style="color:inherit;">GDPR &amp; Zásady soukromí</button></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Generic Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal="detailModal" aria-label="Zavřít"><i data-lucide="x"></i></button>
+      <div class="eyebrow" id="detailModalEyebrow">Detail</div>
+      <h3 id="detailModalTitle"></h3>
+      <p id="detailModalText" style="color:var(--text-muted); font-size:0.95rem;"></p>
+      <ul class="modal-list" id="detailModalList"></ul>
+      <p id="detailModalNote" style="font-size:0.82rem; color:var(--text-soft);"></p>
+      <div class="contact-btn-row" style="margin-top:1.5rem;">
+        <button type="button" class="btn btn-primary btn-sm" id="detailModalCta">Poptat tuto službu</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="detailModal">Zavřít</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Step Massage Wizard Modal -->
+  <div class="modal-backdrop" id="wizardModal" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal="wizardModal" aria-label="Zavřít"><i data-lucide="x"></i></button>
+      <div class="eyebrow eyebrow--warm" id="wizardStepLabel">Krok 1 ze 3</div>
+      <h3 id="wizardTitle">Co od setkání nejvíce potřebujete?</h3>
+      <div class="wizard-options" id="wizardOptions"></div>
+      <div class="contact-btn-row" style="justify-content:space-between;">
+        <button type="button" class="btn btn-ghost btn-sm" id="wizardBackBtn" style="visibility:hidden;">Zpět</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="wizardRestartBtn" style="display:none;">Zkusit znovu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GDPR Modal -->
+  <div class="modal-backdrop" id="gdprModal" role="dialog" aria-modal="true" aria-labelledby="gdprTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal="gdprModal" aria-label="Zavřít"><i data-lucide="x"></i></button>
+      <div class="eyebrow">GDPR šablona</div>
+      <h3 id="gdprTitle">Zpracování osobních údajů</h3>
+      <p style="color:var(--text-muted); font-size:0.9rem;">
+        Toto je dočasná informační šablona — před ostrým spuštěním prosím doplňte správce a zkontrolujte text s ohledem na vaše podnikání.
+      </p>
+      <ul class="modal-list">
+        <li><strong>Správce:</strong> <span data-cfg="brandName">Adéla Čeřovská</span>, <span data-cfg="address">[DOPLNIT: adresa studia v Prostějově]</span>, IČO: <span data-cfg="ico">[DOPLNIT: IČO]</span>.</li>
+        <li><strong>Účel:</strong> Odpověď na poptávku, domluva termínu tréninku, masáže nebo konzultace.</li>
+        <li><strong>Rozsah údajů:</strong> Jméno, telefon, případně e-mail a text zprávy z formuláře.</li>
+        <li><strong>Kontakt pro uplatnění práv:</strong> <span data-cfg="email">[DOPLNIT: kontaktní e-mail]</span>.</li>
+      </ul>
+      <button type="button" class="btn btn-primary btn-sm" data-close-modal="gdprModal">Rozumím</button>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Prohlížeč fotografií">
+    <div class="lightbox-bar">
+      <span id="lightboxCount" class="tabular">1 / 1</span>
+      <button type="button" class="icon-btn" id="lightboxClose" aria-label="Zavřít lightbox" style="color:#F5F0E8; border-color:rgba(245,240,232,0.3);"><i data-lucide="x"></i></button>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Předchozí"><i data-lucide="chevron-left"></i></button>
+    <img id="lightboxImg" src="" alt="" />
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Další"><i data-lucide="chevron-right"></i></button>
+    <div class="lightbox-cap" id="lightboxCap"></div>
+  </div>
+
+  <!-- CDN Libraries with graceful fallback -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+  <script>
+    /* =====================================================================
+       CENTRÁLNÍ KONFIGURACE WEBU — JEDINÉ MÍSTO PRO ÚPRAVY
+       ===================================================================== */
+    const SITE_CONFIG = {
+      brandName: "Adéla Čeřovská",
+      brandSub: "Prostějov · Fitness & Masáže",
+      heroEyebrow: "Prostějov · Trénink, masáže & výživa",
+      city: "Prostějov",
+      phoneDisplay: "000 000 000",
+      phoneHref: "tel:+420000000000",
+      email: "[DOPLNIT: kontaktní e-mail]",
+      emailRaw: "", // Po vyplnění např. "info@example.cz" se zaktivní odkaz mailto
+      instagramHandle: "@[doplnit_instagram]",
+      instagramUrl: "", // Po vyplnění např. "https://instagram.com/vas_ucet" se otevře profil
+      whatsappUrl: "", // Volitelné, např. "https://wa.me/420XXXXXXXXX"
+      address: "[DOPLNIT: adresa studia v Prostějově]",
+      openingHours: "[DOPLNIT: otevírací doba dle objednání]",
+      ico: "[DOPLNIT: IČO]",
+      experienceText: "[DOPLNIT: vaše praxe a vzdělání]",
+      certificationsText: "[DOPLNIT: absolvované kurzy a certifikace]",
+      voucherValue: "[DOPLNIT Kč]",
+      formEndpoint: "", // Např. Formspree / Web3Forms endpoint pro ostré odesílání
+      SHOW_DEMO_GALLERY_NOTE: true,
+      SHOW_TESTIMONIALS: false,
+      testimonials: [
+        // Po zapnutí SHOW_TESTIMONIALS: true sem vložte skutečné recenze:
+        // { quote: "Text recenze…", author: "Jméno", role: "Osobní trénink" }
+      ],
+      services: [
+        {
+          id: "osobni-trenink",
+          title: "Osobní fitness trénink (1 na 1)",
+          desc: "Individuálně vedené lekce se zaměřením na správnou techniku, sílu a jistotu v pohybu.",
+          meta: "[DOPLNIT min] · [DOPLNIT Kč]",
+          colClass: "bento-col-5",
+          icon: "dumbbell",
+          details: [
+            "Úvodní diagnostika pohybu a nastavení cíle",
+            "Trénink přizpůsobený vaší aktuální kondici",
+            "Průběžná korekce techniky a dýchání",
+            "Délka i cena: [DOPLNIT min] / [DOPLNIT Kč]"
+          ],
+          note: "Vhodné pro úplné začátečníky i pokročilé."
+        },
+        {
+          id: "masaze-regenerace",
+          title: "Masáže & regenerace",
+          desc: "Relaxační, sportovní i cílené masáže pro uvolnění zad, šíje a hlubší klid po náročných dnech.",
+          meta: "5 typů masáží · Prostějov",
+          colClass: "bento-col-7 service-card--featured service-card--warm",
+          icon: "hand-heart",
+          image: "https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&w=1400&q=85",
+          jumpTo: "#masaze"
+        },
+        {
+          id: "vyzivove-poradenstvi",
+          title: "Výživové poradenství",
+          desc: "Srozumitelné vedení bez extrémních diet. Přirozená skladba jídelníčku pro váš denní režim.",
+          meta: "Konzultace · [DOPLNIT Kč]",
+          colClass: "bento-col-4 service-card--sage",
+          icon: "salad",
+          details: [
+            "Rozbor současných stravovacích návyků",
+            "Praktická doporučení pro energii a sytost",
+            "Podpora pitného režimu a pravidelnosti",
+            "Cena konzultace: [DOPLNIT Kč]"
+          ],
+          note: "Založeno na udržitelných návycích bez zbytečných zákazů."
+        },
+        {
+          id: "plan-na-miru",
+          title: "Tréninkový plán na míru",
+          desc: "Strukturovaný rozpis cviků pro posilovnu nebo domácí prostředí. [DOPLNIT dle nabídky]",
+          meta: "[DOPLNIT dle nabídky]",
+          colClass: "bento-col-4",
+          icon: "clipboard-list",
+          details: [
+            "Rozpis na míru vašemu vybavení a času",
+            "Doporučení pro rozcvičení a regeneraci",
+            "Možnost konzultace úprav [DOPLNIT]"
+          ],
+          note: "[DOPLNIT dle nabídky]"
+        },
+        {
+          id: "mobilita-zada",
+          title: "Mobilita, zdravá záda & protažení",
+          desc: "Cílená práce na rozsahu pohybu, uvolnění sedavého přetížení a stabilitě středu těla. [DOPLNIT dle nabídky]",
+          meta: "[DOPLNIT dle nabídky]",
+          colClass: "bento-col-4",
+          icon: "accessibility",
+          details: [
+            "Šetrná cvičení pro krční a bederní páteř",
+            "Zlepšení pohyblivosti kyčlí a ramen",
+            "Dechové techniky pro uvolnění napětí"
+          ],
+          note: "[DOPLNIT dle nabídky]"
+        },
+        {
+          id: "parove-lekce",
+          title: "Skupinové / párové lekce",
+          desc: "Společný pohyb ve dvou nebo v malé skupině pro motivaci a dobrou náladu. [DOPLNIT dle nabídky]",
+          meta: "[DOPLNIT dle nabídky]",
+          colClass: "bento-col-12",
+          icon: "users",
+          details: [
+            "Cvičení v malé, klidné skupině nebo ve dvojici",
+            "Tempo i zátěž upravené pro každého",
+            "Termíny a cena: [DOPLNIT dle nabídky]"
+          ],
+          note: "[DOPLNIT dle nabídky]"
+        }
+      ],
+      massages: [
+        {
+          id: "relax-aroma",
+          title: "Relaxační aroma masáž",
+          desc: "Pomalé, plynulé tahy pro zklidnění mysli, uvolnění stresu a příjemný pocit lehkosti.",
+          atmosphere: "Klidná",
+          focus: "Celé tělo",
+          duration: "[DOPLNIT min]",
+          price: "[DOPLNIT Kč]",
+          intensity: 1,
+          intensityLabel: "Jemná",
+          image: "https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&w=1400&q=85",
+          details: [
+            "Volba jemné relaxační vůně dle preferencí",
+            "Plynulé hmaty podporující hluboký odpočinek",
+            "Ideální po náročném pracovním týdnu"
+          ],
+          contra: "V případě akutního onemocnění, horečky, zánětu nebo těhotenství se předem domluvíme individuálně [DOPLNIT kontraindikace]."
+        },
+        {
+          id: "sport-regen",
+          title: "Sportovní & regenerační masáž",
+          desc: "Cílená péče po zátěži nebo před sportovním výkonem pro lepší uvolnění unavených svalů.",
+          atmosphere: "Energická",
+          focus: "Svaly & regenerace",
+          duration: "[DOPLNIT min]",
+          price: "[DOPLNIT Kč]",
+          intensity: 3,
+          intensityLabel: "Hloubková",
+          image: "https://images.pexels.com/photos/4587700/pexels-photo-4587700.jpeg?auto=compress&cs=tinysrgb&w=1400",
+          details: [
+            "Intenzivnější práce s přetíženými svalovými partiemi",
+            "Podpora regenerace po běhu, tréninku či sportu",
+            "Individuální síla tlaku podle domluvy"
+          ],
+          contra: "Nevhodné při akutních úrazech nebo zánětech [DOPLNIT kontraindikace]."
+        },
+        {
+          id: "zada-sije",
+          title: "Masáž zad, šíje a ramen",
+          desc: "Oblíbená volba při sedavé práci, napětí v ramenou a ztuhlosti horní poloviny těla.",
+          atmosphere: "Uvolňující",
+          focus: "Záda, šíje, ramena",
+          duration: "[DOPLNIT min]",
+          price: "[DOPLNIT Kč]",
+          intensity: 2,
+          intensityLabel: "Střední",
+          image: "https://images.pexels.com/photos/10894308/pexels-photo-10894308.jpeg?auto=compress&cs=tinysrgb&w=1400",
+          details: [
+            "Zaměření na nejčastěji přetížená místa",
+            "Uvolnění svalových uzlíků a šíje",
+            "Tipy na jednoduché protažení mezi návštěvami"
+          ],
+          contra: "Při výrazných potížích s páteří doporučujeme konzultaci předem [DOPLNIT kontraindikace]."
+        },
+        {
+          id: "lavove-kameny",
+          title: "Masáž lávovými kameny [DOPLNIT]",
+          desc: "Příjemné prohřátí hladkými kameny pro hluboké uvolnění svalů a zklidnění celého těla.",
+          atmosphere: "Hřejivá",
+          focus: "Teplo & relax",
+          duration: "[DOPLNIT min]",
+          price: "[DOPLNIT Kč]",
+          intensity: 2,
+          intensityLabel: "Střední",
+          image: "https://images.pexels.com/photos/6187657/pexels-photo-6187657.jpeg?auto=compress&cs=tinysrgb&w=1400",
+          details: [
+            "Kombinace teplých kamenů a plynulých tahů",
+            "Vhodné především v chladnějších měsících",
+            "Dostupnost a délka: [DOPLNIT]"
+          ],
+          contra: "Nevhodné při přecitlivělosti na teplo nebo zánětlivých stavech [DOPLNIT kontraindikace]."
+        },
+        {
+          id: "celotelovy-ritual",
+          title: "Celotělový relaxační rituál [DOPLNIT]",
+          desc: "Delší, nerušený čas pro kompletní zpomalení a soustředěnou péči od hlavy až k patám.",
+          atmosphere: "Hluboký klid",
+          focus: "Celotělová péče",
+          duration: "[DOPLNIT min]",
+          price: "[DOPLNIT Kč]",
+          intensity: 1,
+          intensityLabel: "Jemná",
+          image: "https://images.unsplash.com/photo-1630381260593-45e8f922997b?auto=format&fit=crop&w=1400&q=85",
+          details: [
+            "Delší blok času jen pro vás bez spěchu",
+            "Propojení relaxačních technik a jemného uvolnění",
+            "Detail složení rituálu: [DOPLNIT]"
+          ],
+          contra: "Před masáží krátce projdeme váš aktuální zdravotní stav [DOPLNIT kontraindikace]."
+        }
+      ],
+      pricing: {
+        treninky: [
+          { title: "Osobní trénink (1 na 1)", desc: "Individuální lekce včetně přípravy a korekce techniky. Délka: [DOPLNIT min]", price: "[DOPLNIT Kč]", service: "Osobní fitness trénink (1 na 1)" },
+          { title: "Párový trénink (2 osoby)", desc: "Společné vedení ve dvou. [DOPLNIT dle nabídky]", price: "Na dotaz", service: "Skupinové / párové lekce" },
+          { title: "Mobilita & zdravá záda", desc: "Lekce zaměřená na uvolnění a rozsah pohybu. [DOPLNIT dle nabídky]", price: "[DOPLNIT Kč]", service: "Mobilita, zdravá záda & protažení" }
+        ],
+        masaze: [
+          { title: "Relaxační aroma masáž", desc: "Délka: [DOPLNIT min]", price: "[DOPLNIT Kč]", service: "Relaxační aroma masáž" },
+          { title: "Sportovní & regenerační masáž", desc: "Délka: [DOPLNIT min]", price: "[DOPLNIT Kč]", service: "Sportovní & regenerační masáž" },
+          { title: "Masáž zad, šíje a ramen", desc: "Délka: [DOPLNIT min]", price: "[DOPLNIT Kč]", service: "Masáž zad, šíje a ramen" },
+          { title: "Masáž lávovými kameny [DOPLNIT]", desc: "Délka: [DOPLNIT min]", price: "[DOPLNIT Kč]", service: "Masáž lávovými kameny [DOPLNIT]" },
+          { title: "Celotělový relaxační rituál [DOPLNIT]", desc: "Délka: [DOPLNIT min]", price: "[DOPLNIT Kč]", service: "Celotělový relaxační rituál [DOPLNIT]" }
+        ],
+        vyziva: [
+          { title: "Úvodní výživová konzultace", desc: "Rozbor návyků a praktický směr. Délka: [DOPLNIT min]", price: "[DOPLNIT Kč]", service: "Výživové poradenství" },
+          { title: "Následná kontrolní konzultace", desc: "Úprava doporučení a zpětná vazba. [DOPLNIT min]", price: "[DOPLNIT Kč]", service: "Výživové poradenství" },
+          { title: "Tréninkový plán na míru", desc: "Rozpis dle vašeho cíle a vybavení. [DOPLNIT dle nabídky]", price: "Na dotaz", service: "Tréninkový plán na míru" }
+        ],
+        balicky: [
+          { title: "Balíček 5 / 10 osobních tréninků", desc: "Zvýhodněné bloky pravidelné spolupráce. [DOPLNIT dle nabídky]", price: "[DOPLNIT Kč]", service: "Balíček tréninků" },
+          { title: "Kombinace: Trénink + regenerační masáž", desc: "Propojení aktivního pohybu a klidné péče. [DOPLNIT dle nabídky]", price: "Na dotaz", service: "Kombinovaný balíček" },
+          { title: "Dárkový poukaz", desc: "Na libovolnou službu nebo hodnotu dle domluvy.", price: "[DOPLNIT Kč]", service: "Dárkový poukaz" }
+        ]
+      },
+      gallery: [
+        { cat: "trenink", src: "https://images.pexels.com/photos/6539792/pexels-photo-6539792.jpeg?auto=compress&cs=tinysrgb&w=1400", cap: "Osobní trénink 1 na 1", layout: "is-tall" },
+        { cat: "masaze", src: "https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&w=1400&q=85", cap: "Relaxační aroma masáž", layout: "is-wide" },
+        { cat: "vyziva", src: "https://images.unsplash.com/photo-1598514983318-2f64f8f4796c?auto=format&fit=crop&w=1400&q=85", cap: "Vyvážené jídlo pro energii", layout: "" },
+        { cat: "atmosfera", src: "https://images.pexels.com/photos/35884502/pexels-photo-35884502.jpeg?auto=compress&cs=tinysrgb&w=1400", cap: "Klidný wellness interiér", layout: "" },
+        { cat: "trenink", src: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1400&q=85", cap: "Mobilita a plynulý pohyb", layout: "" },
+        { cat: "trenink", src: "https://images.pexels.com/photos/8436465/pexels-photo-8436465.jpeg?auto=compress&cs=tinysrgb&w=1400", cap: "Vědomý strečink a dech", layout: "" },
+        { cat: "masaze", src: "https://images.pexels.com/photos/6187657/pexels-photo-6187657.jpeg?auto=compress&cs=tinysrgb&w=1400", cap: "Prohřátí lávovými kameny", layout: "is-wide" },
+        { cat: "trenink", src: "https://images.pexels.com/photos/260352/pexels-photo-260352.jpeg?auto=compress&cs=tinysrgb&w=1400", cap: "Silové zázemí", layout: "" },
+        { cat: "vyziva", src: "https://images.unsplash.com/photo-1551028150-64b9f398f678?auto=format&fit=crop&w=1400&q=85", cap: "Čerstvé suroviny a přirozenost", layout: "" },
+        { cat: "atmosfera", src: "https://images.unsplash.com/photo-1615766553246-9147b6d50e90?auto=format&fit=crop&w=1400&q=85", cap: "Péče o tělo v klidném tempu", layout: "" }
+      ],
+      faqs: [
+        { q: "Musím mít před prvním tréninkem dobrou kondici?", a: "Vůbec ne. Vše nastavujeme podle vaší aktuální úrovně, zdravotních možností i zkušeností. Začínáme s respektem a bez zbytečného tlaku." },
+        { q: "Co si vzít s sebou na osobní trénink?", a: "Pohodlné sportovní oblečení, čistou pevnou obuv, lahev s vodou a malý ručník. Vše ostatní si případně upřesníme při domluvě." },
+        { q: "Jak se připravit na masáž?", a: "Doporučujeme přijít v klidu, nepřejídat se těsně před masáží a během dne pít dostatek vody. Šperky si před začátkem sundáte." },
+        { q: "Kdy není masáž vhodná (kontraindikace)?", a: "Obecně se masáž nedoporučuje při akutním onemocnění, horečce, zánětech, infekčních stavech či bezprostředně po některých úrazech. Konkrétní seznam: [DOPLNIT dle nabídky]." },
+        { q: "Jak probíhá zrušení nebo přesun termínu?", a: "Pravidla pro změnu nebo storno termínu doplníte zde: [DOPLNIT: storno podmínky]." },
+        { q: "Kde v Prostějově se potkáme a dá se zaparkovat?", a: "Přesnou adresu i možnosti parkování doplníte v SITE_CONFIG: [DOPLNIT: adresa studia v Prostějově]." },
+        { q: "Nabízíte dárkové poukazy?", a: "Ano, dárkový poukaz lze poptat přes formulář níže, telefonicky nebo zprávou na Instagramu." },
+        { q: "Jak vás mohu nejrychleji kontaktovat?", a: "Nejrychlejší je krátký telefonát, zpráva přes Instagram nebo nezávazná poptávka přímo ve formuláři na této stránce." }
+      ]
+    };
+
+    /* =====================================================================
+       INIT & HELPERS
+       ===================================================================== */
+    const $ = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lenisInstance = null;
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function showToast(msg) {
+      const wrap = $('#toastWrap');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-8px)';
+        el.style.transition = 'opacity 0.25s, transform 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function populateConfig() {
+      $$('[data-cfg]').forEach(el => {
+        const key = el.getAttribute('data-cfg');
+        if (SITE_CONFIG[key] !== undefined) el.textContent = SITE_CONFIG[key];
+      });
+      $$('[data-cfg-href]').forEach(el => {
+        const key = el.getAttribute('data-cfg-href');
+        if (SITE_CONFIG[key]) el.setAttribute('href', SITE_CONFIG[key]);
+      });
+
+      const waBtn = $('#whatsappBtn');
+      if (SITE_CONFIG.whatsappUrl) {
+        waBtn.style.display = 'inline-flex';
+        waBtn.href = SITE_CONFIG.whatsappUrl;
+      }
+
+      $('#galleryDemoNote').style.display = SITE_CONFIG.SHOW_DEMO_GALLERY_NOTE ? 'inline-flex' : 'none';
+      $('#yearNow').textContent = new Date().getFullYear();
+
+      // JSON-LD (only verified/configured fields)
+      const ld = {
+        "@context": "https://schema.org",
+        "@type": "HealthAndBeautyBusiness",
+        "name": SITE_CONFIG.brandName,
+        "telephone": SITE_CONFIG.phoneHref.replace('tel:', ''),
+        "areaServed": { "@type": "City", "name": SITE_CONFIG.city },
+        "address": { "@type": "PostalAddress", "addressLocality": SITE_CONFIG.city, "addressCountry": "CZ" }
+      };
+      if (SITE_CONFIG.instagramUrl) ld.sameAs = [SITE_CONFIG.instagramUrl];
+      if (SITE_CONFIG.emailRaw) ld.email = SITE_CONFIG.emailRaw;
+      $('#ld-json').textContent = JSON.stringify(ld);
+    }
+
+    function handleInstagramClick() {
+      if (SITE_CONFIG.instagramUrl) {
+        window.open(SITE_CONFIG.instagramUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        showToast('Odkaz na Instagram zatím není doplněn v SITE_CONFIG.');
+      }
+    }
+
+    /* =====================================================================
+       RENDER DYNAMIC SECTIONS
+       ===================================================================== */
+    function renderServices() {
+      const grid = $('#servicesGrid');
+      grid.innerHTML = SITE_CONFIG.services.map(s => {
+        const isFeat = s.colClass.includes('service-card--featured');
+        const bg = s.image ? `
+          <div class="service-card-bg media-frame">
+            <img src="${s.image}" alt="${s.title}" loading="lazy" onerror="this.parentElement.classList.add('is-broken')" />
+          </div>` : '';
+        const actionHtml = s.jumpTo
+          ? `<a href="${s.jumpTo}" class="link-arrow">Prohlédnout masáže <i data-lucide="arrow-right"></i></a>`
+          : `<button type="button" class="link-arrow" data-service-modal="${s.id}">Zjistit více <i data-lucide="arrow-right"></i></button>`;
+        return `
+          <article class="spotlight-card service-card ${s.colClass} reveal-up" data-cursor="${isFeat ? 'MASÁŽ' : 'DETAIL'}">
+            ${bg}
+            <div>
+              <div class="service-icon-wrap"><i data-lucide="${s.icon}"></i></div>
+              <h3>${s.title}</h3>
+              <p>${s.desc}</p>
+            </div>
+            <div class="service-footer">
+              <span class="service-meta tabular">${s.meta}</span>
+              ${actionHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderMassages() {
+      const stage = $('#massageStage');
+      const list = $('#massageList');
+      const imgsHtml = SITE_CONFIG.massages.map((m, i) => `
+        <img src="${m.image}" alt="${m.title}" class="${i === 0 ? 'is-active' : ''}" data-ms-img="${i}" loading="lazy" />
+      `).join('');
+      stage.insertAdjacentHTML('afterbegin', imgsHtml);
+
+      list.innerHTML = SITE_CONFIG.massages.map((m, i) => {
+        const dots = [1, 2, 3].map(d => `<i class="${d <= m.intensity ? 'is-on' : ''}"></i>`).join('');
+        return `
+          <article class="massage-item ${i === 0 ? 'is-active' : ''}" data-ms-index="${i}" data-cursor="MASÁŽ">
+            <div class="massage-item-top">
+              <h3>${m.title}</h3>
+              <span class="massage-price">${m.price}</span>
+            </div>
+            <p>${m.desc}</p>
+            <div class="massage-meta-row">
+              <span class="intensity-dots" title="Intenzita: ${m.intensityLabel}">${dots} <span style="margin-left:4px;">${m.intensityLabel}</span></span>
+              <span><i data-lucide="clock" style="width:14px;height:14px;vertical-align:-2px;margin-right:3px;"></i>${m.duration}</span>
+              <span>${m.focus}</span>
+            </div>
+            <div class="massage-actions">
+              <button type="button" class="btn btn-ghost btn-sm" data-ms-detail="${i}">Co masáž obnáší</button>
+              <button type="button" class="btn btn-warm btn-sm" data-select-service="${m.title}">Poptat tuto masáž</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      setActiveMassage(0);
+    }
+
+    function setActiveMassage(idx) {
+      const m = SITE_CONFIG.massages[idx];
+      if (!m) return;
+      $$('[data-ms-img]').forEach(img => img.classList.toggle('is-active', Number(img.dataset.msImg) === idx));
+      $$('[data-ms-index]').forEach(item => item.classList.toggle('is-active', Number(item.dataset.msIndex) === idx));
+      $('#msChipAtmosphere').textContent = `Atmosféra: ${m.atmosphere}`;
+      $('#msChipFocus').textContent = `Zaměření: ${m.focus}`;
+      $('#msChipDuration').textContent = `Délka: ${m.duration}`;
+      $('#msStageTitle').textContent = m.title;
+    }
+
+    let currentGalleryFilter = 'all';
+    let visibleGallery = [];
+    function renderGallery(filter = 'all') {
+      currentGalleryFilter = filter;
+      visibleGallery = filter === 'all' ? SITE_CONFIG.gallery : SITE_CONFIG.gallery.filter(g => g.cat === filter);
+      $('#galleryGrid').innerHTML = visibleGallery.map((g, i) => `
+        <button type="button" class="gallery-item media-frame ${filter === 'all' ? g.layout : ''}" data-lb-idx="${i}" data-cursor="ZVĚTŠIT" aria-label="Zvětšit: ${g.cap}">
+          <img src="${g.src}" alt="${g.cap}" loading="lazy" onerror="this.parentElement.classList.add('is-broken')" />
+          <div class="media-fallback"><i data-lucide="image"></i><span>Ilustrační foto</span></div>
+          <span class="gallery-caption">${g.cap}</span>
+        </button>
+      `).join('');
+      refreshIcons();
+    }
+
+    function renderPricing(tab = 'treninky') {
+      const items = SITE_CONFIG.pricing[tab] || [];
+      $('#pricingList').innerHTML = items.map(item => `
+        <div class="pricing-row">
+          <div>
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+          </div>
+          <div class="pricing-right">
+            <span class="pricing-val">${item.price}</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-select-service="${item.service}">Poptat</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderServiceSelect() {
+      const sel = $('#fService');
+      const options = [
+        "Osobní fitness trénink (1 na 1)",
+        ...SITE_CONFIG.massages.map(m => m.title),
+        "Výživové poradenství",
+        "Tréninkový plán na míru",
+        "Mobilita, zdravá záda & protažení",
+        "Skupinové / párové lekce",
+        "Dárkový poukaz",
+        "Nevím / chci poradit"
+      ];
+      sel.innerHTML = options.map(o => `<option value="${o}">${o}</option>`).join('');
+    }
+
+    function renderFaq() {
+      $('#faqList').innerHTML = SITE_CONFIG.faqs.map((f, i) => `
+        <div class="faq-item ${i === 0 ? 'is-open' : ''}">
+          <button type="button" class="faq-q" aria-expanded="${i === 0}">
+            <span>${f.q}</span>
+            <span class="faq-plus"><i data-lucide="plus" style="width:14px;height:14px;"></i></span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner"><p>${f.a}</p></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderTestimonials() {
+      if (!SITE_CONFIG.SHOW_TESTIMONIALS || !SITE_CONFIG.testimonials.length) return;
+      $('#reference').hidden = false;
+      $('#testimonialsTrack').innerHTML = SITE_CONFIG.testimonials.map(t => `
+        <blockquote class="testimonial-card" style="margin:0;">
+          <p style="font-family:var(--font-display);font-size:1.35rem;margin:0 0 1rem;">„${t.quote}“</p>
+          <footer style="font-size:0.82rem;color:var(--text-soft);">— ${t.author} · ${t.role}</footer>
+        </blockquote>
+      `).join('');
+    }
+
+    /* =====================================================================
+       SLIDING PILLS
+       ===================================================================== */
+    function movePill(barId, pillId) {
+      const bar = document.getElementById(barId);
+      const pill = document.getElementById(pillId);
+      if (!bar || !pill) return;
+      const active = bar.querySelector('.is-active');
+      if (!active) return;
+      pill.style.width = `${active.offsetWidth}px`;
+      pill.style.transform = `translateX(${active.offsetLeft}px)`;
+    }
+
+    /* =====================================================================
+       THEME TOGGLE
+       ===================================================================== */
+    function syncThemeIcons() {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      $('#themeIconSun').style.display = isLight ? 'none' : 'block';
+      $('#themeIconMoon').style.display = isLight ? 'block' : 'none';
+      const meta = $('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', isLight ? '#F7F3ED' : '#0C0B0A');
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('ac-theme', next); } catch (e) {}
+      syncThemeIcons();
+    }
+
+    /* =====================================================================
+       MODALS, LENIS PAUSE & FOCUS
+       ===================================================================== */
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('is-open');
+      if (lenisInstance) lenisInstance.stop();
+      document.body.style.overflow = 'hidden';
+      const closeBtn = el.querySelector('.modal-close');
+      if (closeBtn) closeBtn.focus();
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('is-open');
+      if (lenisInstance) lenisInstance.start();
+      document.body.style.overflow = '';
+    }
+
+    function scrollToService(serviceName) {
+      const sel = $('#fService');
+      if (serviceName && sel) {
+        const match = Array.from(sel.options).find(o => o.value === serviceName);
+        if (match) sel.value = match.value;
+      }
+      const target = $('#kontakt');
+      if (lenisInstance) lenisInstance.scrollTo(target, { offset: -60 });
+      else target.scrollIntoView({ behavior: 'smooth' });
+      showToast(`Předvybrána služba: ${serviceName}`);
+    }
+
+    /* =====================================================================
+       3-STEP MASSAGE WIZARD
+       ===================================================================== */
+    const wizardSteps = [
+      {
+        title: "Co od setkání nejvíce potřebujete?",
+        options: [
+          { label: "Uvolnit stres a hlavu", sub: "Chci klid, ticho a pomalé tempo", score: { relax: 2, ritual: 2 } },
+          { label: "Ulevit zádům a šíji", sub: "Cítím ztuhlost ze sedavé práce", score: { zada: 3, kameny: 1 } },
+          { label: "Podpořit regeneraci po sportu", sub: "Unavené svaly potřebují hlubší péči", score: { sport: 3 } },
+          { label: "Prohřát a zpomalit", sub: "Mám rád/a teplo a delší odpočinek", score: { kameny: 3, ritual: 1 } }
+        ]
+      },
+      {
+        title: "Jaká intenzita tlaku je vám příjemná?",
+        options: [
+          { label: "Jemná a plynulá", sub: "Hlavně hluboký odpočinek", score: { relax: 2, ritual: 2 } },
+          { label: "Střední", sub: "Akorát pro příjemné uvolnění", score: { zada: 2, kameny: 2 } },
+          { label: "Hloubková / intenzivnější", sub: "Potřebuji důkladnější práci se svaly", score: { sport: 3 } }
+        ]
+      },
+      {
+        title: "Kolik času si chcete dopřát?",
+        options: [
+          { label: "Cílený kratší blok", sub: "Rychlá úleva pro konkrétní partii", score: { zada: 2, sport: 1 } },
+          { label: "Klasická hodina klidu", sub: "Vyvážený čas pro tělo i mysl", score: { relax: 2, kameny: 2, sport: 1 } },
+          { label: "Delší rituál bez spěchu", sub: "Chci maximální prostor na vypnutí", score: { ritual: 3 } }
+        ]
+      }
+    ];
+    let wzStep = 0;
+    let wzScores = { relax: 0, sport: 0, zada: 0, kameny: 0, ritual: 0 };
+    const wzMap = { relax: 0, sport: 1, zada: 2, kameny: 3, ritual: 4 };
+
+    function renderWizard() {
+      const label = $('#wizardStepLabel');
+      const title = $('#wizardTitle');
+      const opts = $('#wizardOptions');
+      const back = $('#wizardBackBtn');
+      const restart = $('#wizardRestartBtn');
+
+      if (wzStep < wizardSteps.length) {
+        const s = wizardSteps[wzStep];
+        label.textContent = `Krok ${wzStep + 1} ze ${wizardSteps.length}`;
+        title.textContent = s.title;
+        back.style.visibility = wzStep > 0 ? 'visible' : 'hidden';
+        restart.style.display = 'none';
+        opts.innerHTML = s.options.map((o, i) => `
+          <button type="button" class="wizard-opt" data-wz-opt="${i}">
+            <strong>${o.label}</strong>
+            <span>${o.sub}</span>
+          </button>
+        `).join('');
+      } else {
+        const bestKey = Object.keys(wzScores).sort((a, b) => wzScores[b] - wzScores[a])[0];
+        const m = SITE_CONFIG.massages[wzMap[bestKey]] || SITE_CONFIG.massages[0];
+        label.textContent = "Doporučení pro vás";
+        title.textContent = m.title;
+        back.style.visibility = 'hidden';
+        restart.style.display = 'inline-flex';
+        opts.innerHTML = `
+          <p style="color:var(--text-muted);font-size:0.94rem;margin:0 0 1.1rem;">${m.desc}</p>
+          <button type="button" class="btn btn-warm" id="wizardSelectBtn" style="width:100%;">
+            <span>Předvybrat tuto masáž ve formuláři</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+        `;
+        refreshIcons();
+        $('#wizardSelectBtn').addEventListener('click', () => {
+          closeModal('wizardModal');
+          scrollToService(m.title);
+        });
+      }
+    }
+
+    function openWizard() {
+      wzStep = 0;
+      wzScores = { relax: 0, sport: 0, zada: 0, kameny: 0, ritual: 0 };
+      renderWizard();
+      openModal('wizardModal');
+    }
+
+    /* =====================================================================
+       CALCULATOR (Mifflin-St Jeor)
+       ===================================================================== */
+    function updateCalc() {
+      const sex = $('#calcSex').value;
+      const age = Math.max(15, Math.min(99, Number($('#calcAge').value) || 28));
+      const h = Math.max(130, Math.min(230, Number($('#calcHeight').value) || 168));
+      const w = Math.max(35, Math.min(220, Number($('#calcWeight').value) || 64));
+      const act = Number($('#calcActivity').value) || 1.375;
+      const goal = Number($('#calcGoal').value) || 0;
+
+      const bmr = Math.round(10 * w + 6.25 * h - 5 * age + (sex === 'male' ? 5 : -161));
+      const tdee = Math.max(1100, Math.round(bmr * act + goal));
+      const water = (w * 0.035).toFixed(1).replace('.', ',');
+
+      $('#resBmr').textContent = `${bmr.toLocaleString('cs-CZ')} kcal`;
+      $('#resTdee').textContent = `${tdee.toLocaleString('cs-CZ')} kcal`;
+      $('#resWater').textContent = `${water} l`;
+    }
+
+    /* =====================================================================
+       LIGHTBOX
+       ===================================================================== */
+    let lbIndex = 0;
+    function openLightbox(idx) {
+      lbIndex = idx;
+      updateLightbox();
+      $('#lightbox').classList.add('is-open');
+      if (lenisInstance) lenisInstance.stop();
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      $('#lightbox').classList.remove('is-open');
+      if (lenisInstance) lenisInstance.start();
+      document.body.style.overflow = '';
+    }
+    function updateLightbox() {
+      const item = visibleGallery[lbIndex];
+      if (!item) return;
+      $('#lightboxImg').src = item.src;
+      $('#lightboxImg').alt = item.cap;
+      $('#lightboxCap').textContent = item.cap;
+      $('#lightboxCount').textContent = `${lbIndex + 1} / ${visibleGallery.length}`;
+    }
+
+    /* =====================================================================
+       PRELOADER
+       ===================================================================== */
+    function runPreloader() {
+      const pre = $('#preloader');
+      if (!pre || prefersReduced) return;
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        pre.classList.add('is-done');
+        setTimeout(() => pre.remove(), 950);
+        animateHeroIn();
+      };
+      const safety = setTimeout(finish, 2400);
+      const start = performance.now();
+      const dur = 1150;
+      const fill = $('#preloaderFill');
+      const count = $('#preloaderCount');
+      function tick(now) {
+        if (done) return;
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        fill.style.transform = `scaleX(${eased})`;
+        count.textContent = String(Math.round(eased * 100)).padStart(2, '0');
+        if (p < 1) requestAnimationFrame(tick);
+        else { clearTimeout(safety); setTimeout(finish, 140); }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function animateHeroIn() {
+      if (window.gsap && !prefersReduced) {
+        gsap.from('.hero-title .line-inner', {
+          yPercent: 112,
+          duration: 1.05,
+          stagger: 0.14,
+          ease: 'power3.out',
+          clearProps: 'transform'
+        });
+        gsap.fromTo('#heroMedia img', { scale: 1.12 }, { scale: 1.02, duration: 2.2, ease: 'power2.out' });
+      }
+    }
+
+    /* =====================================================================
+       FORM VALIDATION & SUBMIT
+       ===================================================================== */
+    function setupForm() {
+      const form = $('#contactForm');
+      const msg = $('#fMessage');
+      const charCount = $('#charCount');
+      let selectedTime = 'Ráno / dopoledne';
+      let lastRecap = '';
+
+      msg.addEventListener('input', () => {
+        charCount.textContent = String(msg.value.length);
+      });
+
+      $('#timePills').addEventListener('click', e => {
+        const btn = e.target.closest('.time-pill');
+        if (!btn) return;
+        $$('.time-pill').forEach(b => b.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
+        selectedTime = btn.dataset.time;
+      });
+
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        if ($('#websiteHp').value) return; // Honeypot
+
+        let valid = true;
+        const nameEl = $('#fName');
+        const phoneEl = $('#fPhone');
+        const emailEl = $('#fEmail');
+        const consentEl = $('#fConsent');
+
+        const setErr = (fieldName, isBad) => {
+          const wrap = $(`[data-field="${fieldName}"]`);
+          wrap.classList.toggle('is-error', isBad);
+          if (isBad) {
+            valid = false;
+            wrap.classList.remove('is-shaking');
+            void wrap.offsetWidth;
+            wrap.classList.add('is-shaking');
+          }
+        };
+
+        setErr('name', nameEl.value.trim().length < 2);
+        setErr('phone', phoneEl.value.replace(/\D/g, '').length < 9);
+        setErr('email', emailEl.value.trim() !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim()));
+        setErr('consent', !consentEl.checked);
+
+        if (!valid) return;
+
+        const payload = {
+          name: nameEl.value.trim(),
+          phone: phoneEl.value.trim(),
+          email: emailEl.value.trim(),
+          service: $('#fService').value,
+          preferredTime: selectedTime,
+          message: msg.value.trim()
+        };
+
+        lastRecap =
+          `Jméno: ${payload.name}\n` +
+          `Telefon: ${payload.phone}\n` +
+          (payload.email ? `E-mail: ${payload.email}\n` : '') +
+          `Služba: ${payload.service}\n` +
+          `Preferovaný čas: ${payload.preferredTime}\n` +
+          (payload.message ? `Zpráva: ${payload.message}` : '');
+
+        const btn = $('#submitBtn');
+        btn.classList.add('is-loading');
+        btn.disabled = true;
+
+        try {
+          if (SITE_CONFIG.formEndpoint) {
+            const res = await fetch(SITE_CONFIG.formEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('Chyba odesílání');
+            $('#formResultTitle').textContent = 'Děkuji, poptávka byla odeslána';
+            $('#formResultDesc').textContent = 'Ozvu se vám co nejdříve na uvedený telefon nebo e-mail.';
+          } else {
+            await new Promise(r => setTimeout(r, 420));
+            $('#formResultTitle').textContent = 'Poptávka je připravena';
+            $('#formResultDesc').textContent = 'Formulář zatím nemá nastavený serverový endpoint (SITE_CONFIG.formEndpoint). Zprávu můžete jedním klikem zkopírovat nebo poslat.';
+          }
+
+          $('#formRecap').textContent = lastRecap;
+          const mailTarget = SITE_CONFIG.emailRaw || '';
+          const mailBtn = $('#mailtoRecapBtn');
+          mailBtn.href = `mailto:${mailTarget}?subject=${encodeURIComponent('Poptávka: ' + payload.service)}&body=${encodeURIComponent(lastRecap)}`;
+
+          form.style.display = 'none';
+          $('#formResult').classList.add('is-visible');
+        } catch (err) {
+          showToast('Odeslání se nepodařilo. Zkuste to prosím znovu nebo zavolejte.');
+        } finally {
+          btn.classList.remove('is-loading');
+          btn.disabled = false;
+        }
+      });
+
+      $('#copyMessageBtn').addEventListener('click', () => {
+        navigator.clipboard?.writeText(lastRecap).then(() => showToast('Zpráva zkopírována do schránky.'));
+      });
+      $('#resetFormBtn').addEventListener('click', () => {
+        form.reset();
+        charCount.textContent = '0';
+        $('#formResult').classList.remove('is-visible');
+        form.style.display = 'grid';
+      });
+    }
+
+    /* =====================================================================
+       MOTION, SCROLL, LENIS, CURSOR
+       ===================================================================== */
+    function setupMotion() {
+      // Split manifesto into words
+      const mq = $('#manifestoQuote');
+      const words = mq.textContent.trim().split(/\s+/);
+      mq.innerHTML = words.map(w => `<span class="manifesto-word">${w}</span>`).join(' ');
+
+      if (!prefersReduced && window.Lenis && window.gsap) {
+        lenisInstance = new Lenis({ lerp: 0.085, smoothWheel: true });
+        lenisInstance.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add(time => lenisInstance.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      if (window.gsap && window.ScrollTrigger && !prefersReduced) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero parallax
+        gsap.to('#heroMedia img', {
+          yPercent: 14,
+          ease: 'none',
+          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+        });
+
+        // Manifesto word reveal
+        const mWords = $$('.manifesto-word');
+        ScrollTrigger.create({
+          trigger: '#manifestoQuote',
+          start: 'top 80%',
+          end: 'bottom 45%',
+          scrub: true,
+          onUpdate: self => {
+            const lit = Math.floor(self.progress * mWords.length);
+            mWords.forEach((w, i) => w.classList.toggle('is-lit', i <= lit));
+          }
+        });
+
+        // Nutrition timeline rail
+        gsap.to('#nutritionRailFill', {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: { trigger: '#nutritionTimeline', start: 'top 78%', end: 'bottom 58%', scrub: true }
+        });
+
+        // Staggered reveal
+        $$('.reveal-up').forEach(el => {
+          gsap.from(el, {
+            y: 28,
+            opacity: 0,
+            duration: 0.85,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+          });
+        });
+
+        // Scroll-linked massage image switch
+        $$('[data-ms-index]').forEach((item, idx) => {
+          ScrollTrigger.create({
+            trigger: item,
+            start: 'top 58%',
+            end: 'bottom 42%',
+            onEnter: () => setActiveMassage(idx),
+            onEnterBack: () => setActiveMassage(idx)
+          });
+        });
+      } else {
+        $$('.manifesto-word').forEach(w => w.classList.add('is-lit'));
+        $('#nutritionRailFill').style.transform = 'scaleY(1)';
+      }
+
+      // Header, progress bar, back-to-top, mobile dock, ScrollSpy
+      const header = $('#siteHeader');
+      const progressBar = $('#progressBar');
+      const backTop = $('#backTop');
+      const backCircle = $('#backTopCircle');
+      const dock = $('#mobileDock');
+      const sections = $$('main section[id]');
+      const navLinks = $$('.nav-links a');
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(1, y / max);
+
+        header.classList.toggle('is-scrolled', y > 60);
+        progressBar.style.transform = `scaleX(${pct})`;
+        backTop.classList.toggle('is-visible', y > 420);
+        backCircle.style.strokeDashoffset = String(138 * (1 - pct));
+
+        const contactTop = $('#kontakt').getBoundingClientRect().top;
+        dock.classList.toggle('is-hidden', contactTop < window.innerHeight * 0.72);
+
+        let current = '';
+        sections.forEach(s => {
+          const top = s.offsetTop - 160;
+          if (y >= top) current = s.id;
+        });
+        navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === `#${current}`));
+      }, { passive: true });
+
+      $('#backTop').addEventListener('click', () => {
+        if (lenisInstance) lenisInstance.scrollTo(0);
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Spotlight & 3D tilt
+      if (window.matchMedia('(pointer: fine)').matches && !prefersReduced) {
+        document.addEventListener('mousemove', e => {
+          const card = e.target.closest('.spotlight-card');
+          if (card) {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+            card.style.setProperty('--my', `${e.clientY - r.top}px`);
+          }
+          const v = $('#voucherCard');
+          if (v) {
+            const vr = v.getBoundingClientRect();
+            if (e.clientX >= vr.left && e.clientX <= vr.right && e.clientY >= vr.top && e.clientY <= vr.bottom) {
+              const rx = ((e.clientY - vr.top) / vr.height - 0.5) * -14;
+              const ry = ((e.clientX - vr.left) / vr.width - 0.5) * 16;
+              v.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+              v.style.setProperty('--mx', `${e.clientX - vr.left}px`);
+              v.style.setProperty('--my', `${e.clientY - vr.top}px`);
+            } else {
+              v.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            }
+          }
+        }, { passive: true });
+
+        // Custom cursor
+        const cursor = $('#customCursor');
+        const cLabel = $('#cursorLabel');
+        let cx = 0, cy = 0, tx = 0, ty = 0;
+        window.addEventListener('mousemove', e => {
+          tx = e.clientX; ty = e.clientY;
+          cursor.classList.add('is-visible');
+          const hover = e.target.closest('[data-cursor]');
+          if (hover) {
+            cursor.classList.add('is-active');
+            cLabel.textContent = hover.getAttribute('data-cursor');
+          } else {
+            cursor.classList.remove('is-active');
+            cLabel.textContent = '';
+          }
+        }, { passive: true });
+        document.addEventListener('mouseleave', () => cursor.classList.remove('is-visible'));
+        const loopCursor = () => {
+          cx += (tx - cx) * 0.18;
+          cy += (ty - cy) * 0.18;
+          cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+          requestAnimationFrame(loopCursor);
+        };
+        requestAnimationFrame(loopCursor);
+      }
+    }
+
+    /* =====================================================================
+       BOOT
+       ===================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      syncThemeIcons();
+      populateConfig();
+      renderServices();
+      renderMassages();
+      renderGallery('all');
+      renderPricing('treninky');
+      renderServiceSelect();
+      renderFaq();
+      renderTestimonials();
+      updateCalc();
+      setupForm();
+      refreshIcons();
+
+      setTimeout(() => {
+        movePill('galleryFilters', 'galleryPill');
+        movePill('pricingTabs', 'pricingPill');
+      }, 100);
+      window.addEventListener('resize', () => {
+        movePill('galleryFilters', 'galleryPill');
+        movePill('pricingTabs', 'pricingPill');
+      });
+
+      // Theme button
+      $('#themeToggle').addEventListener('click', toggleTheme);
+
+      // Mobile menu
+      const navToggle = $('#navToggle');
+      const mobileMenu = $('#mobileMenu');
+      const closeMobile = () => {
+        navToggle.classList.remove('is-open');
+        mobileMenu.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        if (lenisInstance) lenisInstance.start();
+        document.body.style.overflow = '';
+      };
+      navToggle.addEventListener('click', () => {
+        const open = !mobileMenu.classList.contains('is-open');
+        navToggle.classList.toggle('is-open', open);
+        mobileMenu.classList.toggle('is-open', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+        mobileMenu.setAttribute('aria-hidden', String(!open));
+        if (lenisInstance) open ? lenisInstance.stop() : lenisInstance.start();
+        document.body.style.overflow = open ? 'hidden' : '';
+      });
+      $$('.mobile-menu-links a').forEach(a => a.addEventListener('click', closeMobile));
+
+      // Delegated clicks
+      document.addEventListener('click', e => {
+        const ig = e.target.closest('[data-action="instagram"]');
+        if (ig) { handleInstagramClick(); return; }
+
+        const selBtn = e.target.closest('[data-select-service]');
+        if (selBtn) {
+          e.preventDefault();
+          scrollToService(selBtn.dataset.selectService);
+          return;
+        }
+
+        const svcModal = e.target.closest('[data-service-modal]');
+        if (svcModal) {
+          const s = SITE_CONFIG.services.find(x => x.id === svcModal.dataset.serviceModal);
+          if (s) {
+            $('#detailModalEyebrow').textContent = 'Detail služby';
+            $('#detailModalTitle').textContent = s.title;
+            $('#detailModalText').textContent = s.desc;
+            $('#detailModalList').innerHTML = (s.details || []).map(d => `<li>${d}</li>`).join('');
+            $('#detailModalNote').textContent = s.note || '';
+            $('#detailModalCta').onclick = () => { closeModal('detailModal'); scrollToService(s.title); };
+            openModal('detailModal');
+          }
+          return;
+        }
+
+        const msDetail = e.target.closest('[data-ms-detail]');
+        if (msDetail) {
+          const m = SITE_CONFIG.massages[Number(msDetail.dataset.msDetail)];
+          if (m) {
+            $('#detailModalEyebrow').textContent = `Masáž · ${m.intensityLabel} intenzita`;
+            $('#detailModalTitle').textContent = m.title;
+            $('#detailModalText').textContent = m.desc;
+            $('#detailModalList').innerHTML = m.details.map(d => `<li>${d}</li>`).join('');
+            $('#detailModalNote').textContent = `Poznámka ke kontraindikacím: ${m.contra}`;
+            $('#detailModalCta').onclick = () => { closeModal('detailModal'); scrollToService(m.title); };
+            openModal('detailModal');
+          }
+          return;
+        }
+
+        const msCard = e.target.closest('[data-ms-index]');
+        if (msCard && !e.target.closest('button')) {
+          setActiveMassage(Number(msCard.dataset.msIndex));
+          return;
+        }
+
+        const closeBtn = e.target.closest('[data-close-modal]');
+        if (closeBtn) { closeModal(closeBtn.dataset.closeModal); return; }
+
+        const lbBtn = e.target.closest('[data-lb-idx]');
+        if (lbBtn) { openLightbox(Number(lbBtn.dataset.lbIdx)); return; }
+
+        const wzOpt = e.target.closest('[data-wz-opt]');
+        if (wzOpt) {
+          const opt = wizardSteps[wzStep].options[Number(wzOpt.dataset.wzOpt)];
+          Object.entries(opt.score).forEach(([k, v]) => { wzScores[k] = (wzScores[k] || 0) + v; });
+          wzStep++;
+          renderWizard();
+          return;
+        }
+
+        const faqBtn = e.target.closest('.faq-q');
+        if (faqBtn) {
+          const item = faqBtn.closest('.faq-item');
+          const open = item.classList.toggle('is-open');
+          faqBtn.setAttribute('aria-expanded', String(open));
+        }
+      });
+
+      // Close modal on backdrop click
+      $$('.modal-backdrop').forEach(bd => {
+        bd.addEventListener('click', e => { if (e.target === bd) closeModal(bd.id); });
+      });
+
+      // Wizard openers
+      $('#openWizardFromHero').addEventListener('click', openWizard);
+      $('#openWizardFromMassages').addEventListener('click', openWizard);
+      $('#wizardBackBtn').addEventListener('click', () => { if (wzStep > 0) { wzStep--; renderWizard(); } });
+      $('#wizardRestartBtn').addEventListener('click', openWizard);
+
+      // GDPR openers
+      ['openGdprFromForm', 'openGdprFromFooter', 'openGdprFromBottom'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => openModal('gdprModal'));
+      });
+
+      // Copy phone
+      $('#copyPhoneBtn').addEventListener('click', () => {
+        navigator.clipboard?.writeText(SITE_CONFIG.phoneDisplay).then(() => showToast(`Telefon ${SITE_CONFIG.phoneDisplay} zkopírován.`));
+      });
+
+      // Calculator toggle & inputs
+      $('#calcToggle').addEventListener('click', () => {
+        const panel = $('#calcPanel');
+        const open = panel.classList.toggle('is-open');
+        $('#calcToggle').setAttribute('aria-expanded', String(open));
+      });
+      ['calcSex', 'calcAge', 'calcHeight', 'calcWeight', 'calcActivity', 'calcGoal'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateCalc);
+        document.getElementById(id).addEventListener('change', updateCalc);
+      });
+
+      // Gallery filters
+      $('#galleryFilters').addEventListener('click', e => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        $$('#galleryFilters .filter-btn').forEach(b => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected', 'true');
+        renderGallery(btn.dataset.filter);
+        movePill('galleryFilters', 'galleryPill');
+      });
+
+      // Pricing tabs
+      $('#pricingTabs').addEventListener('click', e => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        $$('#pricingTabs .filter-btn').forEach(b => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected', 'true');
+        renderPricing(btn.dataset.priceTab);
+        movePill('pricingTabs', 'pricingPill');
+      });
+
+      // Lightbox controls + keyboard + swipe
+      $('#lightboxClose').addEventListener('click', closeLightbox);
+      $('#lightboxPrev').addEventListener('click', () => { lbIndex = (lbIndex - 1 + visibleGallery.length) % visibleGallery.length; updateLightbox(); });
+      $('#lightboxNext').addEventListener('click', () => { lbIndex = (lbIndex + 1) % visibleGallery.length; updateLightbox(); });
+      $('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLightbox(); });
+      let touchX = 0;
+      $('#lightbox').addEventListener('touchstart', e => { touchX = e.changedTouches[0].screenX; }, { passive: true });
+      $('#lightbox').addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].screenX - touchX;
+        if (Math.abs(dx) > 45) {
+          lbIndex = dx < 0 ? (lbIndex + 1) % visibleGallery.length : (lbIndex - 1 + visibleGallery.length) % visibleGallery.length;
+          updateLightbox();
+        }
+      }, { passive: true });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          $$('.modal-backdrop.is-open').forEach(m => closeModal(m.id));
+          if ($('#lightbox').classList.contains('is-open')) closeLightbox();
+        }
+        if ($('#lightbox').classList.contains('is-open')) {
+          if (e.key === 'ArrowRight') { lbIndex = (lbIndex + 1) % visibleGallery.length; updateLightbox(); }
+          if (e.key === 'ArrowLeft') { lbIndex = (lbIndex - 1 + visibleGallery.length) % visibleGallery.length; updateLightbox(); }
+        }
+      });
+
+      setupMotion();
+      runPreloader();
+    });
+  </script>
+</body>
+</html>
