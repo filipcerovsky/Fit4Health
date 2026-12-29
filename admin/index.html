@@ -26,9 +26,11 @@
 
     .login-screen { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 1.25rem; }
     .login-screen.is-hidden { display: none; }
-    .login-card { width: min(380px, 100%); padding: 2rem; border-radius: 20px; background: var(--surface); border: 1px solid var(--border-strong); text-align: center; }
-    .login-card h1 { font-family: var(--font-display); font-size: 2rem; margin: 0 0 0.4rem; font-weight: 500; }
-    .login-input { width: 100%; padding: 0.85rem; text-align: center; letter-spacing: 0.35em; font-size: 1.2rem; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-elevated); margin: 1rem 0 0.6rem; }
+    .login-card { width: min(390px, 100%); padding: 2rem; border-radius: 20px; background: var(--surface); border: 1px solid var(--border-strong); text-align: center; }
+    .login-card h1 { font-family: var(--font-display); font-size: 2.1rem; margin: 0 0 0.4rem; font-weight: 500; }
+    .pw-wrap { position: relative; margin: 1rem 0 0.6rem; }
+    .login-input { width: 100%; padding: 0.85rem 2.75rem 0.85rem 0.95rem; font-size: 1rem; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-elevated); }
+    .pw-toggle { position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); padding: 0.35rem; }
 
     .admin-app { display: grid; grid-template-columns: 245px minmax(0, 1fr); min-height: 100vh; }
     @media (max-width: 900px) { .admin-app { grid-template-columns: 1fr; } }
@@ -72,7 +74,7 @@
     .crop-preview.is-portrait { aspect-ratio: 3/4; max-width: 170px; }
     .crop-preview img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ox, 50%) var(--oy, 50%); transform: scale(var(--oz, 1)); }
     .sliders { display: grid; gap: 0.55rem; }
-    .slider-row { display: grid; grid-template-columns: 74px 1fr 44px; gap: 0.5rem; align-items: center; font-size: 0.76rem; color: var(--text-muted); }
+    .slider-row { display: grid; grid-template-columns: 78px 1fr 44px; gap: 0.5rem; align-items: center; font-size: 0.76rem; color: var(--text-muted); }
     .slider-row input[type="range"] { width: 100%; accent-color: var(--accent); padding: 0; border: 0; background: none; }
 
     .tabs-inline { display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -85,12 +87,15 @@
 </head>
 <body>
   <div class="login-screen" id="loginScreen">
-    <form class="login-card" id="loginForm">
+    <form class="login-card" id="loginForm" autocomplete="off">
       <h1>Fit4Health</h1>
-      <p style="color:var(--text-muted);font-size:0.86rem;">Administrace webu<br />Výchozí PIN: <strong>1234</strong></p>
-      <input type="password" inputmode="numeric" class="login-input" id="pinInput" placeholder="••••" />
-      <div id="loginError" style="color:#e27f73;font-size:0.8rem;min-height:1.1rem;"></div>
-      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;">Přihlásit se</button>
+      <p style="color:var(--text-muted);font-size:0.86rem;">Chráněná administrace webu</p>
+      <div class="pw-wrap">
+        <input type="password" class="login-input" id="pwInput" placeholder="Zadejte heslo" autocomplete="current-password" required />
+        <button type="button" class="pw-toggle" id="pwToggle" aria-label="Zobrazit heslo"><i data-lucide="eye"></i></button>
+      </div>
+      <div id="loginError" style="color:#e27f73;font-size:0.8rem;min-height:1.2rem;"></div>
+      <button type="submit" class="btn btn-primary" id="loginBtn" style="width:100%;margin-top:0.5rem;">Přihlásit se</button>
     </form>
   </div>
 
@@ -176,7 +181,8 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const ADMIN_PIN = "1234";
+    const ADMIN_PASSWORD = "CtvrtekneniPatek123!";
+    const LOCK_KEY = "ac_admin_lock_v1";
     const STORAGE_KEY = "ac_site_config_v1";
     const GH_KEY = "ac_github_cfg_v1";
 
@@ -190,8 +196,8 @@
       heroSub: "Individuální prostor Fit4Health v Prostějově pro smysluplný pohyb, sportovní masáže, baňkování, lávové kameny a přirozenou výživu.",
       aboutBio: "Věřím, že péče o tělo má být lidská, srozumitelná a dlouhodobě udržitelná. Ať už chcete získat jistotu ve cvičení, ulevit ztuhlým zádům po náročných dnech, nebo si udělat jasno ve stravování, vše stavíme na odborném vedení a klidném přístupu.",
       city: "Prostějov",
-      phoneDisplay: "000 000 000",
-      phoneHref: "tel:+420000000000",
+      phoneDisplay: "+420 775 258 278",
+      phoneHref: "tel:+420775258278",
       email: "chmelenska@gmail.com",
       emailRaw: "chmelenska@gmail.com",
       instagramHandle: "@adelacerovska",
@@ -260,6 +266,11 @@
     }
     function saveLocal() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); toast("Uloženo pro živý náhled!"); }
     function refreshIcons() { if (window.lucide?.createIcons) window.lucide.createIcons(); }
+
+    function getLock() {
+      try { return JSON.parse(localStorage.getItem(LOCK_KEY) || '{"fails":0,"until":0}'); } catch { return { fails: 0, until: 0 }; }
+    }
+    function setLock(data) { localStorage.setItem(LOCK_KEY, JSON.stringify(data)); }
 
     function renderCropWidget(prefix, obj, portrait = false) {
       return `
@@ -406,12 +417,35 @@
     }
 
     if (sessionStorage.getItem("ac_admin_auth") === "1") $("#loginScreen").classList.add("is-hidden");
+    $("#pwToggle").addEventListener("click", () => {
+      const inp = $("#pwInput");
+      inp.type = inp.type === "password" ? "text" : "password";
+    });
     $("#loginForm").addEventListener("submit", e => {
       e.preventDefault();
-      if ($("#pinInput").value === ADMIN_PIN) { sessionStorage.setItem("ac_admin_auth", "1"); $("#loginScreen").classList.add("is-hidden"); }
-      else $("#loginError").textContent = "Nesprávný PIN.";
+      const lock = getLock();
+      const now = Date.now();
+      if (lock.until > now) {
+        const sec = Math.ceil((lock.until - now) / 1000);
+        $("#loginError").textContent = `Příliš mnoho pokusů. Zkus to znovu za ${sec} s.`;
+        return;
+      }
+      if ($("#pwInput").value === ADMIN_PASSWORD) {
+        setLock({ fails: 0, until: 0 });
+        sessionStorage.setItem("ac_admin_auth", "1");
+        $("#loginScreen").classList.add("is-hidden");
+      } else {
+        const fails = (lock.fails || 0) + 1;
+        if (fails >= 5) {
+          setLock({ fails: 0, until: now + 60000 });
+          $("#loginError").textContent = "5× špatně — uzamčeno na 60 sekund.";
+        } else {
+          setLock({ fails, until: 0 });
+          $("#loginError").textContent = `Nesprávné heslo (${fails}/5).`;
+        }
+      }
     });
-    $("#logoutBtn").addEventListener("click", () => { sessionStorage.removeItem("ac_admin_auth"); $("#loginScreen").classList.remove("is-hidden"); });
+    $("#logoutBtn").addEventListener("click", () => { sessionStorage.removeItem("ac_admin_auth"); $("#pwInput").value = ""; $("#loginScreen").classList.remove("is-hidden"); });
 
     $("#sideNav").addEventListener("click", e => {
       const b = e.target.closest(".nav-btn"); if (!b) return;
