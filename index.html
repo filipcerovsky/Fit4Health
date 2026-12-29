@@ -4,8 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Fit4Health · Adéla Čeřovská — Fitness, Masáže &amp; Výživa · Prostějov</title>
-  <meta name="description" content="Fit4Health — osobní fitness trénink (500 Kč), sportovní masáž, baňkování, lávové kameny (900 Kč) a stravovací plán (3 000 Kč) v Prostějově. Více než 13 let praxe." />
+  <meta name="description" content="Fit4Health — osobní fitness trénink (500 Kč), sportovní masáž, baňkování, lávové kameny (900 Kč) a stravovací plán na míru (3 000 Kč) v Prostějově. Více než 13 let praxe." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="Fit4Health — Adéla Čeřovská" />
+  <meta name="keywords" content="osobní trenér Prostějov, fitness trenér Prostějov, sportovní masáž Prostějov, baňkování Prostějov, lávové kameny Prostějov, stravovací plán Prostějov, výživový poradce Prostějov, Fit4Health, Adéla Čeřovská" />
+  <link rel="canonical" href="https://fit4health.cz/" />
   <meta name="theme-color" content="#0C0B0A" />
+
+  <!-- Geo SEO pro Prostějov -->
+  <meta name="geo.region" content="CZ-71" />
+  <meta name="geo.placename" content="Prostějov" />
+  <meta name="geo.position" content="49.4718;17.1105" />
+  <meta name="ICBM" content="49.4718, 17.1105" />
+
+  <!-- Open Graph (Facebook, Messenger, WhatsApp, Instagram náhled) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:site_name" content="Fit4Health" />
+  <meta property="og:title" content="Fit4Health · Adéla Čeřovská — Fitness, Masáže &amp; Výživa · Prostějov" />
+  <meta property="og:description" content="Osobní fitness trénink (500 Kč), sportovní masáž, baňkování, lávové kameny (900 Kč) a stravovací plán na míru (3 000 Kč) v Prostějově. Více než 13 let praxe." />
+  <meta property="og:url" content="https://TVOJE-DOMENA.cz/" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&h=630&q=85" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X náhled -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fit4Health · Adéla Čeřovská — Prostějov" />
+  <meta name="twitter:description" content="Osobní trénink (500 Kč), sportovní masáže, baňkování, lávové kameny (900 Kč) a výživa (3 000 Kč) v Prostějově." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&h=630&q=85" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -146,6 +174,7 @@
       transition: transform 0.35s var(--ease-cozy), background-color 0.3s, border-color 0.3s, color 0.3s, box-shadow 0.35s;
     }
     .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-sm { padding: 0.56rem 1.05rem; font-size: 0.8rem; }
     .btn-primary { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); }
     .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: var(--shadow-glow); }
@@ -327,7 +356,7 @@
     .timeline-step h3 { font-size: 1.25rem; margin-bottom: 0.25rem; }
     .timeline-step p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
 
-    /* Filters (scrollable on phones) */
+    /* Filters */
     .filter-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 0.2rem; margin-top: 1.5rem; }
     .filter-bar { display: inline-flex; gap: 0.25rem; padding: 0.32rem; border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--bg-elevated); white-space: nowrap; }
     .filter-btn { padding: 0.5rem 1.05rem; border-radius: var(--radius-pill); font-size: 0.82rem; font-weight: 500; color: var(--text-muted); transition: background-color 0.28s, color 0.28s; }
@@ -533,7 +562,7 @@
   <main id="uvod">
     <section class="hero">
       <div class="hero-media media-frame">
-        <img id="heroImg" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85" alt="Fit4Health studio" fetchpriority="high" onerror="this.parentElement.classList.add('is-broken')" />
+        <img id="heroImg" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85" alt="Fit4Health studio Prostějov" fetchpriority="high" onerror="this.parentElement.classList.add('is-broken')" />
         <div class="media-fallback"><i data-lucide="sparkles"></i><span>Fit4Health</span></div>
       </div>
       <div class="hero-scrim"></div>
@@ -579,7 +608,7 @@
         <div class="about-visual reveal">
           <div class="arch-frame">
             <div class="media-frame">
-              <img id="aboutImg" src="https://images.unsplash.com/photo-1550345332-09e3ac987658?auto=format&fit=crop&w=1200&q=85" alt="Adéla Čeřovská" loading="lazy" onerror="this.parentElement.classList.add('is-broken')" />
+              <img id="aboutImg" src="https://images.unsplash.com/photo-1550345332-09e3ac987658?auto=format&fit=crop&w=1200&q=85" alt="Adéla Čeřovská — osobní trenérka Fit4Health" loading="lazy" onerror="this.parentElement.classList.add('is-broken')" />
               <div class="media-fallback"><i data-lucide="user"></i><span>Portrét</span></div>
             </div>
           </div>
@@ -659,7 +688,7 @@
       <div class="container nutrition-grid">
         <div class="reveal">
           <div class="media-frame nutrition-photo">
-            <img id="nutritionImg" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1400&q=85" alt="Vyvážená strava" loading="lazy" onerror="this.parentElement.classList.add('is-broken')" />
+            <img id="nutritionImg" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1400&q=85" alt="Vyvážená strava — Fit4Health Prostějov" loading="lazy" onerror="this.parentElement.classList.add('is-broken')" />
             <div class="media-fallback"><i data-lucide="salad"></i><span>Výživa</span></div>
           </div>
           <div class="nutrition-quote-card">„Skutečné jídlo. Bez hladovění a zbytečných zákazů.“</div>
@@ -784,12 +813,12 @@
 
           <div class="form-card reveal" style="--delay:120ms;">
             <form id="contactForm" class="form-grid" novalidate>
-              <div class="field" data-field="name"><label for="fName">Jméno a příjmení *</label><input type="text" id="fName" autocomplete="name" required /><div class="field-error">Prosím zadejte jméno.</div></div>
+              <div class="field" data-field="name"><label for="fName">Jméno a příjmení *</label><input type="text" id="fName" name="name" autocomplete="name" required /><div class="field-error">Prosím zadejte jméno.</div></div>
               <div class="form-row-2">
-                <div class="field" data-field="phone"><label for="fPhone">Telefon *</label><input type="tel" id="fPhone" autocomplete="tel" required /><div class="field-error">Uveďte platné číslo.</div></div>
-                <div class="field" data-field="email"><label for="fEmail">E-mail (volitelný)</label><input type="email" id="fEmail" autocomplete="email" /></div>
+                <div class="field" data-field="phone"><label for="fPhone">Telefon *</label><input type="tel" id="fPhone" name="phone" autocomplete="tel" required /><div class="field-error">Uveďte platné číslo.</div></div>
+                <div class="field" data-field="email"><label for="fEmail">E-mail (volitelný)</label><input type="email" id="fEmail" name="email" autocomplete="email" /></div>
               </div>
-              <div class="field"><label for="fService">Služba</label><select id="fService"></select></div>
+              <div class="field"><label for="fService">Služba</label><select id="fService" name="service"></select></div>
               <div>
                 <span style="font-size:0.76rem;color:var(--text-muted);display:block;margin-bottom:0.4rem;">Preferovaný čas</span>
                 <div class="time-pills" id="timePills">
@@ -799,7 +828,7 @@
                   <button type="button" class="time-pill" data-time="Kdykoliv">Kdykoliv</button>
                 </div>
               </div>
-              <div class="field"><label for="fMessage">Zpráva</label><textarea id="fMessage" maxlength="800"></textarea></div>
+              <div class="field"><label for="fMessage">Zpráva</label><textarea id="fMessage" name="message" maxlength="800"></textarea></div>
               <div class="field" data-field="consent">
                 <div class="consent-row">
                   <input type="checkbox" id="fConsent" required />
@@ -807,10 +836,10 @@
                 </div>
                 <div class="field-error">Potvrďte souhlas.</div>
               </div>
-              <button type="submit" class="btn btn-primary" style="width:100%;">Odeslat poptávku</button>
+              <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;">Odeslat poptávku</button>
             </form>
             <div class="form-result" id="formResult">
-              <h3 id="formResultTitle">Poptávka připravena</h3>
+              <h3 id="formResultTitle">Odesláno</h3>
               <p id="formResultDesc" style="color:var(--text-muted);font-size:0.9rem;"></p>
               <div class="recap-box" id="formRecap"></div>
               <div class="contact-btn-row" style="justify-content:center;">
@@ -925,7 +954,7 @@
       experienceText: "Více než 13 let praxe a zkušeností, 1 000+ spokojených zákazníků.",
       certificationsText: "Vystudované trenérství 1. třídy na FTVS UK, masážní a trenérské certifikáty.",
       voucherValue: "dle výběru",
-      formEndpoint: "",
+      formEndpoint: "https://formspree.io/f/xpprbezo",
       stats: [
         { target: 13, suffix: "+", label: "Let praxe a zkušeností" },
         { target: 1000, suffix: "+", label: "Spokojených zákazníků" },
@@ -1002,16 +1031,74 @@
         applyCrop($('#nutritionImg'), SITE_CONFIG.media.nutrition);
       }
       $('#yearNow').textContent = new Date().getFullYear();
-      $('#ld-json').textContent = JSON.stringify({
+
+      const siteOrigin = window.location.origin;
+      const ldGraph = {
         "@context": "https://schema.org",
-        "@type": "HealthAndBeautyBusiness",
-        "name": `${SITE_CONFIG.companyName || 'Fit4Health'} — ${SITE_CONFIG.brandName}`,
-        "telephone": SITE_CONFIG.phoneHref.replace('tel:', ''),
-        "email": SITE_CONFIG.emailRaw || SITE_CONFIG.email,
-        "taxID": SITE_CONFIG.ico,
-        "address": { "@type": "PostalAddress", "streetAddress": "Českobratrská 13", "addressLocality": SITE_CONFIG.city, "addressCountry": "CZ" },
-        "sameAs": [SITE_CONFIG.instagramUrl, SITE_CONFIG.facebookUrl].filter(Boolean)
-      });
+        "@graph": [
+          {
+            "@type": "HealthAndBeautyBusiness",
+            "@id": `${siteOrigin}/#business`,
+            "name": `${SITE_CONFIG.companyName || 'Fit4Health'} — ${SITE_CONFIG.brandName}`,
+            "alternateName": SITE_CONFIG.companyName || "Fit4Health",
+            "description": SITE_CONFIG.heroSub,
+            "url": `${siteOrigin}/`,
+            "image": SITE_CONFIG.media?.hero?.url || "",
+            "telephone": SITE_CONFIG.phoneHref.replace('tel:', ''),
+            "email": SITE_CONFIG.emailRaw || SITE_CONFIG.email,
+            "taxID": SITE_CONFIG.ico,
+            "priceRange": "500 Kč – 3 000 Kč",
+            "currenciesAccepted": "CZK",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Českobratrská 13",
+              "addressLocality": SITE_CONFIG.city || "Prostějov",
+              "postalCode": "796 01",
+              "addressCountry": "CZ"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 49.4718,
+              "longitude": 17.1105
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": SITE_CONFIG.city || "Prostějov"
+            },
+            "founder": {
+              "@type": "Person",
+              "name": SITE_CONFIG.brandName,
+              "jobTitle": "Osobní fitness trenérka, masérka a výživová poradkyně",
+              "alumniOf": {
+                "@type": "CollegeOrUniversity",
+                "name": "Fakulta tělesné výchovy a sportu Univerzity Karlovy (FTVS UK)"
+              }
+            },
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Služby Fit4Health",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Osobní fitness trénink (1 na 1)" }, "price": "500", "priceCurrency": "CZK" },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sportovní masáž" }, "price": "900", "priceCurrency": "CZK" },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Baňkování" }, "price": "900", "priceCurrency": "CZK" },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Masáž lávovými kameny" }, "price": "900", "priceCurrency": "CZK" },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Stravovací plán na míru" }, "price": "3000", "priceCurrency": "CZK" }
+              ]
+            },
+            "sameAs": [SITE_CONFIG.instagramUrl, SITE_CONFIG.facebookUrl].filter(Boolean)
+          },
+          {
+            "@type": "FAQPage",
+            "@id": `${siteOrigin}/#faq`,
+            "mainEntity": (SITE_CONFIG.faqs || []).map(f => ({
+              "@type": "Question",
+              "name": f.q,
+              "acceptedAnswer": { "@type": "Answer", "text": f.a }
+            }))
+          }
+        ]
+      };
+      $('#ld-json').textContent = JSON.stringify(ldGraph);
     }
 
     function renderStats() {
@@ -1250,18 +1337,44 @@
         $('[data-field="phone"]').classList.toggle('is-error', phone.replace(/\D/g, '').length < 9);
         $('[data-field="consent"]').classList.toggle('is-error', !consent);
         if (name.length < 2 || phone.replace(/\D/g, '').length < 9 || !consent) return;
-        lastRecap = `Jméno: ${name}\nTelefon: ${phone}\n${email ? 'E-mail: ' + email + '\n' : ''}Služba: ${$('#fService').value}\nČas: ${selectedTime}\nZpráva: ${$('#fMessage').value.trim()}`;
+
+        const submitBtn = $('#submitBtn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Odesílám…';
+
+        const serviceVal = $('#fService').value;
+        const msgVal = $('#fMessage').value.trim();
+        lastRecap = `Jméno: ${name}\nTelefon: ${phone}\n${email ? 'E-mail: ' + email + '\n' : ''}Služba: ${serviceVal}\nČas: ${selectedTime}\nZpráva: ${msgVal}`;
         let sentOk = false;
-        if (SITE_CONFIG.formEndpoint) {
+        const endpoint = SITE_CONFIG.formEndpoint || 'https://formspree.io/f/xpprbezo';
+        if (endpoint) {
           try {
-            const res = await fetch(SITE_CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ name, phone, email, service: $('#fService').value, selectedTime, message: $('#fMessage').value }) });
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({
+                _subject: `Poptávka Fit4Health: ${serviceVal}`,
+                name,
+                phone,
+                email,
+                service: serviceVal,
+                preferredTime: selectedTime,
+                message: msgVal
+              })
+            });
             sentOk = res.ok;
-          } catch (err) { sentOk = false; }
+          } catch (err) {
+            sentOk = false;
+          }
         }
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Odeslat poptávku';
         $('#formRecap').textContent = lastRecap;
-        $('#mailtoRecapBtn').href = `mailto:${SITE_CONFIG.emailRaw || SITE_CONFIG.email}?subject=${encodeURIComponent('Poptávka Fit4Health: ' + $('#fService').value)}&body=${encodeURIComponent(lastRecap)}`;
+        $('#mailtoRecapBtn').href = `mailto:${SITE_CONFIG.emailRaw || SITE_CONFIG.email}?subject=${encodeURIComponent('Poptávka Fit4Health: ' + serviceVal)}&body=${encodeURIComponent(lastRecap)}`;
         $('#formResultTitle').textContent = sentOk ? 'Odesláno' : 'Poptávka připravena';
-        $('#formResultDesc').textContent = sentOk ? 'Poptávka byla úspěšně odeslána na e-mail. Ozvu se vám co nejdříve.' : 'Klikněte na „Otevřít e-mail“ nebo zprávu zkopírujte a pošlete na ' + (SITE_CONFIG.emailRaw || SITE_CONFIG.email) + '.';
+        $('#formResultDesc').textContent = sentOk
+          ? 'Poptávka byla úspěšně odeslána na e-mail. Ozvu se vám co nejdříve.'
+          : 'Odeslání se nepodařilo. Klikněte na „Otevřít e-mail“ nebo zprávu zkopírujte a pošlete na ' + (SITE_CONFIG.emailRaw || SITE_CONFIG.email) + '.';
         $('#contactForm').style.display = 'none';
         $('#formResult').classList.add('is-visible');
       });
