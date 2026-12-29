@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Fit4Health</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <style>
+    :root {
+      --bg: #0C0B0A; --bg-elevated: #141210; --surface: #1B1714;
+      --border: rgba(218,195,162,0.14); --border-strong: rgba(218,195,162,0.32);
+      --text: #F5F0E8; --text-muted: #AFA598; --text-soft: #7E756A;
+      --accent: #D4AF7A; --accent-hover: #E5C697; --danger: #C95B4E; --ink: #0C0B0A;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; }
+    .lucide { width: 17px; height: 17px; stroke-width: 1.6; flex-shrink: 0; }
+
+    .login-screen { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 1.25rem; }
+    .login-screen.is-hidden { display: none; }
+    .login-card { width: min(380px, 100%); padding: 2rem; border-radius: 20px; background: var(--surface); border: 1px solid var(--border-strong); text-align: center; }
+    .login-card h1 { font-family: var(--font-display); font-size: 2rem; margin: 0 0 0.4rem; font-weight: 500; }
+    .login-input { width: 100%; padding: 0.85rem; text-align: center; letter-spacing: 0.35em; font-size: 1.2rem; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-elevated); margin: 1rem 0 0.6rem; }
+
+    .admin-app { display: grid; grid-template-columns: 245px minmax(0, 1fr); min-height: 100vh; }
+    @media (max-width: 900px) { .admin-app { grid-template-columns: 1fr; } }
+    .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--bg-elevated); border-right: 1px solid var(--border); padding: 1.25rem 0.85rem; display: flex; flex-direction: column; gap: 1rem; }
+    @media (max-width: 900px) { .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); } .side-nav { display: flex; flex-wrap: wrap; gap: 0.3rem; } }
+    .side-brand { padding: 0.2rem 0.5rem 0.8rem; border-bottom: 1px solid var(--border); }
+    .side-brand strong { display: block; font-family: var(--font-display); font-size: 1.45rem; color: var(--accent); }
+    .side-brand span { font-size: 0.7rem; color: var(--text-soft); letter-spacing: 0.14em; text-transform: uppercase; }
+    .side-nav { display: grid; gap: 0.2rem; }
+    .nav-btn { display: flex; align-items: center; gap: 0.6rem; width: 100%; padding: 0.65rem 0.8rem; border-radius: 10px; color: var(--text-muted); font-weight: 500; text-align: left; }
+    .nav-btn:hover { background: var(--surface); color: var(--text); }
+    .nav-btn.is-active { background: rgba(212,175,122,0.14); color: var(--accent); }
+    .side-footer { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border); display: grid; gap: 0.5rem; }
+
+    .main { padding: 1.25rem clamp(1rem, 3vw, 2.5rem) 4rem; max-width: 1120px; width: 100%; }
+    .topbar { position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.85rem 0; margin-bottom: 1.25rem; background: rgba(12,11,10,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .topbar h2 { font-family: var(--font-display); font-size: 1.9rem; margin: 0; font-weight: 500; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.58rem 1rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 0.82rem; font-weight: 500; }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); color: var(--ink); }
+    .btn-danger { border-color: rgba(201,91,78,0.45); color: #e27f73; }
+    .btn-sm { padding: 0.4rem 0.75rem; font-size: 0.76rem; }
+
+    .panel { display: none; gap: 1.25rem; }
+    .panel.is-active { display: grid; }
+    .card { padding: 1.35rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--border); }
+    .card-head h3 { margin: 0; font-size: 0.96rem; color: var(--accent); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem; }
+    .field { display: grid; gap: 0.35rem; }
+    .field label { font-size: 0.74rem; color: var(--text-muted); font-weight: 500; }
+    .field input, .field select, .field textarea { width: 100%; padding: 0.62rem 0.8rem; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-elevated); font-size: 0.88rem; }
+    .field textarea { min-height: 76px; resize: vertical; }
+
+    .crop-box { display: grid; grid-template-columns: 200px 1fr; gap: 1rem; align-items: center; }
+    @media (max-width: 600px) { .crop-box { grid-template-columns: 1fr; } }
+    .crop-preview { width: 100%; aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-strong); background: #000; }
+    .crop-preview.is-portrait { aspect-ratio: 3/4; max-width: 170px; }
+    .crop-preview img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ox, 50%) var(--oy, 50%); transform: scale(var(--oz, 1)); }
+    .sliders { display: grid; gap: 0.55rem; }
+    .slider-row { display: grid; grid-template-columns: 74px 1fr 44px; gap: 0.5rem; align-items: center; font-size: 0.76rem; color: var(--text-muted); }
+    .slider-row input[type="range"] { width: 100%; accent-color: var(--accent); padding: 0; border: 0; background: none; }
+
+    .tabs-inline { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tab-pill { padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--border); color: var(--text-muted); font-size: 0.8rem; }
+    .tab-pill.is-active { background: var(--accent); color: var(--ink); border-color: var(--accent); font-weight: 600; }
+    .hint-box { padding: 0.9rem 1.1rem; border-radius: 10px; border: 1px dashed var(--border-strong); background: rgba(212,175,122,0.06); color: var(--text-muted); font-size: 0.82rem; }
+    .toast { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 200; padding: 0.75rem 1.2rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--accent); opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.25s; }
+    .toast.is-show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <h1>Fit4Health</h1>
+      <p style="color:var(--text-muted);font-size:0.86rem;">Administrace webu<br />Výchozí PIN: <strong>1234</strong></p>
+      <input type="password" inputmode="numeric" class="login-input" id="pinInput" placeholder="••••" />
+      <div id="loginError" style="color:#e27f73;font-size:0.8rem;min-height:1.1rem;"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;">Přihlásit se</button>
+    </form>
+  </div>
+
+  <div class="admin-app">
+    <aside class="sidebar">
+      <div class="side-brand"><strong>Fit4Health</strong><span>GitHub → Vercel CMS</span></div>
+      <nav class="side-nav" id="sideNav">
+        <button type="button" class="nav-btn is-active" data-panel="general"><i data-lucide="settings"></i><span>Základní údaje &amp; čísla</span></button>
+        <button type="button" class="nav-btn" data-panel="media"><i data-lucide="crop"></i><span>Hlavní fotky &amp; ořez</span></button>
+        <button type="button" class="nav-btn" data-panel="services"><i data-lucide="layout-grid"></i><span>Služby</span></button>
+        <button type="button" class="nav-btn" data-panel="massages"><i data-lucide="hand-heart"></i><span>Masáže &amp; ořez</span></button>
+        <button type="button" class="nav-btn" data-panel="pricing"><i data-lucide="banknote"></i><span>Ceník</span></button>
+        <button type="button" class="nav-btn" data-panel="gallery"><i data-lucide="images"></i><span>Galerie &amp; ořez</span></button>
+        <button type="button" class="nav-btn" data-panel="faq"><i data-lucide="help-circle"></i><span>FAQ</span></button>
+        <button type="button" class="nav-btn" data-panel="deploy"><i data-lucide="github"></i><span>GitHub &amp; Vercel</span></button>
+      </nav>
+      <div class="side-footer">
+        <a href="../index.html" target="_blank" class="btn"><i data-lucide="external-link"></i><span>Náhled webu</span></a>
+        <button type="button" class="btn btn-danger" id="logoutBtn"><i data-lucide="log-out"></i><span>Odhlásit</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h2 id="panelTitle">Základní údaje &amp; čísla</h2>
+        <div class="actions">
+          <button type="button" class="btn" id="saveLocalBtn"><i data-lucide="save"></i><span>Uložit náhled</span></button>
+          <button type="button" class="btn btn-primary" id="publishBtn"><i data-lucide="upload-cloud"></i><span>Publikovat na web (GitHub)</span></button>
+        </div>
+      </header>
+
+      <section class="panel is-active" id="panel-general"></section>
+      <section class="panel" id="panel-media"></section>
+      <section class="panel" id="panel-services">
+        <div class="card-head" style="border:0;padding:0;margin:0;"><span style="color:var(--text-muted);">Přidávání a úprava služeb</span><button type="button" class="btn btn-primary btn-sm" id="addServiceBtn"><i data-lucide="plus"></i>Přidat službu</button></div>
+        <div id="servicesEditor" style="display:grid;gap:1rem;"></div>
+      </section>
+      <section class="panel" id="panel-massages">
+        <div class="card-head" style="border:0;padding:0;margin:0;"><span style="color:var(--text-muted);">Masáže, ceny a přesné ořezávání fotek</span><button type="button" class="btn btn-primary btn-sm" id="addMassageBtn"><i data-lucide="plus"></i>Přidat masáž</button></div>
+        <div id="massagesEditor" style="display:grid;gap:1rem;"></div>
+      </section>
+      <section class="panel" id="panel-pricing">
+        <div class="card-head" style="border:0;padding:0;margin:0;flex-wrap:wrap;">
+          <div class="tabs-inline" id="pricingCatTabs">
+            <button type="button" class="tab-pill is-active" data-pcat="treninky">Tréninky</button>
+            <button type="button" class="tab-pill" data-pcat="masaze">Masáže</button>
+            <button type="button" class="tab-pill" data-pcat="vyziva">Výživa</button>
+            <button type="button" class="tab-pill" data-pcat="balicky">Balíčky</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="addPriceBtn"><i data-lucide="plus"></i>Přidat položku</button>
+        </div>
+        <div id="pricingEditor" style="display:grid;gap:0.9rem;"></div>
+      </section>
+      <section class="panel" id="panel-gallery">
+        <div class="card-head" style="border:0;padding:0;margin:0;"><span style="color:var(--text-muted);">Vyměňte fotky URL nebo nahrajte ze zařízení a přesně je ořízněte</span><button type="button" class="btn btn-primary btn-sm" id="addGalleryBtn"><i data-lucide="plus"></i>Přidat fotku</button></div>
+        <div id="galleryEditor" style="display:grid;gap:1rem;"></div>
+      </section>
+      <section class="panel" id="panel-faq">
+        <div class="card-head" style="border:0;padding:0;margin:0;"><span style="color:var(--text-muted);">Otázky a odpovědi</span><button type="button" class="btn btn-primary btn-sm" id="addFaqBtn"><i data-lucide="plus"></i>Přidat dotaz</button></div>
+        <div id="faqEditor" style="display:grid;gap:0.9rem;"></div>
+      </section>
+      <section class="panel" id="panel-deploy">
+        <div class="hint-box">
+          Zadej údaje GitHub repozitáře. Po kliknutí na <strong>Publikovat na web (GitHub)</strong> se uloží <code>data/site-config.json</code> přímo do repozitáře a <strong>Vercel automaticky web znovu nasadí</strong> pro všechny návštěvníky.
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Napojení na GitHub API</h3></div>
+          <div class="grid-2">
+            <div class="field"><label>Repozitář (owner/repo)</label><input id="ghRepo" placeholder="napr. uzivatel/fit4health" /></div>
+            <div class="field"><label>Větev (branch)</label><input id="ghBranch" value="main" /></div>
+            <div class="field" style="grid-column:1/-1;"><label>GitHub Fine-grained Token (Contents: Read &amp; Write)</label><input id="ghToken" type="password" placeholder="github_pat_..." /></div>
+          </div>
+          <div class="actions" style="margin-top:1rem;">
+            <button type="button" class="btn" id="saveGhBtn">Uložit GitHub nastavení</button>
+            <button type="button" class="btn" id="downloadJsonBtn"><i data-lucide="download"></i>Stáhnout site-config.json</button>
+            <label class="btn" style="cursor:pointer;"><i data-lucide="upload"></i>Import JSON<input type="file" id="importJsonInput" accept="application/json" style="display:none;" /></label>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ADMIN_PIN = "1234";
+    const STORAGE_KEY = "ac_site_config_v1";
+    const GH_KEY = "ac_github_cfg_v1";
+
+    const DEFAULT_CONFIG = {
+      companyName: "Fit4Health",
+      brandName: "Adéla Čeřovská",
+      brandSub: "Fit4Health · Prostějov",
+      heroEyebrow: "Fit4Health · Prostějov · Trénink, masáže & výživa",
+      heroLine1: "Síla, klid a",
+      heroLine2Html: "vědomá péče o vaše <em>tělo.</em>",
+      heroSub: "Individuální prostor Fit4Health v Prostějově pro smysluplný pohyb, sportovní masáže, baňkování, lávové kameny a přirozenou výživu.",
+      aboutBio: "Věřím, že péče o tělo má být lidská, srozumitelná a dlouhodobě udržitelná. Ať už chcete získat jistotu ve cvičení, ulevit ztuhlým zádům po náročných dnech, nebo si udělat jasno ve stravování, vše stavíme na odborném vedení a klidném přístupu.",
+      city: "Prostějov",
+      phoneDisplay: "000 000 000",
+      phoneHref: "tel:+420000000000",
+      email: "chmelenska@gmail.com",
+      emailRaw: "chmelenska@gmail.com",
+      instagramHandle: "@adelacerovska",
+      instagramUrl: "https://www.instagram.com/adelacerovska/",
+      facebookUrl: "https://www.facebook.com/AdelaCerovskaTrener/?locale=cs_CZ",
+      address: "Prostějov, Českobratrská 13",
+      openingHours: "Dle předchozí domluvy",
+      ico: "6158438",
+      experienceText: "Více než 13 let praxe a zkušeností, 1 000+ spokojených zákazníků.",
+      certificationsText: "Vystudované trenérství 1. třídy na FTVS UK, masážní a trenérské certifikáty.",
+      voucherValue: "dle výběru",
+      formEndpoint: "",
+      stats: [
+        { target: 13, suffix: "+", label: "Let praxe a zkušeností" },
+        { target: 1000, suffix: "+", label: "Spokojených zákazníků" },
+        { target: 1, suffix: ". třída", label: "Trenérství · FTVS UK" }
+      ],
+      media: {
+        hero: { url: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85", x: 50, y: 32, zoom: 1.06 },
+        about: { url: "https://images.unsplash.com/photo-1550345332-09e3ac987658?auto=format&fit=crop&w=1200&q=85", x: 50, y: 15, zoom: 1 },
+        nutrition: { url: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1400&q=85", x: 50, y: 50, zoom: 1 }
+      },
+      services: [
+        { id: "osobni-trenink", title: "Osobní fitness trénink (1 na 1)", desc: "Individuálně vedené lekce se zaměřením na správnou techniku, sílu a jistotu v pohybu.", meta: "500 Kč / lekce", colClass: "bento-col-5", icon: "dumbbell", details: ["Cena: 500 Kč za individuální trénink"], note: "Vhodné pro začátečníky i pokročilé." },
+        { id: "masaze-regenerace", title: "Masáže & regenerace", desc: "Sportovní masáž, baňkování a lávové kameny.", meta: "Všechny masáže 900 Kč", colClass: "bento-col-7 service-card--featured service-card--warm", icon: "hand-heart", image: "https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&w=1400&q=85", jumpTo: "#masaze" },
+        { id: "vyzivove-poradenstvi", title: "Stravovací plán na míru", desc: "Srozumitelné vedení bez extrémních diet.", meta: "3 000 Kč", colClass: "bento-col-4 service-card--sage", icon: "salad", details: ["Cena: 3 000 Kč"], note: "Bez hladovění." }
+      ],
+      massages: [
+        { id: "sportovni-masaz", title: "Sportovní masáž", desc: "Cílená péče po zátěži i při napětí zad.", atmosphere: "Energická", focus: "Svaly & záda", duration: "60 min", price: "900 Kč", intensity: 3, intensityLabel: "Hloubková", image: "https://images.pexels.com/photos/4587700/pexels-photo-4587700.jpeg?auto=compress&cs=tinysrgb&w=1400", x: 50, y: 50, zoom: 1, details: ["Intenzivnější práce se svaly"], contra: "Nevhodné při akutních úrazech." },
+        { id: "bankovani", title: "Baňkování", desc: "Účinná podtlaková metoda pro hluboké uvolnění.", atmosphere: "Regenerační", focus: "Záda & fascie", duration: "60 min", price: "900 Kč", intensity: 2, intensityLabel: "Střední", image: "https://images.pexels.com/photos/10894308/pexels-photo-10894308.jpeg?auto=compress&cs=tinysrgb&w=1400", x: 50, y: 45, zoom: 1, details: ["Podpora prokrvení"], contra: "Nevhodné při horečce." },
+        { id: "lavove-kameny", title: "Masáž lávovými kameny", desc: "Prohřátí hladkými kameny.", atmosphere: "Hřejivá", focus: "Teplo & relax", duration: "60 min", price: "900 Kč", intensity: 2, intensityLabel: "Střední", image: "https://images.pexels.com/photos/6187657/pexels-photo-6187657.jpeg?auto=compress&cs=tinysrgb&w=1400", x: 50, y: 50, zoom: 1, details: ["Kombinace teplých kamenů a masáže"], contra: "Nevhodné při zánětech." }
+      ],
+      pricing: {
+        treninky: [{ title: "Individuální osobní trénink (1 na 1)", desc: "Individuální lekce.", price: "500 Kč", service: "Osobní fitness trénink (1 na 1)" }],
+        masaze: [
+          { title: "Sportovní masáž", desc: "Regenerační masáž.", price: "900 Kč", service: "Sportovní masáž" },
+          { title: "Baňkování", desc: "Hloubkové uvolnění.", price: "900 Kč", service: "Baňkování" },
+          { title: "Masáž lávovými kameny", desc: "Prohřívací masáž.", price: "900 Kč", service: "Masáž lávovými kameny" }
+        ],
+        vyziva: [{ title: "Stravovací plán na míru", desc: "Kompletní jídelníček.", price: "3 000 Kč", service: "Stravovací plán na míru" }],
+        balicky: [{ title: "Dárkový poukaz", desc: "Dle výběru.", price: "od 500 Kč", service: "Dárkový poukaz" }]
+      },
+      gallery: [
+        { cat: "trenink", src: "https://images.pexels.com/photos/6539792/pexels-photo-6539792.jpeg?auto=compress&cs=tinysrgb&w=1400", cap: "Osobní trénink 1 na 1", layout: "is-tall", x: 50, y: 20, zoom: 1 },
+        { cat: "masaze", src: "https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&w=1400&q=85", cap: "Masáže & regenerace", layout: "is-wide", x: 50, y: 50, zoom: 1 }
+      ],
+      faqs: [
+        { q: "Kolik stojí osobní trénink, masáže a stravovací plán?", a: "Individuální trénink 500 Kč, všechny masáže 900 Kč, stravovací plán 3 000 Kč." },
+        { q: "Kde se studio nachází?", a: "Prostějov, Českobratrská 13." }
+      ]
+    };
+
+    const $ = (s, c = document) => c.querySelector(s);
+    const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+    const esc = (s = "") => String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+    let state = loadState();
+    let currentPriceCat = "treninky";
+
+    function loadState() {
+      try { const r = localStorage.getItem(STORAGE_KEY); if (r) return { ...structuredClone(DEFAULT_CONFIG), ...JSON.parse(r) }; } catch {}
+      return structuredClone(DEFAULT_CONFIG);
+    }
+    function toast(msg) {
+      const t = $("#toast"); t.textContent = msg; t.classList.add("is-show");
+      clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("is-show"), 3000);
+    }
+    function saveLocal() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); toast("Uloženo pro živý náhled!"); }
+    function refreshIcons() { if (window.lucide?.createIcons) window.lucide.createIcons(); }
+
+    function renderCropWidget(prefix, obj, portrait = false) {
+      return `
+        <div class="crop-box">
+          <div class="crop-preview ${portrait ? 'is-portrait' : ''}">
+            <img src="${esc(obj.url || obj.src || obj.image || '')}" style="--ox:${obj.x ?? 50}%;--oy:${obj.y ?? 50}%;--oz:${obj.zoom ?? 1};" data-prev="${prefix}" />
+          </div>
+          <div class="sliders">
+            <div class="field"><label>URL fotky nebo nahraj ze zařízení</label>
+              <div style="display:flex;gap:0.45rem;">
+                <input data-url="${prefix}" value="${esc(obj.url || obj.src || obj.image || '')}" />
+                <label class="btn btn-sm" style="cursor:pointer;white-space:nowrap;">Nahrát<input type="file" accept="image/*" data-upload="${prefix}" style="display:none;" /></label>
+              </div>
+            </div>
+            <div class="slider-row"><span>Vlevo/pravo</span><input type="range" min="0" max="100" value="${obj.x ?? 50}" data-crop="${prefix}:x" /><span>${obj.x ?? 50}%</span></div>
+            <div class="slider-row"><span>Nahoru/dolů</span><input type="range" min="0" max="100" value="${obj.y ?? 50}" data-crop="${prefix}:y" /><span>${obj.y ?? 50}%</span></div>
+            <div class="slider-row"><span>Přiblížení</span><input type="range" min="1" max="2.2" step="0.02" value="${obj.zoom ?? 1}" data-crop="${prefix}:zoom" /><span>${Number(obj.zoom ?? 1).toFixed(2)}×</span></div>
+          </div>
+        </div>`;
+    }
+
+    function renderGeneral() {
+      const f = [
+        ["companyName", "Název firmy"], ["brandName", "Jméno trenérky"], ["brandSub", "Podtitulek v hlavičce"],
+        ["heroEyebrow", "Štítek nad nadpisem"], ["heroLine1", "Hero nadpis — řádek 1"], ["heroLine2Html", "Hero nadpis — řádek 2"],
+        ["phoneDisplay", "Telefon (zobrazený)"], ["phoneHref", "Telefon (tel: odkaz)"], ["email", "E-mail"],
+        ["instagramHandle", "Instagram handle"], ["instagramUrl", "Instagram URL"], ["facebookUrl", "Facebook URL"],
+        ["address", "Adresa"], ["openingHours", "Otevírací doba"], ["ico", "IČO"], ["voucherValue", "Hodnota poukazu"], ["formEndpoint", "Endpoint formuláře (Formspree)"]
+      ];
+      $("#panel-general").innerHTML = `
+        <div class="card"><div class="card-head"><h3>Texty &amp; kontakty</h3></div><div class="grid-2">
+          ${f.map(([k, l]) => `<div class="field"><label>${l}</label><input data-gen="${k}" value="${esc(state[k] || '')}" /></div>`).join("")}
+          <div class="field" style="grid-column:1/-1;"><label>Hero podtitulek</label><textarea data-gen="heroSub">${esc(state.heroSub || '')}</textarea></div>
+          <div class="field" style="grid-column:1/-1;"><label>Text O mně</label><textarea data-gen="aboutBio">${esc(state.aboutBio || '')}</textarea></div>
+          <div class="field" style="grid-column:1/-1;"><label>Praxe &amp; zkušenosti</label><input data-gen="experienceText" value="${esc(state.experienceText || '')}" /></div>
+          <div class="field" style="grid-column:1/-1;"><label>Vzdělání &amp; certifikáty</label><input data-gen="certificationsText" value="${esc(state.certificationsText || '')}" /></div>
+        </div></div>
+        <div class="card"><div class="card-head"><h3>Animovaná počítadla</h3></div><div class="grid-2">
+          ${(state.stats || []).map((s, i) => `
+            <div style="padding:0.75rem;border:1px solid var(--border);border-radius:10px;display:grid;gap:0.4rem;">
+              <div class="field"><label>Cílové číslo ${i + 1}</label><input type="number" data-stat="${i}:target" value="${s.target}" /></div>
+              <div class="field"><label>Přípona</label><input data-stat="${i}:suffix" value="${esc(s.suffix)}" /></div>
+              <div class="field"><label>Popisek</label><input data-stat="${i}:label" value="${esc(s.label)}" /></div>
+            </div>`).join("")}
+        </div></div>`;
+    }
+
+    function renderMedia() {
+      const m = state.media;
+      $("#panel-media").innerHTML = `
+        <div class="card"><div class="card-head"><h3>Hero fotka</h3></div>${renderCropWidget("media.hero", m.hero, false)}</div>
+        <div class="card"><div class="card-head"><h3>Portrét O mně</h3></div>${renderCropWidget("media.about", m.about, true)}</div>
+        <div class="card"><div class="card-head"><h3>Fotka Výživa</h3></div>${renderCropWidget("media.nutrition", m.nutrition, true)}</div>`;
+    }
+
+    function renderServices() {
+      $("#servicesEditor").innerHTML = state.services.map((s, i) => `
+        <div class="card"><div class="card-head"><h3>${esc(s.title)}</h3><button type="button" class="btn btn-danger btn-sm" data-del="services:${i}">Smazat</button></div>
+        <div class="grid-2">
+          <div class="field"><label>Název</label><input data-arr="services:${i}:title" value="${esc(s.title)}" /></div>
+          <div class="field"><label>Cena / meta</label><input data-arr="services:${i}:meta" value="${esc(s.meta)}" /></div>
+          <div class="field" style="grid-column:1/-1;"><label>Popis</label><textarea data-arr="services:${i}:desc">${esc(s.desc)}</textarea></div>
+        </div></div>`).join("");
+    }
+
+    function renderMassages() {
+      $("#massagesEditor").innerHTML = state.massages.map((m, i) => `
+        <div class="card"><div class="card-head"><h3>${esc(m.title)}</h3><button type="button" class="btn btn-danger btn-sm" data-del="massages:${i}">Smazat</button></div>
+        <div class="grid-2" style="margin-bottom:1rem;">
+          <div class="field"><label>Název</label><input data-arr="massages:${i}:title" value="${esc(m.title)}" /></div>
+          <div class="field"><label>Cena</label><input data-arr="massages:${i}:price" value="${esc(m.price)}" /></div>
+          <div class="field"><label>Délka</label><input data-arr="massages:${i}:duration" value="${esc(m.duration)}" /></div>
+          <div class="field"><label>Zaměření</label><input data-arr="massages:${i}:focus" value="${esc(m.focus)}" /></div>
+          <div class="field" style="grid-column:1/-1;"><label>Popis</label><textarea data-arr="massages:${i}:desc">${esc(m.desc)}</textarea></div>
+        </div>${renderCropWidget(`massages.${i}`, m, true)}</div>`).join("");
+    }
+
+    function renderPricing() {
+      $("#pricingEditor").innerHTML = (state.pricing[currentPriceCat] || []).map((p, i) => `
+        <div class="card"><div class="card-head"><h3>${esc(p.title)}</h3><button type="button" class="btn btn-danger btn-sm" data-del-pr="${i}">Smazat</button></div>
+        <div class="grid-2">
+          <div class="field"><label>Název</label><input data-pr="${i}:title" value="${esc(p.title)}" /></div>
+          <div class="field"><label>Cena</label><input data-pr="${i}:price" value="${esc(p.price)}" /></div>
+          <div class="field" style="grid-column:1/-1;"><label>Popis</label><input data-pr="${i}:desc" value="${esc(p.desc)}" /></div>
+        </div></div>`).join("");
+    }
+
+    function renderGallery() {
+      $("#galleryEditor").innerHTML = state.gallery.map((g, i) => `
+        <div class="card"><div class="card-head"><h3>${esc(g.cap)}</h3><button type="button" class="btn btn-danger btn-sm" data-del="gallery:${i}">Smazat</button></div>
+        <div class="grid-2" style="margin-bottom:0.9rem;">
+          <div class="field"><label>Popisek</label><input data-arr="gallery:${i}:cap" value="${esc(g.cap)}" /></div>
+          <div class="field"><label>Kategorie</label><select data-arr="gallery:${i}:cat">
+            <option value="trenink" ${g.cat==='trenink'?'selected':''}>Trénink</option>
+            <option value="masaze" ${g.cat==='masaze'?'selected':''}>Masáže</option>
+            <option value="vyziva" ${g.cat==='vyziva'?'selected':''}>Výživa</option>
+            <option value="atmosfera" ${g.cat==='atmosfera'?'selected':''}>Atmosféra</option>
+          </select></div>
+        </div>${renderCropWidget(`gallery.${i}`, g, g.layout === 'is-tall')}</div>`).join("");
+    }
+
+    function renderFaq() {
+      $("#faqEditor").innerHTML = state.faqs.map((f, i) => `
+        <div class="card"><div class="card-head"><h3>Otázka ${i + 1}</h3><button type="button" class="btn btn-danger btn-sm" data-del="faqs:${i}">Smazat</button></div>
+        <div class="field" style="margin-bottom:0.6rem;"><label>Otázka</label><input data-arr="faqs:${i}:q" value="${esc(f.q)}" /></div>
+        <div class="field"><label>Odpověď</label><textarea data-arr="faqs:${i}:a">${esc(f.a)}</textarea></div></div>`).join("");
+    }
+
+    function getTarget(prefix) {
+      const [root, idx] = prefix.split(".");
+      if (root === "media") return { obj: state.media[idx], key: "url" };
+      if (root === "gallery") return { obj: state.gallery[Number(idx)], key: "src" };
+      if (root === "massages") return { obj: state.massages[Number(idx)], key: "image" };
+      return null;
+    }
+
+    function renderAll() { renderGeneral(); renderMedia(); renderServices(); renderMassages(); renderPricing(); renderGallery(); renderFaq(); refreshIcons(); }
+
+    function loadGh() {
+      try {
+        const g = JSON.parse(localStorage.getItem(GH_KEY) || "{}");
+        $("#ghRepo").value = g.repo || ""; $("#ghBranch").value = g.branch || "main"; $("#ghToken").value = g.token || "";
+      } catch {}
+    }
+
+    async function publishToGithub() {
+      saveLocal();
+      const repo = $("#ghRepo").value.trim(), branch = $("#ghBranch").value.trim() || "main", token = $("#ghToken").value.trim();
+      if (!repo || !token) { toast("Nejdřív vyplň GitHub repo a token v záložce GitHub & Vercel."); return; }
+      const url = `https://api.github.com/repos/${repo}/contents/data/site-config.json`;
+      const content = btoa(unescape(encodeURIComponent(JSON.stringify(state, null, 2))));
+      let sha;
+      try {
+        const getRes = await fetch(`${url}?ref=${branch}`, { headers: { Authorization: `Bearer ${token}` } });
+        if (getRes.ok) sha = (await getRes.json()).sha;
+      } catch {}
+      const res = await fetch(url, {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ message: "Aktualizace obsahu z /admin", content, branch, ...(sha ? { sha } : {}) })
+      });
+      if (res.ok) toast("Publikováno na GitHub! Vercel web automaticky aktualizuje.");
+      else toast("Chyba GitHub API — zkontroluj repo a token.");
+    }
+
+    if (sessionStorage.getItem("ac_admin_auth") === "1") $("#loginScreen").classList.add("is-hidden");
+    $("#loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if ($("#pinInput").value === ADMIN_PIN) { sessionStorage.setItem("ac_admin_auth", "1"); $("#loginScreen").classList.add("is-hidden"); }
+      else $("#loginError").textContent = "Nesprávný PIN.";
+    });
+    $("#logoutBtn").addEventListener("click", () => { sessionStorage.removeItem("ac_admin_auth"); $("#loginScreen").classList.remove("is-hidden"); });
+
+    $("#sideNav").addEventListener("click", e => {
+      const b = e.target.closest(".nav-btn"); if (!b) return;
+      $$(".nav-btn").forEach(x => x.classList.toggle("is-active", x === b));
+      $$(".panel").forEach(p => p.classList.toggle("is-active", p.id === `panel-${b.dataset.panel}`));
+      $("#panelTitle").textContent = b.textContent.trim();
+    });
+
+    document.addEventListener("input", e => {
+      const t = e.target;
+      if (t.dataset.gen) state[t.dataset.gen] = t.value;
+      if (t.dataset.stat) { const [i, k] = t.dataset.stat.split(":"); state.stats[i][k] = k === "target" ? Number(t.value) : t.value; }
+      if (t.dataset.arr) { const [a, i, k] = t.dataset.arr.split(":"); state[a][i][k] = t.value; }
+      if (t.dataset.pr) { const [i, k] = t.dataset.pr.split(":"); state.pricing[currentPriceCat][i][k] = t.value; }
+      if (t.dataset.url) {
+        const res = getTarget(t.dataset.url);
+        if (res) { res.obj[res.key] = t.value; const img = $(`[data-prev="${t.dataset.url}"]`); if (img) img.src = t.value; }
+      }
+      if (t.dataset.crop) {
+        const [prefix, prop] = t.dataset.crop.split(":");
+        const res = getTarget(prefix);
+        if (res) {
+          res.obj[prop] = Number(t.value);
+          const img = $(`[data-prev="${prefix}"]`);
+          if (img) img.style.setProperty(prop === "x" ? "--ox" : prop === "y" ? "--oy" : "--oz", prop === "zoom" ? t.value : `${t.value}%`);
+          if (t.nextElementSibling) t.nextElementSibling.textContent = prop === "zoom" ? `${Number(t.value).toFixed(2)}×` : `${t.value}%`;
+        }
+      }
+    });
+
+    document.addEventListener("change", e => {
+      const t = e.target;
+      if (t.dataset.upload) {
+        const file = t.files?.[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = getTarget(t.dataset.upload);
+          if (res) { res.obj[res.key] = reader.result; const img = $(`[data-prev="${t.dataset.upload}"]`); if (img) img.src = reader.result; toast("Fotka nahrána! Uprav ořez a publikuj."); }
+        };
+        reader.readAsDataURL(file);
+      }
+      if (t.dataset.arr) { const [a, i, k] = t.dataset.arr.split(":"); state[a][i][k] = t.value; }
+    });
+
+    document.addEventListener("click", e => {
+      const d = e.target.closest("[data-del]");
+      if (d) { const [a, i] = d.dataset.del.split(":"); state[a].splice(Number(i), 1); renderAll(); return; }
+      const dp = e.target.closest("[data-del-pr]");
+      if (dp) { state.pricing[currentPriceCat].splice(Number(dp.dataset.delPr), 1); renderPricing(); return; }
+    });
+
+    $("#addServiceBtn").addEventListener("click", () => { state.services.push({ id: `s-${Date.now()}`, title: "Nová služba", desc: "Popis", meta: "500 Kč", colClass: "bento-col-4", icon: "sparkles", details: [] }); renderServices(); });
+    $("#addMassageBtn").addEventListener("click", () => { state.massages.push({ id: `m-${Date.now()}`, title: "Nová masáž", desc: "Popis", atmosphere: "Klidná", focus: "Celé tělo", duration: "60 min", price: "900 Kč", intensity: 2, intensityLabel: "Střední", image: "", x: 50, y: 50, zoom: 1, details: [] }); renderMassages(); });
+    $("#addPriceBtn").addEventListener("click", () => { state.pricing[currentPriceCat].push({ title: "Nová položka", desc: "Popis", price: "900 Kč", service: "Nová položka" }); renderPricing(); });
+    $("#addGalleryBtn").addEventListener("click", () => { state.gallery.push({ cat: "atmosfera", src: "", cap: "Nová fotka", layout: "", x: 50, y: 50, zoom: 1 }); renderGallery(); });
+    $("#addFaqBtn").addEventListener("click", () => { state.faqs.push({ q: "Nová otázka?", a: "Odpověď…" }); renderFaq(); });
+    $("#pricingCatTabs").addEventListener("click", e => {
+      const b = e.target.closest(".tab-pill"); if (!b) return;
+      currentPriceCat = b.dataset.pcat; $$("#pricingCatTabs .tab-pill").forEach(x => x.classList.toggle("is-active", x === b)); renderPricing();
+    });
+
+    $("#saveLocalBtn").addEventListener("click", saveLocal);
+    $("#publishBtn").addEventListener("click", publishToGithub);
+    $("#saveGhBtn").addEventListener("click", () => {
+      localStorage.setItem(GH_KEY, JSON.stringify({ repo: $("#ghRepo").value.trim(), branch: $("#ghBranch").value.trim() || "main", token: $("#ghToken").value.trim() }));
+      toast("GitHub nastavení uloženo.");
+    });
+    $("#downloadJsonBtn").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+      a.download = "site-config.json"; a.click();
+    });
+    $("#importJsonInput").addEventListener("change", e => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { try { state = { ...structuredClone(DEFAULT_CONFIG), ...JSON.parse(r.result) }; renderAll(); saveLocal(); } catch { toast("Neplatný JSON."); } };
+      r.readAsText(f);
+    });
+
+    document.addEventListener("DOMContentLoaded", () => { loadGh(); renderAll(); });
+  </script>
+</body>
+</html>
