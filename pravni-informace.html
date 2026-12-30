@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Právní informace, GDPR &amp; podmínky · Fit4Health Prostějov</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#0C0B0A" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      if (localStorage.getItem('ac-theme') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    :root {
+      --bg: #0C0B0A;
+      --bg-elevated: #141210;
+      --surface-solid: #181512;
+      --border: rgba(218, 195, 162, 0.14);
+      --border-strong: rgba(218, 195, 162, 0.30);
+      --text: #F5F0E8;
+      --text-muted: #B6ABA0;
+      --text-soft: #877D72;
+      --accent: #D4AF7A;
+      --accent-ink: #0C0B0A;
+      --accent-warm: #C98967;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    [data-theme="light"] {
+      --bg: #F7F2EA;
+      --bg-elevated: #EFE7DA;
+      --surface-solid: #FFFDF9;
+      --border: rgba(65, 48, 30, 0.12);
+      --border-strong: rgba(65, 48, 30, 0.25);
+      --text: #1F1A16;
+      --text-muted: #5C5248;
+      --text-soft: #85786B;
+      --accent: #9A713C;
+      --accent-ink: #FFFDF9;
+      --accent-warm: #A65E3F;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: min(880px, 100% - 2.5rem); margin: 0 auto; padding: 2.5rem 0 4.5rem; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; flex-direction: column; line-height: 1.05; color: var(--text); text-decoration: none !important; }
+    .brand-name { font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; }
+    .brand-sub { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.58rem 1.15rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-decoration: none !important;
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .btn-back:hover { border-color: var(--accent); color: var(--accent); }
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 500;
+      line-height: 1.08;
+      margin: 0 0 0.75rem;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    .lead { color: var(--text-muted); margin: 0 0 2rem; }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .toc a {
+      padding: 0.42rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-decoration: none;
+    }
+    .toc a:hover { border-color: var(--accent); color: var(--accent); }
+    .legal-card {
+      padding: clamp(1.35rem, 3vw, 2rem);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      margin-bottom: 1.25rem;
+      scroll-margin-top: 1.5rem;
+    }
+    .legal-card h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 1.9rem);
+      font-weight: 500;
+      margin: 0 0 0.9rem;
+      color: var(--text);
+    }
+    .legal-card ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 0.55rem;
+    }
+    .legal-card strong { color: var(--text); }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a href="/" class="brand">
+        <span class="brand-name">Fit4Health</span>
+        <span class="brand-sub">Adéla Čeřovská</span>
+      </a>
+      <a href="/" class="btn-back">← Zpět na web</a>
+    </header>
+
+    <div class="eyebrow">Právní informace</div>
+    <h1>Podmínky, GDPR &amp; <em>provozovatel</em></h1>
+    <p class="lead">Kompletní zákonné informace vztahující se k webovým stránkám a službám Fit4Health v Prostějově. Poslední aktualizace: prosinec 2026.</p>
+
+    <nav class="toc" aria-label="Obsah">
+      <a href="#provozovatel">1. Údaje o provozovateli</a>
+      <a href="#podminky">2. Podmínky &amp; storno</a>
+      <a href="#gdpr">3. Ochrana údajů (GDPR)</a>
+      <a href="#cookies">4. Cookies</a>
+      <a href="#adr">5. Mimosoudní spory (ČOI)</a>
+      <a href="#zdravi">6. Zdravotní prohlášení</a>
+    </nav>
+
+    <section class="legal-card" id="provozovatel">
+      <h2>1. Údaje o provozovateli (§ 435 NOZ)</h2>
+      <ul>
+        <li><strong>Podnikatel / obchodní jméno:</strong> Adéla Čeřovská (Fit4Health)</li>
+        <li><strong>Sídlo / provozovna:</strong> Českobratrská 13, 796 01 Prostějov, Česká republika</li>
+        <li><strong>IČO:</strong> 76158438</li>
+        <li><strong>DPH:</strong> Nejsem plátce DPH.</li>
+        <li><strong>Evidence:</strong> Fyzická osoba podnikající dle živnostenského zákona, zapsaná v živnostenském rejstříku.</li>
+        <li><strong>Kontakt:</strong> <a href="mailto:chmelenska@gmail.com">chmelenska@gmail.com</a>, tel. <a href="tel:+420775258278">+420 775 258 278</a></li>
+        <li><strong>Dozorové orgány:</strong> Příslušný živnostenský úřad, Česká obchodní inspekce (ČOI) a Úřad pro ochranu osobních údajů (ÚOOÚ).</li>
+        <li><strong>Autorská práva:</strong> Veškeré texty, struktura a vizuální obsah webu jsou chráněny autorským zákonem (č. 121/2000 Sb.). Jejich kopírování či šíření bez souhlasu provozovatele je zakázáno.</li>
+      </ul>
+    </section>
+
+    <section class="legal-card" id="podminky">
+      <h2>2. Obchodní, rezervační a storno podmínky</h2>
+      <ul>
+        <li><strong>Nezávaznost poptávky:</strong> Odeslání kontaktního formuláře na webu nepředstavuje závaznou rezervaci. Termín je závazný až po vzájemném potvrzení (telefonicky, SMS nebo e-mailem).</li>
+        <li><strong>Ceny a platba:</strong> Všechny ceny uvedené na webu jsou konečné (nejsem plátce DPH). Platba probíhá po poskytnutí služby nebo předem dle individuální domluvy.</li>
+        <li><strong>Storno a přeobjednání:</strong> Domluvený termín lze bezplatně zrušit nebo přesunout nejpozději <strong>24 hodin předem</strong>. Při pozdějším zrušení nebo nedostavení se bez omluvy si provozovatel vyhrazuje právo účtovat storno poplatek až do výše 100 % ceny objednané služby (případně odečtení z balíčku či poukazu).</li>
+        <li><strong>Pozdní příchod:</strong> Při pozdním příchodu klienta se doba trvání lekce nebo masáže zkracuje bez nároku na slevu, aby nebyli omezeni další klienti.</li>
+        <li><strong>Dárkové poukazy:</strong> Poukaz je přenosný, má platnost <strong>6 měsíců od data vystavení</strong> (není-li na poukazu výslovně uvedeno jinak) a nelze jej směnit zpět za hotovost. Nevyčerpaný poukaz po uplynutí platnosti propadá.</li>
+        <li><strong>Reklamace:</strong> Případné vady poskytnuté služby nebo stížnosti lze uplatnit bez zbytečného odkladu osobně, telefonicky na <a href="tel:+420775258278">+420 775 258 278</a> nebo e-mailem na <a href="mailto:chmelenska@gmail.com">chmelenska@gmail.com</a>.</li>
+        <li><strong>Rozhodné právo:</strong> Vztahy se řídí právním řádem České republiky, zejména zákonem č. 89/2012 Sb. (občanský zákoník) a zákonem č. 634/1992 Sb. (o ochraně spotřebitele).</li>
+      </ul>
+    </section>
+
+    <section class="legal-card" id="gdpr">
+      <h2>3. Zásady zpracování osobních údajů (GDPR)</h2>
+      <ul>
+        <li><strong>Správce údajů:</strong> Adéla Čeřovská (Fit4Health), Českobratrská 13, 796 01 Prostějov, IČO: 76158438, e-mail: <a href="mailto:chmelenska@gmail.com">chmelenska@gmail.com</a>, tel.: <a href="tel:+420775258278">+420 775 258 278</a>.</li>
+        <li><strong>Rozsah údajů:</strong> Jméno a příjmení, telefonní číslo, případně e-mailová adresa a údaje uvedené v textu zprávy.</li>
+        <li><strong>Účel a právní základ:</strong> 1) Vyřízení poptávky a domluva termínu (jednání o uzavření smlouvy dle čl. 6 odst. 1 písm. b) GDPR). 2) Plnění zákonných účetních a daňových povinností (čl. 6 odst. 1 písm. c) GDPR). 3) Ochrana právních nároků správce (oprávněný zájem dle čl. 6 odst. 1 písm. f) GDPR).</li>
+        <li><strong>Zpracovatelé třetích stran:</strong> K doručování zpráv z poptávkového formuláře je využívána služba <em>Formspree</em> (Formspree, Inc., USA — přenos zabezpečen standardními smluvními doložkami / EU-U.S. Data Privacy Framework). Údaje nejsou prodávány třetím stranám ani používány k rozesílání nevyžádané reklamy.</li>
+        <li><strong>Doba uchování:</strong> Poptávkové údaje bez navázané spolupráce jsou mazány nejpozději do 12 měsíců. Účetní doklady jsou uchovávány po zákonem stanovenou dobu (až 10 let).</li>
+        <li><strong>Vaše práva:</strong> Máte právo na přístup k údajům, opravu, výmaz, omezení zpracování, přenositelnost údajů a vznést námitku. Žádosti směřujte na <a href="mailto:chmelenska@gmail.com">chmelenska@gmail.com</a>.</li>
+        <li><strong>Dozorový úřad:</strong> V případě nespokojenosti máte právo podat stížnost u Úřadu pro ochranu osobních údajů (ÚOOÚ), Pplk. Sochora 27, 170 00 Praha 7, <a href="https://www.uoou.cz" target="_blank" rel="noopener">www.uoou.cz</a>.</li>
+      </ul>
+    </section>
+
+    <section class="legal-card" id="cookies">
+      <h2>4. Cookies a lokální úložiště</h2>
+      <ul>
+        <li><strong>Žádné reklamní cookies:</strong> Tento web nepoužívá marketingové, sledovací ani reklamní soubory cookies, a proto nevyžaduje vyskakovací cookie lištu.</li>
+        <li><strong>Technické úložiště (localStorage):</strong> Prohlížeč ukládá pouze preferenci barevného režimu stránky (světlý / tmavý motiv). Tato data se nikam neodesíláme.</li>
+        <li><strong>Externí zdroje:</strong> Web načítá písma (<em>Google Fonts</em>), ikony (<em>Lucide Icons CDN</em>) a mapu (<em>OpenStreetMap</em>). Při jejich načtení může být poskytovateli technicky předána vaše IP adresa dle jeho vlastních zásad ochrany soukromí.</li>
+      </ul>
+    </section>
+
+    <section class="legal-card" id="adr">
+      <h2>5. Mimosoudní řešení spotřebitelských sporů (ADR)</h2>
+      <ul>
+        <li><strong>Zákonná informace dle § 14 zákona č. 634/1992 Sb.:</strong> V případě sporu ze smlouvy o poskytnutí služeb, který se nepodaří vyřešit dohodou, může spotřebitel podat návrh na mimosoudní řešení sporu.</li>
+        <li><strong>Příslušný subjekt:</strong> Česká obchodní inspekce (ČOI), Ústřední inspektorát – oddělení ADR, Štěpánská 796/44, 110 00 Praha 1.</li>
+        <li><strong>Web:</strong> <a href="https://adr.coi.cz" target="_blank" rel="noopener">https://adr.coi.cz</a></li>
+      </ul>
+    </section>
+
+    <section class="legal-card" id="zdravi">
+      <h2>6. Zdravotní prohlášení &amp; odpovědnost</h2>
+      <ul>
+        <li><strong>Nejedná se o zdravotní službu:</strong> Poskytované služby (osobní fitness trénink, sportovní a regenerační masáže, baňkování, masáž lávovými kameny a výživové poradenství) nejsou zdravotními službami dle zákona č. 372/2011 Sb. a nenahrazují lékařskou diagnostiku, léčbu ani fyzioterapii.</li>
+        <li><strong>Odpovědnost klienta:</strong> Klient se služeb účastní na vlastní odpovědnost a je povinen před zahájením pravdivě informovat o svém zdravotním stavu, úrazech, operacích, těhotenství, lécích či jiných kontraindikacích.</li>
+        <li><strong>Při potížích:</strong> V případě akutní bolesti, horečky, zánětu nebo nejistoty ohledně vhodnosti pohybu či masáže je nutné postup nejprve konzultovat s lékařem.</li>
+        <li><strong>Charakter informací:</strong> Veškeré informace uvedené na webu mají pouze informativní charakter.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>© 2026 Fit4Health · Adéla Čeřovská · IČO: 76158438</span>
+      <a href="/">← Zpět na hlavní stránku</a>
+    </footer>
+  </div>
+</body>
+</html>

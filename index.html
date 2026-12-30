@@ -746,7 +746,7 @@
           <div>
             <div class="eyebrow">Dárkový poukaz</div>
             <h3 class="section-title" style="font-size:clamp(1.9rem, 3.6vw, 2.4rem);">Darujte čas pro <em>sebe</em></h3>
-            <p class="section-lead" style="margin-bottom:1.4rem;">Poukaz na trénink, masáž nebo stravovací plán ve Fit4Health Prostějov.</p>
+            <p class="section-lead" style="margin-bottom:1.4rem;">Poukaz na trénink, masáž nebo stravovací plán ve Fit4Health Prostějov. Platnost poukazu je 6 měsíců od vystavení.</p>
             <button type="button" class="btn btn-primary" data-select-service="Dárkový poukaz">Poptat dárkový poukaz</button>
           </div>
           <div class="voucher-card">
@@ -884,8 +884,8 @@
       <div class="footer-wordmark" aria-hidden="true">FIT4HEALTH</div>
       <div class="footer-bottom">
         <span>© <span id="yearNow">2026</span> <span data-cfg="companyName">Fit4Health</span> · <span data-cfg="brandName">Adéla Čeřovská</span></span>
-        <span>IČO: <span data-cfg="ico">6158438</span></span>
-        <button type="button" id="openGdprFromFooter" style="color:inherit;">GDPR</button>
+        <span>IČO: <span data-cfg="ico">76158438</span> · Nejsem plátce DPH</span>
+        <a href="/pravni-informace.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Právní informace &amp; GDPR</a>
       </div>
     </div>
   </footer>
@@ -913,9 +913,10 @@
     <div class="eyebrow">GDPR</div>
     <h3>Zpracování osobních údajů</h3>
     <ul class="modal-list">
-      <li><strong>Správce:</strong> <span data-cfg="companyName">Fit4Health</span> — <span data-cfg="brandName">Adéla Čeřovská</span>, <span data-cfg="address">Prostějov, Českobratrská 13</span>, IČO: <span data-cfg="ico">6158438</span>.</li>
+      <li><strong>Správce:</strong> <span data-cfg="companyName">Fit4Health</span> — <span data-cfg="brandName">Adéla Čeřovská</span>, <span data-cfg="address">Prostějov, Českobratrská 13</span>, IČO: <span data-cfg="ico">76158438</span> (nejsem plátce DPH).</li>
       <li><strong>Účel:</strong> Odpověď na poptávku a domluva termínu.</li>
       <li><strong>Kontakt:</strong> <span data-cfg="email">chmelenska@gmail.com</span>, <span data-cfg="phoneDisplay">+420 775 258 278</span>.</li>
+      <li><strong>Podrobnosti:</strong> <a href="/pravni-informace.html" style="color:var(--accent);text-decoration:underline;">Kompletní právní informace, podmínky &amp; GDPR</a>.</li>
     </ul>
     <button type="button" class="btn btn-primary btn-sm" data-close-modal="gdprModal">Rozumím</button>
   </div></div>
@@ -949,7 +950,7 @@
       facebookUrl: "https://www.facebook.com/AdelaCerovskaTrener/?locale=cs_CZ",
       address: "Prostějov, Českobratrská 13",
       openingHours: "Dle předchozí domluvy",
-      ico: "6158438",
+      ico: "76158438",
       experienceText: "Více než 13 let praxe a zkušeností, 1 000+ spokojených zákazníků.",
       certificationsText: "Vystudované trenérství 1. třídy na FTVS UK, masážní a trenérské certifikáty.",
       voucherValue: "dle výběru",
@@ -1232,6 +1233,19 @@
       observeReveals();
       if (window.lucide?.createIcons) window.lucide.createIcons();
 
+      // Zápis návštěvy do Upstash Redis přes /api/visits (1x za relaci)
+      try {
+        if (!sessionStorage.getItem('f4h_visited')) {
+          sessionStorage.setItem('f4h_visited', '1');
+          fetch('/api/visits', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ path: window.location.pathname || '/' }),
+            keepalive: true
+          }).catch(() => {});
+        }
+      } catch (e) {}
+
       const syncTheme = () => {
         const l = document.documentElement.getAttribute('data-theme') === 'light';
         $('#themeIconSun').style.display = l ? 'none' : 'block';
@@ -1321,7 +1335,6 @@
       $('#lightboxPrev').addEventListener('click', () => { lbIndex = (lbIndex - 1 + visibleGallery.length) % visibleGallery.length; updateLightbox(); });
       $('#lightboxNext').addEventListener('click', () => { lbIndex = (lbIndex + 1) % visibleGallery.length; updateLightbox(); });
       $('#openGdprFromForm').addEventListener('click', () => openModal('gdprModal'));
-      $('#openGdprFromFooter').addEventListener('click', () => openModal('gdprModal'));
       $('#copyPhoneBtn').addEventListener('click', () => navigator.clipboard?.writeText(SITE_CONFIG.phoneDisplay).then(() => toast('Telefon zkopírován.')));
 
       let selectedTime = 'Ráno / dopoledne', lastRecap = '';

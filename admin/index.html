@@ -62,6 +62,18 @@
     .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
     .field textarea { min-height: 76px; resize: vertical; }
 
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.9rem; }
+    .kpi-card { padding: 1.15rem 1.25rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); display: grid; gap: 0.3rem; }
+    .kpi-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-soft); }
+    .kpi-val { font-family: var(--font-display); font-size: 2.35rem; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .chart-wrap { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 0.45rem; align-items: end; height: 220px; padding-top: 1.5rem; }
+    .chart-col { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; height: 100%; justify-content: flex-end; }
+    .chart-val { font-size: 0.68rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .chart-bar { width: 100%; max-width: 34px; min-height: 4px; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, var(--accent-hover), var(--accent)); transition: height 0.45s cubic-bezier(0.22,1,0.36,1); }
+    .chart-bar.is-zero { background: var(--border-strong); opacity: 0.45; }
+    .chart-day { font-size: 0.66rem; color: var(--text-soft); white-space: nowrap; }
+    @media (max-width: 640px) { .chart-wrap { gap: 0.2rem; overflow-x: auto; } .chart-day { font-size: 0.58rem; } }
+
     .crop-box { display: grid; grid-template-columns: 200px 1fr; gap: 1rem; align-items: center; }
     @media (max-width: 600px) { .crop-box { grid-template-columns: 1fr; } }
     .crop-preview { width: 100%; aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-strong); background: #000; }
@@ -94,6 +106,7 @@
         <button type="button" class="nav-btn" data-panel="pricing"><i data-lucide="banknote"></i><span>Ceník</span></button>
         <button type="button" class="nav-btn" data-panel="gallery"><i data-lucide="images"></i><span>Galerie &amp; ořez</span></button>
         <button type="button" class="nav-btn" data-panel="faq"><i data-lucide="help-circle"></i><span>FAQ</span></button>
+        <button type="button" class="nav-btn" data-panel="visits"><i data-lucide="bar-chart-3"></i><span>Návštěvnost</span></button>
         <button type="button" class="nav-btn" data-panel="deploy"><i data-lucide="shield-check"></i><span>Napojení &amp; záloha</span></button>
       </nav>
       <div class="side-footer">
@@ -147,6 +160,24 @@
         <div id="faqEditor" style="display:grid;gap:0.9rem;"></div>
       </section>
 
+      <section class="panel" id="panel-visits">
+        <div class="card-head" style="border:0;padding:0;margin:0;flex-wrap:wrap;">
+          <span style="color:var(--text-muted);">Statistiky návštěvnosti z Upstash Redis (<code>/api/visits</code>)</span>
+          <button type="button" class="btn btn-sm" id="refreshVisitsBtn"><i data-lucide="refresh-cw"></i>Obnovit data</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><span class="kpi-label">Celkem návštěv</span><span class="kpi-val" id="vTotal">—</span></div>
+          <div class="kpi-card"><span class="kpi-label">Dnes</span><span class="kpi-val" id="vToday">—</span></div>
+          <div class="kpi-card"><span class="kpi-label">Posledních 7 dní</span><span class="kpi-val" id="vWeek">—</span></div>
+          <div class="kpi-card"><span class="kpi-label">Posledních 14 dní</span><span class="kpi-val" id="v14">—</span></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Návštěvy za posledních 14 dní</h3><span id="vUpdated" style="font-size:0.75rem;color:var(--text-soft);"></span></div>
+          <div id="visitsStatus" style="color:var(--text-muted);font-size:0.86rem;display:none;margin-bottom:0.8rem;"></div>
+          <div class="chart-wrap" id="visitsChart"></div>
+        </div>
+      </section>
+
       <section class="panel" id="panel-deploy">
         <div class="hint-box">
           Publikování běží bezpečně na serveru přes <code>/api/publish</code>. Do prohlížeče se <strong>neukládá žádné heslo ani GitHub token</strong> — všechno si server bere přímo z Vercel Environment Variables (<code>ADMIN_PASSWORD</code>, <code>GITHUB_TOKEN</code>, <code>GITHUB_REPO</code>, <code>GITHUB_BRANCH</code>).
@@ -157,6 +188,7 @@
             <li><span class="dot-ok"></span><span><strong>Formspree formulář:</strong> <code>https://formspree.io/f/xpprbezo</code></span></li>
             <li><span class="dot-ok"></span><span><strong>Přihlášení /admin:</strong> Login page + HttpOnly cookie přes <code>middleware.js</code> a <code>/api/login</code> (bez hesla se zdroják nenačte)</span></li>
             <li><span class="dot-ok"></span><span><strong>GitHub publikování:</strong> Serverový endpoint <code>POST /api/publish</code></span></li>
+            <li><span class="dot-ok"></span><span><strong>Počítadlo návštěvnosti:</strong> Upstash Redis přes <code>/api/visits</code></span></li>
           </ul>
           <div class="actions" style="margin-top:1.2rem;">
             <button type="button" class="btn" id="downloadJsonBtn"><i data-lucide="download"></i>Stáhnout zálohu JSON</button>
@@ -368,6 +400,65 @@
       return null;
     }
 
+    async function loadVisits() {
+      const status = $("#visitsStatus");
+      const chart = $("#visitsChart");
+      status.style.display = "none";
+
+      try {
+        const res = await fetch("/api/visits?v=" + Date.now(), { cache: "no-store" });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+
+        const rawDays = Array.isArray(data.daily)
+          ? data.daily
+          : Array.isArray(data.days)
+            ? data.days
+            : Array.isArray(data.last14)
+              ? data.last14
+              : [];
+
+        const days = rawDays.slice(-14).map(d => ({
+          date: String(d.date || d.day || ""),
+          count: Number(d.count ?? d.visits ?? 0)
+        }));
+
+        const sum14 = days.reduce((a, b) => a + b.count, 0);
+        const sum7 = days.slice(-7).reduce((a, b) => a + b.count, 0);
+
+        $("#vTotal").textContent = Number(data.total ?? sum14).toLocaleString("cs-CZ");
+        $("#vToday").textContent = Number(data.today ?? (days.at(-1)?.count || 0)).toLocaleString("cs-CZ");
+        $("#vWeek").textContent = Number(data.week ?? sum7).toLocaleString("cs-CZ");
+        $("#v14").textContent = sum14.toLocaleString("cs-CZ");
+        $("#vUpdated").textContent = "Aktualizováno " + new Date().toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit" });
+
+        if (!days.length) {
+          chart.innerHTML = "";
+          status.textContent = "Zatím nejsou žádná denní data. Otevři hlavní web, ať se zapíše první návštěva.";
+          status.style.display = "block";
+          return;
+        }
+
+        const max = Math.max(1, ...days.map(d => d.count));
+        chart.innerHTML = days.map(d => {
+          const pct = d.count > 0 ? Math.max(6, Math.round((d.count / max) * 100)) : 3;
+          const label = d.date.length >= 10 ? `${Number(d.date.slice(8, 10))}.${Number(d.date.slice(5, 7))}.` : d.date;
+          return `
+            <div class="chart-col" title="${esc(d.date)}: ${d.count} návštěv">
+              <span class="chart-val">${d.count}</span>
+              <div class="chart-bar ${d.count === 0 ? "is-zero" : ""}" style="height:${pct}%"></div>
+              <span class="chart-day">${esc(label)}</span>
+            </div>`;
+        }).join("");
+      } catch (err) {
+        chart.innerHTML = "";
+        status.textContent = "Nepodařilo se načíst statistiky (/api/visits): " + (err.message || "chyba připojení");
+        status.style.display = "block";
+      }
+    }
+
     function renderAll() {
       renderGeneral();
       renderMedia();
@@ -420,6 +511,12 @@
       $$(".nav-btn").forEach(x => x.classList.toggle("is-active", x === b));
       $$(".panel").forEach(p => p.classList.toggle("is-active", p.id === `panel-${b.dataset.panel}`));
       $("#panelTitle").textContent = b.textContent.trim();
+      if (b.dataset.panel === "visits") loadVisits();
+    });
+
+    $("#refreshVisitsBtn").addEventListener("click", () => {
+      loadVisits();
+      toast("Načítám aktuální návštěvnost…");
     });
 
     document.addEventListener("input", e => {
@@ -520,6 +617,7 @@
     document.addEventListener("DOMContentLoaded", async () => {
       await loadInitialState();
       renderAll();
+      loadVisits();
     });
   </script>
 </body>
