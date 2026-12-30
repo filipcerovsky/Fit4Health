@@ -22,11 +22,22 @@
   "certificationsText": "Vystudované trenérství 1. třídy na FTVS UK, masážní a trenérské certifikáty.",
   "voucherValue": "dle výběru",
   "formEndpoint": "https://formspree.io/f/xpprbezo",
-  "SHOW_TESTIMONIALS": false,
   "stats": [
-    { "target": 13, "suffix": "+", "label": "Let praxe a zkušeností" },
-    { "target": 1000, "suffix": "+", "label": "Spokojených zákazníků" },
-    { "target": 1, "suffix": ". třída", "label": "Trenérství · FTVS UK" }
+    {
+      "target": 13,
+      "suffix": "+",
+      "label": "Let praxe a zkušeností"
+    },
+    {
+      "target": 1000,
+      "suffix": "+",
+      "label": "Spokojených zákazníků"
+    },
+    {
+      "target": 1,
+      "suffix": ". třída",
+      "label": "Trenérství · FTVS UK"
+    }
   ],
   "media": {
     "hero": {
@@ -48,7 +59,6 @@
       "zoom": 1
     }
   },
-  "testimonials": [],
   "services": [
     {
       "id": "osobni-trenink",
@@ -186,35 +196,138 @@
   ],
   "pricing": {
     "treninky": [
-      { "title": "Individuální osobní trénink (1 na 1)", "desc": "Individuální lekce včetně korekce techniky a sestavení postupu.", "price": "500 Kč", "service": "Osobní fitness trénink (1 na 1)" },
-      { "title": "Mobilita & zdravá záda", "desc": "Individuální lekce zaměřená na uvolnění a rozsah pohybu.", "price": "500 Kč", "service": "Mobilita, zdravá záda & protažení" }
+      {
+        "title": "Individuální osobní trénink (1 na 1)",
+        "desc": "Individuální lekce včetně korekce techniky a sestavení postupu.",
+        "price": "500 Kč",
+        "service": "Osobní fitness trénink (1 na 1)"
+      },
+      {
+        "title": "Mobilita & zdravá záda",
+        "desc": "Individuální lekce zaměřená na uvolnění a rozsah pohybu.",
+        "price": "500 Kč",
+        "service": "Mobilita, zdravá záda & protažení"
+      }
     ],
     "masaze": [
-      { "title": "Sportovní masáž", "desc": "Cílená regenerační masáž zad a svalů.", "price": "900 Kč", "service": "Sportovní masáž" },
-      { "title": "Baňkování", "desc": "Hloubkové uvolnění a prokrvení tkání.", "price": "900 Kč", "service": "Baňkování" },
-      { "title": "Masáž lávovými kameny", "desc": "Prohřívací relaxační masáž.", "price": "900 Kč", "service": "Masáž lávovými kameny" }
+      {
+        "title": "Sportovní masáž",
+        "desc": "Cílená regenerační masáž zad a svalů.",
+        "price": "900 Kč",
+        "service": "Sportovní masáž"
+      },
+      {
+        "title": "Baňkování",
+        "desc": "Hloubkové uvolnění a prokrvení tkání.",
+        "price": "900 Kč",
+        "service": "Baňkování"
+      },
+      {
+        "title": "Masáž lávovými kameny",
+        "desc": "Prohřívací relaxační masáž.",
+        "price": "900 Kč",
+        "service": "Masáž lávovými kameny"
+      }
     ],
     "vyziva": [
-      { "title": "Stravovací plán na míru", "desc": "Kompletní sestavení jídelníčku podle vašich cílů a režimu.", "price": "3 000 Kč", "service": "Stravovací plán na míru" }
+      {
+        "title": "Stravovací plán na míru",
+        "desc": "Kompletní sestavení jídelníčku podle vašich cílů a režimu.",
+        "price": "3 000 Kč",
+        "service": "Stravovací plán na míru"
+      }
     ],
     "balicky": [
-      { "title": "Dárkový poukaz", "desc": "Na trénink, masáž nebo stravovací plán dle výběru.", "price": "od 500 Kč", "service": "Dárkový poukaz" }
+      {
+        "title": "Dárkový poukaz",
+        "desc": "Na trénink, masáž nebo stravovací plán dle výběru.",
+        "price": "od 500 Kč",
+        "service": "Dárkový poukaz"
+      }
     ]
   },
   "gallery": [
-    { "cat": "trenink", "src": "https://images.pexels.com/photos/6539792/pexels-photo-6539792.jpeg?auto=compress&cs=tinysrgb&w=1400", "cap": "Osobní trénink 1 na 1", "layout": "is-tall", "x": 50, "y": 20, "zoom": 1 },
-    { "cat": "masaze", "src": "https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&w=1400&q=85", "cap": "Masáže & regenerace", "layout": "is-wide", "x": 50, "y": 50, "zoom": 1 },
-    { "cat": "vyziva", "src": "https://images.unsplash.com/photo-1598514983318-2f64f8f4796c?auto=format&fit=crop&w=1400&q=85", "cap": "Vyvážená strava", "layout": "", "x": 50, "y": 50, "zoom": 1 },
-    { "cat": "atmosfera", "src": "https://images.pexels.com/photos/35884502/pexels-photo-35884502.jpeg?auto=compress&cs=tinysrgb&w=1400", "cap": "Klidný wellness interiér", "layout": "", "x": 50, "y": 50, "zoom": 1 },
-    { "cat": "trenink", "src": "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1400&q=85", "cap": "Mobilita a pohyb", "layout": "", "x": 50, "y": 35, "zoom": 1 },
-    { "cat": "masaze", "src": "https://images.pexels.com/photos/6187657/pexels-photo-6187657.jpeg?auto=compress&cs=tinysrgb&w=1400", "cap": "Lávové kameny", "layout": "is-wide", "x": 50, "y": 50, "zoom": 1 }
+    {
+      "cat": "trenink",
+      "src": "https://images.pexels.com/photos/6539792/pexels-photo-6539792.jpeg?auto=compress&cs=tinysrgb&w=1400",
+      "cap": "Osobní trénink 1 na 1",
+      "layout": "is-tall",
+      "x": 50,
+      "y": 20,
+      "zoom": 1
+    },
+    {
+      "cat": "masaze",
+      "src": "https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&w=1400&q=85",
+      "cap": "Masáže & regenerace",
+      "layout": "is-wide",
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+    },
+    {
+      "cat": "vyziva",
+      "src": "https://images.unsplash.com/photo-1598514983318-2f64f8f4796c?auto=format&fit=crop&w=1400&q=85",
+      "cap": "Vyvážená strava",
+      "layout": "",
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+    },
+    {
+      "cat": "atmosfera",
+      "src": "https://images.pexels.com/photos/35884502/pexels-photo-35884502.jpeg?auto=compress&cs=tinysrgb&w=1400",
+      "cap": "Klidný wellness interiér",
+      "layout": "",
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+    },
+    {
+      "cat": "trenink",
+      "src": "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1400&q=85",
+      "cap": "Mobilita a pohyb",
+      "layout": "",
+      "x": 50,
+      "y": 35,
+      "zoom": 1
+    },
+    {
+      "cat": "masaze",
+      "src": "https://images.pexels.com/photos/6187657/pexels-photo-6187657.jpeg?auto=compress&cs=tinysrgb&w=1400",
+      "cap": "Lávové kameny",
+      "layout": "is-wide",
+      "x": 50,
+      "y": 50,
+      "zoom": 1
+    }
   ],
   "faqs": [
-    { "q": "Kolik stojí osobní trénink, masáže a stravovací plán?", "a": "Individuální trénink stojí 500 Kč, všechny masáže (sportovní masáž, baňkování, lávové kameny) 900 Kč a kompletní stravovací plán 3 000 Kč." },
-    { "q": "Kde se studio nachází?", "a": "Najdete mě v Prostějově na adrese Českobratrská 13." },
-    { "q": "Musím mít před prvním tréninkem dobrou kondici?", "a": "Vůbec ne. Vše nastavujeme podle vaší aktuální úrovně, zdravotních možností i zkušeností." },
-    { "q": "Jaké máte vzdělání a praxi?", "a": "Mám vystudované trenérství 1. třídy na FTVS UK, masážní a trenérské certifikáty a více než 13 let praxe s přes 1 000 spokojenými zákazníky." },
-    { "q": "Kdy není masáž vhodná?", "a": "Obecně při akutním onemocnění, horečce, zánětech nebo infekčních stavech. Při pochybnostech se předem domluvíme individuálně." },
-    { "q": "Nabízíte dárkové poukazy?", "a": "Ano, dárkový poukaz lze poptat přes formulář níže, telefonicky, e-mailem nebo přes Instagram/Facebook." }
-  ]
+    {
+      "q": "Kolik stojí osobní trénink, masáže a stravovací plán?",
+      "a": "Individuální trénink stojí 500 Kč, všechny masáže (sportovní masáž, baňkování, lávové kameny) 900 Kč a kompletní stravovací plán 3 000 Kč."
+    },
+    {
+      "q": "Kde se studio nachází?",
+      "a": "Najdete mě v Prostějově na adrese Českobratrská 13."
+    },
+    {
+      "q": "Musím mít před prvním tréninkem dobrou kondici?",
+      "a": "Vůbec ne. Vše nastavujeme podle vaší aktuální úrovně, zdravotních možností i zkušeností."
+    },
+    {
+      "q": "Jaké máte vzdělání a praxi?",
+      "a": "Mám vystudované trenérství 1. třídy na FTVS UK, masážní a trenérské certifikáty a více než 13 let praxe s přes 1 000 spokojenými zákazníky."
+    },
+    {
+      "q": "Kdy není masáž vhodná?",
+      "a": "Obecně při akutním onemocnění, horečce, zánětech nebo infekčních stavech. Při pochybnostech se předem domluvíme individuálně."
+    },
+    {
+      "q": "Nabízíte dárkové poukazy?",
+      "a": "Ano, dárkový poukaz lze poptat přes formulář níže, telefonicky, e-mailem nebo přes Instagram/Facebook."
+    }
+  ],
+  "SHOW_TESTIMONIALS": false,
+  "testimonials": []
 }
