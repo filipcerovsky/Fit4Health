@@ -6,25 +6,68 @@ async function hashPass(value) {
     .join('');
 }
 
+function safeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) {
+    return false;
+  }
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+function parseBody(req) {
+  if (!req.body) return {};
+  if (typeof req.body === 'object') return req.body;
+  if (typeof req.body === 'string') {
+    return JSON.parse(req.body || '{}');
+  }
+  return {};
+}
+
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const expectedPass = process.env.ADMIN_PASSWORD;
+  const rawEnvPass = process.env.ADMIN_PASSWORD;
+  const expectedPass = typeof rawEnvPass === 'string' ? rawEnvPass.trim() : '';
   if (!expectedPass) {
     return res.status(500).json({ error: 'Chybí ADMIN_PASSWORD na Vercelu.' });
   }
 
-  const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-  if (!body.password || body.password !== expectedPass) {
+  let body;
+  try {
+    body = parseBody(req);
+  } catch {
+    return res.status(400).json({ error: 'Neplatný JSON v požadavku.' });
+  }
+
+  const inputPass = typeof body.password === 'string' ? body.password : '';
+  if (!inputPass) {
+    return res.status(401).json({ error: 'Zadej heslo.' });
+  }
+
+  const [expectedToken, inputToken] = await Promise.all([
+    hashPass(expectedPass),
+    hashPass(inputPass),
+  ]);
+
+  if (!safeEqual(inputToken, expectedToken)) {
     return res.status(401).json({ error: 'Nesprávné heslo.' });
   }
 
-  const token = await hashPass(expectedPass);
+  const host = req.headers.host || '';
+  const isLocal = host.startsWith('localhost') || host.startsWith('127.0.0.1');
+  const secureFlag = isLocal ? '' : '; Secure';
+
   res.setHeader(
     'Set-Cookie',
-    `f4h_auth=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800`
+    `f4h_auth=${expectedToken}; Path=/; HttpOnly${secureFlag}; SameSite=Lax; Max-Age=604800`
   );
+
   return res.status(200).json({ ok: true });
 }
