@@ -3,622 +3,1683 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin — Fit4Health</title>
-  <meta name="robots" content="noindex, nofollow" />
+  <title>Vizuální Admin Editor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0C0B0A; --bg-elevated: #141210; --surface: #1B1714;
-      --border: rgba(218,195,162,0.14); --border-strong: rgba(218,195,162,0.32);
-      --text: #F5F0E8; --text-muted: #AFA598; --text-soft: #7E756A;
-      --accent: #D4AF7A; --accent-hover: #E5C697; --danger: #C95B4E; --ok: #7B9682; --ink: #0C0B0A;
-      --font-display: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --bg: #0f1117;
+      --panel: #171a23;
+      --panel-2: #1f2432;
+      --border: #2a3142;
+      --text: #eef1f7;
+      --muted: #8f9bb3;
+      --accent: #4f7cff;
+      --accent-hover: #3b68f0;
+      --danger: #ff4d6d;
+      --success: #22c55e;
+      --warn: #f59e0b;
+      --radius: 10px;
     }
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; }
-    button, input, select, textarea { font: inherit; color: inherit; }
-    button { cursor: pointer; background: none; border: 0; }
-    .lucide { width: 17px; height: 17px; stroke-width: 1.6; flex-shrink: 0; }
 
-    .admin-app { display: grid; grid-template-columns: 245px minmax(0, 1fr); min-height: 100vh; }
-    @media (max-width: 900px) { .admin-app { grid-template-columns: 1fr; } }
-    .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--bg-elevated); border-right: 1px solid var(--border); padding: 1.25rem 0.85rem; display: flex; flex-direction: column; gap: 1rem; }
-    @media (max-width: 900px) { .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); } .side-nav { display: flex; flex-wrap: wrap; gap: 0.3rem; } }
-    .side-brand { padding: 0.2rem 0.5rem 0.8rem; border-bottom: 1px solid var(--border); }
-    .side-brand strong { display: block; font-family: var(--font-display); font-size: 1.45rem; color: var(--accent); }
-    .side-brand span { font-size: 0.7rem; color: var(--text-soft); letter-spacing: 0.14em; text-transform: uppercase; }
-    .side-nav { display: grid; gap: 0.2rem; }
-    .nav-btn { display: flex; align-items: center; gap: 0.6rem; width: 100%; padding: 0.65rem 0.8rem; border-radius: 10px; color: var(--text-muted); font-weight: 500; text-align: left; transition: background-color 0.2s, color 0.2s; }
-    .nav-btn:hover { background: var(--surface); color: var(--text); }
-    .nav-btn.is-active { background: rgba(212,175,122,0.14); color: var(--accent); }
-    .side-footer { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border); display: grid; gap: 0.5rem; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+    }
 
-    .main { padding: 1.25rem clamp(1rem, 3vw, 2.5rem) 4rem; max-width: 1120px; width: 100%; }
-    .topbar { position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.85rem 0; margin-bottom: 1.25rem; background: rgba(12,11,10,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-    .topbar h2 { font-family: var(--font-display); font-size: 1.9rem; margin: 0; font-weight: 500; }
-    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    /* TOP BAR */
+    .topbar {
+      height: 54px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      gap: 10px;
+      user-select: none;
+    }
+    .topbar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-right: 10px;
+      letter-spacing: -0.01em;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.58rem 1rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 0.82rem; font-weight: 500; transition: all 0.2s; text-decoration: none; color: inherit; }
-    .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-primary { background: var(--accent); color: var(--ink); border-color: var(--accent); }
-    .btn-primary:hover { background: var(--accent-hover); color: var(--ink); }
-    .btn-danger { border-color: rgba(201,91,78,0.45); color: #e27f73; }
-    .btn-sm { padding: 0.4rem 0.75rem; font-size: 0.76rem; }
+    button, .btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      white-space: nowrap;
+    }
+    button:hover { background: #282f42; border-color: #3a445d; }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.active {
+      background: rgba(79, 124, 255, 0.18);
+      border-color: var(--accent);
+      color: #a8c0ff;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      padding: 7px 14px;
+    }
+    button.primary:hover { background: var(--accent-hover); }
+    button.success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #062111;
+      font-weight: 700;
+      padding: 7px 15px;
+    }
+    button.danger {
+      background: rgba(255, 77, 109, 0.14);
+      border-color: rgba(255, 77, 109, 0.45);
+      color: #ff8aa0;
+    }
+    button.danger:hover { background: rgba(255, 77, 109, 0.25); }
 
-    .panel { display: none; gap: 1.25rem; }
-    .panel.is-active { display: grid; }
-    .card { padding: 1.35rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
-    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--border); }
-    .card-head h3 { margin: 0; font-size: 0.96rem; color: var(--accent); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem; }
-    .field { display: grid; gap: 0.35rem; }
-    .field label { font-size: 0.74rem; color: var(--text-muted); font-weight: 500; }
-    .field input, .field select, .field textarea { width: 100%; padding: 0.62rem 0.8rem; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-elevated); font-size: 0.88rem; }
-    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
-    .field textarea { min-height: 76px; resize: vertical; }
+    .badge-changes {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.9rem; }
-    .kpi-card { padding: 1.15rem 1.25rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); display: grid; gap: 0.3rem; }
-    .kpi-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-soft); }
-    .kpi-val { font-family: var(--font-display); font-size: 2.35rem; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
-    .chart-wrap { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 0.45rem; align-items: end; height: 220px; padding-top: 1.5rem; }
-    .chart-col { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; height: 100%; justify-content: flex-end; }
-    .chart-val { font-size: 0.68rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-    .chart-bar { width: 100%; max-width: 34px; min-height: 4px; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, var(--accent-hover), var(--accent)); transition: height 0.45s cubic-bezier(0.22,1,0.36,1); }
-    .chart-bar.is-zero { background: var(--border-strong); opacity: 0.45; }
-    .chart-day { font-size: 0.66rem; color: var(--text-soft); white-space: nowrap; }
-    @media (max-width: 640px) { .chart-wrap { gap: 0.2rem; overflow-x: auto; } .chart-day { font-size: 0.58rem; } }
+    /* LAYOUT */
+    .workspace {
+      display: flex;
+      height: calc(100vh - 54px);
+    }
 
-    .crop-box { display: grid; grid-template-columns: 200px 1fr; gap: 1rem; align-items: center; }
-    @media (max-width: 600px) { .crop-box { grid-template-columns: 1fr; } }
-    .crop-preview { width: 100%; aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-strong); background: #000; }
-    .crop-preview.is-portrait { aspect-ratio: 3/4; max-width: 170px; }
-    .crop-preview img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ox, 50%) var(--oy, 50%); transform: scale(var(--oz, 1)); }
-    .sliders { display: grid; gap: 0.55rem; }
-    .slider-row { display: grid; grid-template-columns: 78px 1fr 44px; gap: 0.5rem; align-items: center; font-size: 0.76rem; color: var(--text-muted); }
-    .slider-row input[type="range"] { width: 100%; accent-color: var(--accent); padding: 0; border: 0; background: none; }
+    /* STAGE */
+    .stage-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 16px;
+      overflow: auto;
+      background:
+        radial-gradient(circle at 1px 1px, #242a38 1px, transparent 0) 0 0 / 20px 20px,
+        var(--bg);
+    }
+    .canvas-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 1440px;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      border: 1px solid #2e3649;
+      transition: width 0.22s ease;
+    }
+    .canvas-shell.device-tablet { width: 768px; }
+    .canvas-shell.device-mobile { width: 390px; }
 
-    .tabs-inline { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .tab-pill { padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--border); color: var(--text-muted); font-size: 0.8rem; }
-    .tab-pill.is-active { background: var(--accent); color: var(--ink); border-color: var(--accent); font-weight: 600; }
-    .hint-box { padding: 0.95rem 1.1rem; border-radius: 10px; border: 1px dashed var(--border-strong); background: rgba(212,175,122,0.06); color: var(--text-muted); font-size: 0.84rem; line-height: 1.55; }
-    .status-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; font-size: 0.86rem; color: var(--text-muted); }
-    .status-list li { display: flex; align-items: center; gap: 0.55rem; }
-    .dot-ok { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex-shrink: 0; }
-    .toast { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 200; max-width: 90vw; padding: 0.75rem 1.2rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--accent); color: var(--text); opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.25s; box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
-    .toast.is-show { opacity: 1; transform: translateY(0); }
+    iframe#previewFrame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #fff;
+    }
+
+    /* FLOATING MINI TOOLBAR */
+    #floatingBar {
+      position: fixed;
+      z-index: 9999;
+      background: #141822;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+    }
+    #floatingBar button { padding: 4px 7px; font-size: 11px; }
+    #floatingTag {
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 6px;
+      border-radius: 6px;
+      margin-right: 2px;
+    }
+
+    /* RIGHT INSPECTOR */
+    .inspector {
+      width: 315px;
+      min-width: 315px;
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .inspector-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      padding: 6px 8px 0;
+      gap: 4px;
+    }
+    .tab-btn {
+      flex: 1;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 6px 6px 0 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 6px;
+      justify-content: center;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: rgba(79, 124, 255, 0.1);
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+    .inspector-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+    }
+    .inspector-body::-webkit-scrollbar { width: 6px; }
+    .inspector-body::-webkit-scrollbar-thumb { background: #2c3448; border-radius: 99px; }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 34px 14px;
+      line-height: 1.6;
+    }
+    .empty-state strong { color: var(--text); display: block; margin-bottom: 6px; font-size: 14px; }
+
+    .section {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+    .row:last-child { margin-bottom: 0; }
+    .col { flex: 1; min-width: 0; }
+
+    label.field-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 62px; }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    input[type="color"] {
+      width: 100%;
+      height: 30px;
+      padding: 2px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .nudge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      max-width: 150px;
+      margin: 4px auto 0;
+    }
+    .nudge-grid button { justify-content: center; padding: 6px; }
+
+    .layer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .layer-item:hover { border-color: var(--accent); }
+    .layer-item-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 11px;
+    }
+
+    .dropzone {
+      border: 1.5px dashed #3d4864;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.15s;
+      margin-bottom: 8px;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      color: #c2d2ff;
+      background: rgba(79, 124, 255, 0.08);
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+    .modal h3 { margin: 0 0 8px; font-size: 16px; }
+    .modal p { margin: 0 0 12px; color: var(--muted); line-height: 1.5; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #141822;
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+      z-index: 11000;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .inspector { width: 260px; min-width: 260px; }
+    }
   </style>
 </head>
 <body>
-  <div class="admin-app">
-    <aside class="sidebar">
-      <div class="side-brand"><strong>Fit4Health</strong><span>Server CMS · Vercel</span></div>
-      <nav class="side-nav" id="sideNav">
-        <button type="button" class="nav-btn is-active" data-panel="general"><i data-lucide="settings"></i><span>Základní údaje &amp; čísla</span></button>
-        <button type="button" class="nav-btn" data-panel="media"><i data-lucide="crop"></i><span>Hlavní fotky &amp; ořez</span></button>
-        <button type="button" class="nav-btn" data-panel="services"><i data-lucide="layout-grid"></i><span>Služby</span></button>
-        <button type="button" class="nav-btn" data-panel="massages"><i data-lucide="hand-heart"></i><span>Masáže &amp; ořez</span></button>
-        <button type="button" class="nav-btn" data-panel="pricing"><i data-lucide="banknote"></i><span>Ceník</span></button>
-        <button type="button" class="nav-btn" data-panel="gallery"><i data-lucide="images"></i><span>Galerie &amp; ořez</span></button>
-        <button type="button" class="nav-btn" data-panel="faq"><i data-lucide="help-circle"></i><span>FAQ</span></button>
-        <button type="button" class="nav-btn" data-panel="visits"><i data-lucide="bar-chart-3"></i><span>Návštěvnost</span></button>
-        <button type="button" class="nav-btn" data-panel="deploy"><i data-lucide="shield-check"></i><span>Napojení &amp; záloha</span></button>
-      </nav>
-      <div class="side-footer">
-        <a href="/" target="_blank" rel="noopener" class="btn"><i data-lucide="external-link"></i><span>Náhled webu</span></a>
-        <button type="button" class="btn btn-danger" id="logoutBtn"><i data-lucide="log-out"></i><span>Odhlásit se</span></button>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-group">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Visual Admin</span>
       </div>
-    </aside>
+      <button id="modeEditBtn" class="active" title="Klikni, uprav, přesuň">✏️ Úpravy</button>
+      <button id="modePreviewBtn" title="Otestuj odkazy a animace">👁️ Náhled</button>
+      <button id="gridBtn" title="Přichytávat po 8 px">🧲 Mřížka</button>
+    </div>
 
-    <main class="main">
-      <header class="topbar">
-        <h2 id="panelTitle">Základní údaje &amp; čísla</h2>
-        <div class="actions">
-          <button type="button" class="btn" id="saveLocalBtn"><i data-lucide="save"></i><span>Uložit náhled</span></button>
-          <button type="button" class="btn btn-primary" id="publishBtn"><i data-lucide="upload-cloud"></i><span>Publikovat na web</span></button>
-        </div>
-      </header>
+    <div class="topbar-group">
+      <button id="devDesktopBtn" class="active" title="Desktop">🖥️</button>
+      <button id="devTabletBtn" title="Tablet">📱</button>
+      <button id="devMobileBtn" title="Mobil">📲</button>
+      <button id="undoBtn" disabled title="Zpět (Ctrl+Z)">↶</button>
+      <button id="redoBtn" disabled title="Vpřed (Ctrl+Y)">↷</button>
+    </div>
 
-      <section class="panel is-active" id="panel-general"></section>
-      <section class="panel" id="panel-media"></section>
+    <div class="topbar-group">
+      <span id="changeCountBadge" class="badge-changes">0 změn</span>
+      <button id="exportBtn" title="Stáhnout JSON zálohu">⬇ JSON</button>
+      <button id="importBtn" title="Nahrát JSON zálohu">⬆</button>
+      <input id="importInput" type="file" accept="application/json" hidden />
+      <button id="publishBtn" class="success">🚀 Publish</button>
+    </div>
+  </header>
 
-      <section class="panel" id="panel-services">
-        <div class="card-head" style="border:0;padding:0;margin:0;"><span style="color:var(--text-muted);">Přidávání a úprava služeb</span><button type="button" class="btn btn-primary btn-sm" id="addServiceBtn"><i data-lucide="plus"></i>Přidat službu</button></div>
-        <div id="servicesEditor" style="display:grid;gap:1rem;"></div>
-      </section>
-
-      <section class="panel" id="panel-massages">
-        <div class="card-head" style="border:0;padding:0;margin:0;"><span style="color:var(--text-muted);">Masáže, ceny a přesné ořezávání fotek</span><button type="button" class="btn btn-primary btn-sm" id="addMassageBtn"><i data-lucide="plus"></i>Přidat masáž</button></div>
-        <div id="massagesEditor" style="display:grid;gap:1rem;"></div>
-      </section>
-
-      <section class="panel" id="panel-pricing">
-        <div class="card-head" style="border:0;padding:0;margin:0;flex-wrap:wrap;">
-          <div class="tabs-inline" id="pricingCatTabs">
-            <button type="button" class="tab-pill is-active" data-pcat="treninky">Tréninky</button>
-            <button type="button" class="tab-pill" data-pcat="masaze">Masáže</button>
-            <button type="button" class="tab-pill" data-pcat="vyziva">Výživa</button>
-            <button type="button" class="tab-pill" data-pcat="balicky">Balíčky</button>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" id="addPriceBtn"><i data-lucide="plus"></i>Přidat položku</button>
-        </div>
-        <div id="pricingEditor" style="display:grid;gap:0.9rem;"></div>
-      </section>
-
-      <section class="panel" id="panel-gallery">
-        <div class="card-head" style="border:0;padding:0;margin:0;"><span style="color:var(--text-muted);">Vyměňte fotky přes URL nebo nahráním ze zařízení a přesně je ořízněte</span><button type="button" class="btn btn-primary btn-sm" id="addGalleryBtn"><i data-lucide="plus"></i>Přidat fotku</button></div>
-        <div id="galleryEditor" style="display:grid;gap:1rem;"></div>
-      </section>
-
-      <section class="panel" id="panel-faq">
-        <div class="card-head" style="border:0;padding:0;margin:0;"><span style="color:var(--text-muted);">Otázky a odpovědi</span><button type="button" class="btn btn-primary btn-sm" id="addFaqBtn"><i data-lucide="plus"></i>Přidat dotaz</button></div>
-        <div id="faqEditor" style="display:grid;gap:0.9rem;"></div>
-      </section>
-
-      <section class="panel" id="panel-visits">
-        <div class="card-head" style="border:0;padding:0;margin:0;flex-wrap:wrap;">
-          <span style="color:var(--text-muted);">Statistiky návštěvnosti z Upstash Redis (<code>/api/visits</code>)</span>
-          <button type="button" class="btn btn-sm" id="refreshVisitsBtn"><i data-lucide="refresh-cw"></i>Obnovit data</button>
-        </div>
-        <div class="kpi-grid">
-          <div class="kpi-card"><span class="kpi-label">Celkem návštěv</span><span class="kpi-val" id="vTotal">—</span></div>
-          <div class="kpi-card"><span class="kpi-label">Dnes</span><span class="kpi-val" id="vToday">—</span></div>
-          <div class="kpi-card"><span class="kpi-label">Posledních 7 dní</span><span class="kpi-val" id="vWeek">—</span></div>
-          <div class="kpi-card"><span class="kpi-label">Posledních 14 dní</span><span class="kpi-val" id="v14">—</span></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><h3>Návštěvy za posledních 14 dní</h3><span id="vUpdated" style="font-size:0.75rem;color:var(--text-soft);"></span></div>
-          <div id="visitsStatus" style="color:var(--text-muted);font-size:0.86rem;display:none;margin-bottom:0.8rem;"></div>
-          <div class="chart-wrap" id="visitsChart"></div>
-        </div>
-      </section>
-
-      <section class="panel" id="panel-deploy">
-        <div class="hint-box">
-          Publikování běží bezpečně na serveru přes <code>/api/publish</code>. Do prohlížeče se <strong>neukládá žádné heslo ani GitHub token</strong> — všechno si server bere přímo z Vercel Environment Variables (<code>ADMIN_PASSWORD</code>, <code>GITHUB_TOKEN</code>, <code>GITHUB_REPO</code>, <code>GITHUB_BRANCH</code>).
-        </div>
-        <div class="card">
-          <div class="card-head"><h3>Stav zabezpečení a integrací</h3></div>
-          <ul class="status-list">
-            <li><span class="dot-ok"></span><span><strong>Formspree formulář:</strong> <code>https://formspree.io/f/xpprbezo</code></span></li>
-            <li><span class="dot-ok"></span><span><strong>Přihlášení /admin:</strong> Login page + HttpOnly cookie přes <code>middleware.js</code> a <code>/api/login</code> (bez hesla se zdroják nenačte)</span></li>
-            <li><span class="dot-ok"></span><span><strong>GitHub publikování:</strong> Serverový endpoint <code>POST /api/publish</code></span></li>
-            <li><span class="dot-ok"></span><span><strong>Počítadlo návštěvnosti:</strong> Upstash Redis přes <code>/api/visits</code></span></li>
-          </ul>
-          <div class="actions" style="margin-top:1.2rem;">
-            <button type="button" class="btn" id="downloadJsonBtn"><i data-lucide="download"></i>Stáhnout zálohu JSON</button>
-            <label class="btn" style="cursor:pointer;"><i data-lucide="upload"></i>Import zálohy JSON<input type="file" id="importJsonInput" accept="application/json" style="display:none;" /></label>
-            <button type="button" class="btn btn-danger" id="clearLocalBtn"><i data-lucide="rotate-ccw"></i>Zahodit lokální náhled</button>
-          </div>
-        </div>
-      </section>
+  <!-- MAIN WORKSPACE -->
+  <div class="workspace">
+    <main class="stage-wrap">
+      <div id="canvasShell" class="canvas-shell">
+        <iframe id="previewFrame" src="/"></iframe>
+      </div>
     </main>
-  </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <!-- INSPECTOR -->
+    <aside class="inspector">
+      <div class="inspector-tabs">
+        <button class="tab-btn active" data-tab="style">Styl</button>
+        <button class="tab-btn" data-tab="edits">Změny</button>
+        <button class="tab-btn" data-tab="settings">Web</button>
+      </div>
 
-  <script>
-    const STORAGE_KEY = "ac_site_config_v1";
+      <!-- TAB: STYLE -->
+      <div id="tab-style" class="inspector-body">
+        <div id="noSelection" class="empty-state">
+          <strong>Klikni na cokoliv na stránce</strong>
+          Text upravíš dvojklikem, měníš mu font, velikost i barvu.<br /><br />
+          Obrázek vyměníš přetažením nebo kliknutím.<br /><br />
+          Každý prvek můžeš <b>táhnout myší</b> a přesouvat ho kamkoliv.
+        </div>
 
-    const DEFAULT_CONFIG = {
-      companyName: "Fit4Health",
-      brandName: "Adéla Čeřovská",
-      brandSub: "Fit4Health · Prostějov",
-      heroEyebrow: "Fit4Health · Prostějov · Trénink, masáže & výživa",
-      heroLine1: "Síla, klid a",
-      heroLine2Html: "vědomá péče o vaše <em>tělo.</em>",
-      heroSub: "Individuální prostor Fit4Health v Prostějově pro smysluplný pohyb, sportovní masáže, baňkování, lávové kameny a přirozenou výživu.",
-      aboutBio: "Věřím, že péče o tělo má být lidská, srozumitelná a dlouhodobě udržitelná. Ať už chcete získat jistotu ve cvičení, ulevit ztuhlým zádům po náročných dnech, nebo si udělat jasno ve stravování, vše stavíme na odborném vedení a klidném přístupu.",
-      city: "Prostějov",
-      phoneDisplay: "+420 775 258 278",
-      phoneHref: "tel:+420775258278",
-      email: "chmelenska@gmail.com",
-      emailRaw: "chmelenska@gmail.com",
-      instagramHandle: "@adelacerovska",
-      instagramUrl: "https://www.instagram.com/adelacerovska/",
-      facebookUrl: "https://www.facebook.com/AdelaCerovskaTrener/?locale=cs_CZ",
-      address: "Prostějov, Českobratrská 13",
-      openingHours: "Dle předchozí domluvy",
-      ico: "6158438",
-      experienceText: "Více než 13 let praxe a zkušeností, 1 000+ spokojených zákazníků.",
-      certificationsText: "Vystudované trenérství 1. třídy na FTVS UK, masážní a trenérské certifikáty.",
-      voucherValue: "dle výběru",
-      formEndpoint: "https://formspree.io/f/xpprbezo",
-      stats: [
-        { target: 13, suffix: "+", label: "Let praxe a zkušeností" },
-        { target: 1000, suffix: "+", label: "Spokojených zákazníků" },
-        { target: 1, suffix: ". třída", label: "Trenérství · FTVS UK" }
-      ],
-      media: {
-        hero: { url: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85", x: 50, y: 32, zoom: 1.06 },
-        about: { url: "https://images.unsplash.com/photo-1550345332-09e3ac987658?auto=format&fit=crop&w=1200&q=85", x: 50, y: 15, zoom: 1 },
-        nutrition: { url: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1400&q=85", x: 50, y: 50, zoom: 1 }
-      },
-      services: [],
-      massages: [],
-      pricing: { treninky: [], masaze: [], vyziva: [], balicky: [] },
-      gallery: [],
-      faqs: []
-    };
-
-    const $ = (s, c = document) => c.querySelector(s);
-    const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
-    const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    let state = structuredClone(DEFAULT_CONFIG);
-    let currentPriceCat = "treninky";
-
-    async function loadInitialState() {
-      try {
-        const res = await fetch("/data/site-config.json?v=" + Date.now(), { cache: "no-store" });
-        if (res.ok) {
-          const remote = await res.json();
-          state = { ...structuredClone(DEFAULT_CONFIG), ...remote };
-          if (!state.formEndpoint) state.formEndpoint = "https://formspree.io/f/xpprbezo";
-        }
-      } catch {}
-      try {
-        const r = localStorage.getItem(STORAGE_KEY);
-        if (r) state = { ...state, ...JSON.parse(r) };
-      } catch {}
-    }
-
-    function toast(msg) {
-      const t = $("#toast");
-      t.textContent = msg;
-      t.classList.add("is-show");
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => t.classList.remove("is-show"), 3500);
-    }
-
-    function saveLocal() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      toast("Uloženo pro živý náhled v tomto prohlížeči.");
-    }
-
-    function refreshIcons() {
-      if (window.lucide?.createIcons) window.lucide.createIcons();
-    }
-
-    function renderCropWidget(prefix, obj, portrait = false) {
-      return `
-        <div class="crop-box">
-          <div class="crop-preview ${portrait ? "is-portrait" : ""}">
-            <img src="${esc(obj.url || obj.src || obj.image || "")}" style="--ox:${obj.x ?? 50}%;--oy:${obj.y ?? 50}%;--oz:${obj.zoom ?? 1};" data-prev="${prefix}" />
+        <div id="editorControls" style="display:none;">
+          <!-- Selected Info -->
+          <div class="section">
+            <div class="section-title">
+              <span id="selTagLabel">ELEMENT</span>
+              <span id="selIdHint" style="font-weight:400; font-size:10px; max-width:160px; overflow:hidden; text-overflow:ellipsis;"></span>
+            </div>
+            <div class="row">
+              <button id="editTextBtn" class="col" style="justify-content:center;">✎ Upravit text</button>
+              <button id="duplicateBtn" title="Duplikovat prvek">⧉</button>
+              <button id="hideBtn" class="danger" title="Skrýt prvek">🗑</button>
+            </div>
           </div>
-          <div class="sliders">
-            <div class="field"><label>URL fotky nebo nahraj ze zařízení</label>
-              <div style="display:flex;gap:0.45rem;">
-                <input data-url="${prefix}" value="${esc(obj.url || obj.src || obj.image || "")}" />
-                <label class="btn btn-sm" style="cursor:pointer;white-space:nowrap;">Nahrát<input type="file" accept="image/*" data-upload="${prefix}" style="display:none;" /></label>
+
+          <!-- IMAGE SECTION -->
+          <div id="imageSection" class="section" style="display:none;">
+            <div class="section-title">Obrázek</div>
+            <div id="imgDropzone" class="dropzone">
+              📁 Klikni nebo přetáhni nový obrázek
+              <input id="imgFileInput" type="file" accept="image/*" hidden />
+            </div>
+            <label class="field-label">URL obrázku</label>
+            <input id="imgSrcInput" type="url" placeholder="https://..." style="margin-bottom:8px;" />
+            <div class="row">
+              <div class="col">
+                <label class="field-label">Šířka (px)</label>
+                <input id="imgWidthInput" type="number" min="20" max="2400" placeholder="auto" />
+              </div>
+              <div class="col">
+                <label class="field-label">Výška (px)</label>
+                <input id="imgHeightInput" type="number" min="20" max="2400" placeholder="auto" />
               </div>
             </div>
-            <div class="slider-row"><span>Vlevo/pravo</span><input type="range" min="0" max="100" value="${obj.x ?? 50}" data-crop="${prefix}:x" /><span>${obj.x ?? 50}%</span></div>
-            <div class="slider-row"><span>Nahoru/dolů</span><input type="range" min="0" max="100" value="${obj.y ?? 50}" data-crop="${prefix}:y" /><span>${obj.y ?? 50}%</span></div>
-            <div class="slider-row"><span>Přiblížení</span><input type="range" min="1" max="2.2" step="0.02" value="${obj.zoom ?? 1}" data-crop="${prefix}:zoom" /><span>${Number(obj.zoom ?? 1).toFixed(2)}×</span></div>
+            <div class="row">
+              <div class="col">
+                <label class="field-label">Ořez (object-fit)</label>
+                <select id="imgFitInput">
+                  <option value="">Výchozí</option>
+                  <option value="cover">Cover (vyplnit)</option>
+                  <option value="contain">Contain (celý)</option>
+                  <option value="fill">Fill (roztáhnout)</option>
+                </select>
+              </div>
+              <div class="col">
+                <label class="field-label">Alt text</label>
+                <input id="imgAltInput" type="text" placeholder="Popis" />
+              </div>
+            </div>
+            <label class="field-label">Jas: <span id="brightnessVal">100%</span></label>
+            <input id="imgBrightness" type="range" min="30" max="180" value="100" />
+            <label class="field-label">Kontrast: <span id="contrastVal">100%</span></label>
+            <input id="imgContrast" type="range" min="30" max="180" value="100" />
+            <label class="field-label">Rozmazání: <span id="blurVal">0px</span></label>
+            <input id="imgBlur" type="range" min="0" max="20" value="0" />
           </div>
-        </div>`;
-    }
 
-    function renderGeneral() {
-      const f = [
-        ["companyName", "Název firmy"], ["brandName", "Jméno trenérky"], ["brandSub", "Podtitulek v hlavičce"],
-        ["heroEyebrow", "Štítek nad nadpisem"], ["heroLine1", "Hero nadpis — řádek 1"], ["heroLine2Html", "Hero nadpis — řádek 2"],
-        ["phoneDisplay", "Telefon (zobrazený)"], ["phoneHref", "Telefon (tel: odkaz)"], ["email", "E-mail"],
-        ["instagramHandle", "Instagram handle"], ["instagramUrl", "Instagram URL"], ["facebookUrl", "Facebook URL"],
-        ["address", "Adresa"], ["openingHours", "Otevírací doba"], ["ico", "IČO"], ["voucherValue", "Hodnota poukazu"],
-        ["formEndpoint", "Endpoint formuláře (Formspree)"]
-      ];
-      $("#panel-general").innerHTML = `
-        <div class="card"><div class="card-head"><h3>Texty &amp; kontakty</h3></div><div class="grid-2">
-          ${f.map(([k, l]) => `<div class="field"><label>${l}</label><input data-gen="${k}" value="${esc(state[k] || "")}" /></div>`).join("")}
-          <div class="field" style="grid-column:1/-1;"><label>Hero podtitulek</label><textarea data-gen="heroSub">${esc(state.heroSub || "")}</textarea></div>
-          <div class="field" style="grid-column:1/-1;"><label>Text O mně</label><textarea data-gen="aboutBio">${esc(state.aboutBio || "")}</textarea></div>
-          <div class="field" style="grid-column:1/-1;"><label>Praxe &amp; zkušenosti</label><input data-gen="experienceText" value="${esc(state.experienceText || "")}" /></div>
-          <div class="field" style="grid-column:1/-1;"><label>Vzdělání &amp; certifikáty</label><input data-gen="certificationsText" value="${esc(state.certificationsText || "")}" /></div>
-        </div></div>
-        <div class="card"><div class="card-head"><h3>Animovaná počítadla</h3></div><div class="grid-2">
-          ${(state.stats || []).map((s, i) => `
-            <div style="padding:0.75rem;border:1px solid var(--border);border-radius:10px;display:grid;gap:0.4rem;">
-              <div class="field"><label>Cílové číslo ${i + 1}</label><input type="number" data-stat="${i}:target" value="${s.target}" /></div>
-              <div class="field"><label>Přípona</label><input data-stat="${i}:suffix" value="${esc(s.suffix)}" /></div>
-              <div class="field"><label>Popisek</label><input data-stat="${i}:label" value="${esc(s.label)}" /></div>
-            </div>`).join("")}
-        </div></div>`;
-    }
+          <!-- TEXT SECTION -->
+          <div id="textSection" class="section">
+            <div class="section-title">Text a font</div>
+            <label class="field-label">Obsah textu</label>
+            <textarea id="textContentInput" placeholder="Text prvku..."></textarea>
 
-    function renderMedia() {
-      const m = state.media || DEFAULT_CONFIG.media;
-      $("#panel-media").innerHTML = `
-        <div class="card"><div class="card-head"><h3>Hero fotka</h3></div>${renderCropWidget("media.hero", m.hero || {}, false)}</div>
-        <div class="card"><div class="card-head"><h3>Portrét O mně</h3></div>${renderCropWidget("media.about", m.about || {}, true)}</div>
-        <div class="card"><div class="card-head"><h3>Fotka Výživa</h3></div>${renderCropWidget("media.nutrition", m.nutrition || {}, true)}</div>`;
-    }
+            <div class="row" style="margin-top:8px;">
+              <div class="col">
+                <label class="field-label">Font</label>
+                <select id="fontFamilyInput">
+                  <option value="">Výchozí</option>
+                  <option value="'Inter', sans-serif">Inter</option>
+                  <option value="'Poppins', sans-serif">Poppins</option>
+                  <option value="'Montserrat', sans-serif">Montserrat</option>
+                  <option value="'Roboto', sans-serif">Roboto</option>
+                  <option value="'Open Sans', sans-serif">Open Sans</option>
+                  <option value="'Playfair Display', serif">Playfair Display</option>
+                  <option value="'Lora', serif">Lora</option>
+                  <option value="'Oswald', sans-serif">Oswald</option>
+                  <option value="'DM Sans', sans-serif">DM Sans</option>
+                  <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                  <option value="Georgia, serif">Georgia</option>
+                  <option value="Arial, sans-serif">Arial</option>
+                </select>
+              </div>
+              <div class="col" style="max-width:95px;">
+                <label class="field-label">Tloušťka</label>
+                <select id="fontWeightInput">
+                  <option value="">Auto</option>
+                  <option value="300">300</option>
+                  <option value="400">400</option>
+                  <option value="500">500</option>
+                  <option value="600">600</option>
+                  <option value="700">700</option>
+                  <option value="800">800</option>
+                  <option value="900">900</option>
+                </select>
+              </div>
+            </div>
 
-    function renderServices() {
-      $("#servicesEditor").innerHTML = (state.services || []).map((s, i) => `
-        <div class="card"><div class="card-head"><h3>${esc(s.title)}</h3><button type="button" class="btn btn-danger btn-sm" data-del="services:${i}">Smazat</button></div>
-        <div class="grid-2">
-          <div class="field"><label>Název</label><input data-arr="services:${i}:title" value="${esc(s.title)}" /></div>
-          <div class="field"><label>Cena / meta</label><input data-arr="services:${i}:meta" value="${esc(s.meta)}" /></div>
-          <div class="field" style="grid-column:1/-1;"><label>Popis</label><textarea data-arr="services:${i}:desc">${esc(s.desc)}</textarea></div>
-        </div></div>`).join("");
-    }
+            <label class="field-label">Velikost písma: <span id="fontSizeVal">-</span></label>
+            <div class="row">
+              <button id="fontMinusBtn">A-</button>
+              <input id="fontSizeRange" type="range" min="8" max="120" value="16" class="col" />
+              <input id="fontSizeNum" type="number" min="8" max="200" style="width:58px;" />
+              <button id="fontPlusBtn">A+</button>
+            </div>
 
-    function renderMassages() {
-      $("#massagesEditor").innerHTML = (state.massages || []).map((m, i) => `
-        <div class="card"><div class="card-head"><h3>${esc(m.title)}</h3><button type="button" class="btn btn-danger btn-sm" data-del="massages:${i}">Smazat</button></div>
-        <div class="grid-2" style="margin-bottom:1rem;">
-          <div class="field"><label>Název</label><input data-arr="massages:${i}:title" value="${esc(m.title)}" /></div>
-          <div class="field"><label>Cena</label><input data-arr="massages:${i}:price" value="${esc(m.price)}" /></div>
-          <div class="field"><label>Délka</label><input data-arr="massages:${i}:duration" value="${esc(m.duration)}" /></div>
-          <div class="field"><label>Zaměření</label><input data-arr="massages:${i}:focus" value="${esc(m.focus)}" /></div>
-          <div class="field" style="grid-column:1/-1;"><label>Popis</label><textarea data-arr="massages:${i}:desc">${esc(m.desc)}</textarea></div>
-        </div>${renderCropWidget(`massages.${i}`, m, true)}</div>`).join("");
-    }
+            <div class="row">
+              <button id="alignLeftBtn" class="col" style="justify-content:center;">⬅</button>
+              <button id="alignCenterBtn" class="col" style="justify-content:center;">⬌</button>
+              <button id="alignRightBtn" class="col" style="justify-content:center;">➡</button>
+              <button id="italicBtn" title="Kurzíva"><i>I</i></button>
+              <button id="underlineBtn" title="Podtržení"><u>U</u></button>
+            </div>
 
-    function renderPricing() {
-      $("#pricingEditor").innerHTML = ((state.pricing && state.pricing[currentPriceCat]) || []).map((p, i) => `
-        <div class="card"><div class="card-head"><h3>${esc(p.title)}</h3><button type="button" class="btn btn-danger btn-sm" data-del-pr="${i}">Smazat</button></div>
-        <div class="grid-2">
-          <div class="field"><label>Název</label><input data-pr="${i}:title" value="${esc(p.title)}" /></div>
-          <div class="field"><label>Cena</label><input data-pr="${i}:price" value="${esc(p.price)}" /></div>
-          <div class="field" style="grid-column:1/-1;"><label>Popis</label><input data-pr="${i}:desc" value="${esc(p.desc)}" /></div>
-        </div></div>`).join("");
-    }
+            <div class="row">
+              <div class="col">
+                <label class="field-label">Řádkování</label>
+                <input id="lineHeightInput" type="number" step="0.05" min="0.6" max="3" placeholder="1.4" />
+              </div>
+              <div class="col">
+                <label class="field-label">Mezery (px)</label>
+                <input id="letterSpacingInput" type="number" step="0.5" min="-5" max="20" placeholder="0" />
+              </div>
+            </div>
+          </div>
 
-    function renderGallery() {
-      $("#galleryEditor").innerHTML = (state.gallery || []).map((g, i) => `
-        <div class="card"><div class="card-head"><h3>${esc(g.cap)}</h3><button type="button" class="btn btn-danger btn-sm" data-del="gallery:${i}">Smazat</button></div>
-        <div class="grid-2" style="margin-bottom:0.9rem;">
-          <div class="field"><label>Popisek</label><input data-arr="gallery:${i}:cap" value="${esc(g.cap)}" /></div>
-          <div class="field"><label>Kategorie</label><select data-arr="gallery:${i}:cat">
-            <option value="trenink" ${g.cat === "trenink" ? "selected" : ""}>Trénink</option>
-            <option value="masaze" ${g.cat === "masaze" ? "selected" : ""}>Masáže</option>
-            <option value="vyziva" ${g.cat === "vyziva" ? "selected" : ""}>Výživa</option>
-            <option value="atmosfera" ${g.cat === "atmosfera" ? "selected" : ""}>Atmosféra</option>
-          </select></div>
-        </div>${renderCropWidget(`gallery.${i}`, g, g.layout === "is-tall")}</div>`).join("");
-    }
+          <!-- COLORS & BOX -->
+          <div class="section">
+            <div class="section-title">Barvy a vzhled</div>
+            <div class="row">
+              <div class="col">
+                <label class="field-label">Barva textu</label>
+                <input id="colorInput" type="color" value="#000000" />
+              </div>
+              <div class="col">
+                <label class="field-label">Pozadí</label>
+                <input id="bgColorInput" type="color" value="#ffffff" />
+              </div>
+              <div style="padding-top:16px;">
+                <button id="clearBgBtn" title="Průhledné pozadí">∅</button>
+              </div>
+            </div>
+            <label class="field-label">Zaoblení rohů: <span id="radiusVal">0px</span></label>
+            <input id="borderRadiusRange" type="range" min="0" max="150" value="0" />
+            <label class="field-label">Průhlednost: <span id="opacityVal">100%</span></label>
+            <input id="opacityRange" type="range" min="10" max="100" value="100" />
+            <label class="field-label">Odsazení (padding px)</label>
+            <input id="paddingInput" type="number" min="0" max="120" placeholder="auto" />
+            <label class="field-label" style="margin-top:8px;">Stín</label>
+            <select id="shadowInput">
+              <option value="">Bez úpravy</option>
+              <option value="none">Žádný</option>
+              <option value="0 4px 14px rgba(0,0,0,0.12)">Jemný</option>
+              <option value="0 12px 30px rgba(0,0,0,0.22)">Střední</option>
+              <option value="0 22px 50px rgba(0,0,0,0.35)">Silný</option>
+            </select>
+          </div>
 
-    function renderFaq() {
-      $("#faqEditor").innerHTML = (state.faqs || []).map((f, i) => `
-        <div class="card"><div class="card-head"><h3>Otázka ${i + 1}</h3><button type="button" class="btn btn-danger btn-sm" data-del="faqs:${i}">Smazat</button></div>
-        <div class="field" style="margin-bottom:0.6rem;"><label>Otázka</label><input data-arr="faqs:${i}:q" value="${esc(f.q)}" /></div>
-        <div class="field"><label>Odpověď</label><textarea data-arr="faqs:${i}:a">${esc(f.a)}</textarea></div></div>`).join("");
-    }
+          <!-- POSITION / MOVE -->
+          <div class="section">
+            <div class="section-title">
+              <span>Pozice a posun</span>
+              <button id="resetPosBtn" style="padding:2px 6px; font-size:10px;">Reset</button>
+            </div>
+            <div class="row">
+              <div class="col">
+                <label class="field-label">X (px)</label>
+                <input id="posXInput" type="number" value="0" />
+              </div>
+              <div class="col">
+                <label class="field-label">Y (px)</label>
+                <input id="posYInput" type="number" value="0" />
+              </div>
+              <div class="col">
+                <label class="field-label">Rotace °</label>
+                <input id="rotateInput" type="number" value="0" min="-180" max="180" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="col">
+                <label class="field-label">Měřítko: <span id="scaleVal">1.00×</span></label>
+                <input id="scaleRange" type="range" min="0.2" max="2.5" step="0.02" value="1" />
+              </div>
+            </div>
+            <div class="nudge-grid">
+              <div></div>
+              <button data-nudge="0,-5">▲</button>
+              <div></div>
+              <button data-nudge="-5,0">◀</button>
+              <button id="nudgeReset" title="0,0">•</button>
+              <button data-nudge="5,0">▶</button>
+              <div></div>
+              <button data-nudge="0,5">▼</button>
+              <div></div>
+            </div>
+          </div>
 
-    function getTarget(prefix) {
-      const [root, idx] = prefix.split(".");
-      if (root === "media") return { obj: state.media[idx], key: "url" };
-      if (root === "gallery") return { obj: state.gallery[Number(idx)], key: "src" };
-      if (root === "massages") return { obj: state.massages[Number(idx)], key: "image" };
-      return null;
-    }
+          <button id="resetElBtn" class="danger" style="width:100%; justify-content:center;">↺ Resetovat tento prvek</button>
+        </div>
+      </div>
 
-    async function loadVisits() {
-      const status = $("#visitsStatus");
-      const chart = $("#visitsChart");
-      status.style.display = "none";
+      <!-- TAB: EDITS LIST -->
+      <div id="tab-edits" class="inspector-body" style="display:none;">
+        <div class="section-title">Upravené prvky</div>
+        <div id="editsList"></div>
+        <button id="clearAllBtn" class="danger" style="width:100%; justify-content:center; margin-top:10px;">
+          Smazat všechny lokální úpravy
+        </button>
+      </div>
 
-      try {
-        const res = await fetch("/api/visits?v=" + Date.now(), { cache: "no-store" });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(data.error || `HTTP ${res.status}`);
+      <!-- TAB: SETTINGS -->
+      <div id="tab-settings" class="inspector-body" style="display:none;">
+        <div class="section">
+          <div class="section-title">Cílová stránka</div>
+          <label class="field-label">Cesta v náhledu</label>
+          <input id="targetUrlInput" type="text" value="/" placeholder="/" />
+          <button id="reloadFrameBtn" class="primary" style="width:100%; justify-content:center; margin-top:8px;">
+            ↻ Načíst stránku
+          </button>
+        </div>
+        <div class="section">
+          <div class="section-title">Publish (Vercel API)</div>
+          <label class="field-label">Endpoint</label>
+          <input id="publishEndpointInput" type="text" value="/api/publish" />
+          <p style="color:var(--muted); font-size:11px; margin:8px 0 0; line-height:1.5;">
+            Heslo i GitHub token jsou bezpečně uložené v proměnných prostředí (Environment Variables) na Vercelu.
+          </p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- FLOATING TOOLBAR -->
+  <div id="floatingBar">
+    <span id="floatingTag">DIV</span>
+    <button id="fbEdit" title="Upravit text">✎</button>
+    <button id="fbSizeDown" title="Zmenšit font">A-</button>
+    <button id="fbSizeUp" title="Zvětšit font">A+</button>
+    <button id="fbHide" class="danger" title="Skrýt">🗑</button>
+  </div>
+
+  <!-- PUBLISH MODAL -->
+  <div id="publishModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Publikovat změny na živý web</h3>
+      <p>Odešle všechny vizuální úpravy do <code>/api/publish</code>, který je uloží do GitHub repozitáře a Vercel web automaticky znovu nasadí.</p>
+      <label class="field-label">Admin heslo (ADMIN_PASSWORD na Vercelu)</label>
+      <input id="publishPassword" type="password" placeholder="Zadej admin heslo..." autocomplete="current-password" />
+      <label class="field-label" style="margin-top:8px;">Poznámka ke změně (volitelné)</label>
+      <input id="publishMessage" type="text" value="Visual editor update" />
+      <div id="publishStatus" style="margin-top:10px; font-size:12px; color:var(--muted);"></div>
+      <div class="modal-actions">
+        <button id="cancelPublishBtn">Zrušit</button>
+        <button id="confirmPublishBtn" class="success">🚀 Odeslat a Publish</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'visual_admin_edits_v1';
+      const GOOGLE_FONTS_URL =
+        'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Lora:wght@400;600;700&family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&family=Oswald:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap';
+
+      const state = {
+        mode: 'edit', // 'edit' | 'preview'
+        snapGrid: false,
+        edits: loadSavedEdits(), // { [selector]: { text, styles, imgSrc, imgAlt, hidden, transform: {x,y,scale,rotate} } }
+        selectedEl: null,
+        selectedSelector: null,
+        history: [],
+        historyIdx: -1,
+        drag: null,
+        resize: null,
+      };
+
+      const el = (id) => document.getElementById(id);
+      const frame = el('previewFrame');
+      const floatingBar = el('floatingBar');
+
+      function loadSavedEdits() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+        } catch {
+          return {};
+        }
+      }
+
+      function saveLocal() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.edits));
+        } catch (e) {
+          toast('Pozor: localStorage je plné (velký obrázek). Použij Publish nebo URL.');
+        }
+        updateBadge();
+        renderEditsList();
+      }
+
+      function pushHistory() {
+        const snap = JSON.stringify(state.edits);
+        if (state.history[state.historyIdx] === snap) return;
+        state.history = state.history.slice(0, state.historyIdx + 1);
+        state.history.push(snap);
+        if (state.history.length > 50) state.history.shift();
+        state.historyIdx = state.history.length - 1;
+        updateHistoryButtons();
+      }
+
+      function updateHistoryButtons() {
+        el('undoBtn').disabled = state.historyIdx <= 0;
+        el('redoBtn').disabled = state.historyIdx >= state.history.length - 1;
+      }
+
+      function undo() {
+        if (state.historyIdx <= 0) return;
+        state.historyIdx--;
+        state.edits = JSON.parse(state.history[state.historyIdx]);
+        saveLocal();
+        reapplyAllEdits();
+        syncInspector();
+        updateHistoryButtons();
+        toast('Vráceno zpět');
+      }
+
+      function redo() {
+        if (state.historyIdx >= state.history.length - 1) return;
+        state.historyIdx++;
+        state.edits = JSON.parse(state.history[state.historyIdx]);
+        saveLocal();
+        reapplyAllEdits();
+        syncInspector();
+        updateHistoryButtons();
+        toast('Obnoveno');
+      }
+
+      function toast(msg) {
+        const t = el('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove('show'), 2600);
+      }
+
+      function updateBadge() {
+        const count = Object.keys(state.edits).length;
+        el('changeCountBadge').textContent = `${count} ${count === 1 ? 'změna' : (count >= 2 && count <= 4 ? 'změny' : 'změn')}`;
+      }
+
+      function getDoc() {
+        try { return frame.contentDocument || frame.contentWindow.document; }
+        catch { return null; }
+      }
+
+      function getUniqueSelector(node) {
+        if (!node || node.nodeType !== 1) return '';
+        if (node.dataset && node.dataset.veId) return `[data-ve-id="${node.dataset.veId}"]`;
+        if (node.id) return `#${CSS.escape(node.id)}`;
+        const doc = getDoc();
+        const parts = [];
+        let cur = node;
+        while (cur && cur.nodeType === 1 && cur !== doc.body && cur !== doc.documentElement) {
+          let sel = cur.tagName.toLowerCase();
+          if (cur.id) {
+            parts.unshift(`#${CSS.escape(cur.id)}`);
+            break;
+          }
+          const parent = cur.parentElement;
+          if (parent) {
+            const siblings = Array.from(parent.children).filter(c => c.tagName === cur.tagName);
+            if (siblings.length > 1) {
+              sel += `:nth-of-type(${siblings.indexOf(cur) + 1})`;
+            }
+          }
+          parts.unshift(sel);
+          cur = parent;
+        }
+        return parts.join(' > ');
+      }
+
+      function ensureEditObj(selector) {
+        if (!state.edits[selector]) {
+          state.edits[selector] = { styles: {}, transform: { x: 0, y: 0, scale: 1, rotate: 0 } };
+        }
+        if (!state.edits[selector].styles) state.edits[selector].styles = {};
+        if (!state.edits[selector].transform) state.edits[selector].transform = { x: 0, y: 0, scale: 1, rotate: 0 };
+        return state.edits[selector];
+      }
+
+      function applyEditToElement(node, edit) {
+        if (!node || !edit) return;
+        if (typeof edit.text === 'string' && node.tagName !== 'IMG') {
+          node.innerText = edit.text;
+        }
+        if (edit.imgSrc && node.tagName === 'IMG') {
+          node.src = edit.imgSrc;
+        }
+        if (typeof edit.imgAlt === 'string' && node.tagName === 'IMG') {
+          node.alt = edit.imgAlt;
+        }
+        if (edit.styles) {
+          for (const [k, v] of Object.entries(edit.styles)) {
+            if (v === '' || v === null || v === undefined) {
+              node.style.removeProperty(k.replace(/[A-Z]/g, m => '-' + m.toLowerCase()));
+            } else {
+              node.style[k] = v;
+            }
+          }
+        }
+        if (edit.transform) {
+          const { x = 0, y = 0, scale = 1, rotate = 0 } = edit.transform;
+          if (x !== 0 || y !== 0 || scale !== 1 || rotate !== 0) {
+            node.style.transform = `translate(${x}px, ${y}px) scale(${scale}) rotate(${rotate}deg)`;
+          } else {
+            node.style.removeProperty('transform');
+          }
+        }
+        if (edit.hidden) {
+          node.style.display = 'none';
+        }
+      }
+
+      function reapplyAllEdits() {
+        const doc = getDoc();
+        if (!doc) return;
+        for (const [sel, edit] of Object.entries(state.edits)) {
+          try {
+            const node = doc.querySelector(sel);
+            if (node) applyEditToElement(node, edit);
+          } catch {}
+        }
+      }
+
+      function injectEditorHelpers() {
+        const doc = getDoc();
+        if (!doc || !doc.head) return;
+
+        // Google fonts inside iframe
+        if (!doc.getElementById('ve-google-fonts')) {
+          const link = doc.createElement('link');
+          link.id = 've-google-fonts';
+          link.rel = 'stylesheet';
+          link.href = GOOGLE_FONTS_URL;
+          doc.head.appendChild(link);
         }
 
-        const rawDays = Array.isArray(data.daily)
-          ? data.daily
-          : Array.isArray(data.days)
-            ? data.days
-            : Array.isArray(data.last14)
-              ? data.last14
-              : [];
+        // Visual outlines & selection styling
+        if (!doc.getElementById('ve-helper-style')) {
+          const st = doc.createElement('style');
+          st.id = 've-helper-style';
+          st.textContent = `
+            .ve-hover { outline: 1.5px dashed #4f7cff !important; outline-offset: 2px !important; cursor: move !important; }
+            .ve-selected { outline: 2px solid #4f7cff !important; outline-offset: 2px !important; box-shadow: 0 0 0 4px rgba(79,124,255,0.22) !important; }
+            [contenteditable="true"].ve-selected { cursor: text !important; outline-color: #22c55e !important; }
+            #ve-resize-handle {
+              position: fixed;
+              width: 14px; height: 14px;
+              background: #4f7cff;
+              border: 2px solid #fff;
+              border-radius: 4px;
+              cursor: nwse-resize;
+              z-index: 2147483647;
+              box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+              display: none;
+            }
+          `;
+          doc.head.appendChild(st);
+        }
 
-        const days = rawDays.slice(-14).map(d => ({
-          date: String(d.date || d.day || ""),
-          count: Number(d.count ?? d.visits ?? 0)
-        }));
+        // Resize handle inside iframe
+        let handle = doc.getElementById('ve-resize-handle');
+        if (!handle) {
+          handle = doc.createElement('div');
+          handle.id = 've-resize-handle';
+          doc.body.appendChild(handle);
+          handle.addEventListener('mousedown', startResize);
+        }
 
-        const sum14 = days.reduce((a, b) => a + b.count, 0);
-        const sum7 = days.slice(-7).reduce((a, b) => a + b.count, 0);
+        // Load existing live visual-edits.json if localStorage is empty
+        if (Object.keys(state.edits).length === 0) {
+          fetch('/visual-edits.json', { cache: 'no-store' })
+            .then(r => (r.ok ? r.json() : null))
+            .then(data => {
+              if (data && data.edits && typeof data.edits === 'object') {
+                state.edits = data.edits;
+                saveLocal();
+                reapplyAllEdits();
+                pushHistory();
+              }
+            })
+            .catch(() => {});
+        } else {
+          reapplyAllEdits();
+        }
 
-        $("#vTotal").textContent = Number(data.total ?? sum14).toLocaleString("cs-CZ");
-        $("#vToday").textContent = Number(data.today ?? (days.at(-1)?.count || 0)).toLocaleString("cs-CZ");
-        $("#vWeek").textContent = Number(data.week ?? sum7).toLocaleString("cs-CZ");
-        $("#v14").textContent = sum14.toLocaleString("cs-CZ");
-        $("#vUpdated").textContent = "Aktualizováno " + new Date().toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit" });
+        // Bind events inside iframe
+        doc.addEventListener('mouseover', onMouseOver, true);
+        doc.addEventListener('mouseout', onMouseOut, true);
+        doc.addEventListener('mousedown', onMouseDown, true);
+        doc.addEventListener('click', onClick, true);
+        doc.addEventListener('dblclick', onDblClick, true);
+        doc.addEventListener('mousemove', onMouseMove, true);
+        doc.addEventListener('mouseup', onMouseUp, true);
+        doc.addEventListener('scroll', updateOverlays, true);
+        frame.contentWindow.addEventListener('resize', updateOverlays);
+        doc.addEventListener('keydown', onKeyDown, true);
 
-        if (!days.length) {
-          chart.innerHTML = "";
-          status.textContent = "Zatím nejsou žádná denní data. Otevři hlavní web, ať se zapíše první návštěva.";
-          status.style.display = "block";
+        pushHistory();
+        updateBadge();
+        renderEditsList();
+      }
+
+      function isEditableTarget(target) {
+        if (!target || target.nodeType !== 1) return false;
+        const doc = getDoc();
+        if (target === doc.body || target === doc.documentElement || target.id === 've-resize-handle') return false;
+        return true;
+      }
+
+      function onMouseOver(e) {
+        if (state.mode !== 'edit' || state.drag || state.resize) return;
+        if (!isEditableTarget(e.target)) return;
+        e.target.classList.add('ve-hover');
+      }
+
+      function onMouseOut(e) {
+        if (e.target && e.target.classList) e.target.classList.remove('ve-hover');
+      }
+
+      function onClick(e) {
+        if (state.mode !== 'edit') return;
+        if (!isEditableTarget(e.target)) return;
+        if (e.target.isContentEditable) return;
+        e.preventDefault();
+        e.stopPropagation();
+        selectElement(e.target);
+      }
+
+      function onDblClick(e) {
+        if (state.mode !== 'edit') return;
+        if (!isEditableTarget(e.target) || e.target.tagName === 'IMG') return;
+        e.preventDefault();
+        e.stopPropagation();
+        selectElement(e.target);
+        enableInlineEdit(e.target);
+      }
+
+      function enableInlineEdit(node) {
+        if (!node || node.tagName === 'IMG') return;
+        node.setAttribute('contenteditable', 'true');
+        node.focus();
+        const finish = () => {
+          node.removeAttribute('contenteditable');
+          node.removeEventListener('blur', finish);
+          const edit = ensureEditObj(state.selectedSelector);
+          edit.text = node.innerText;
+          pushHistory();
+          saveLocal();
+          syncInspector();
+        };
+        node.addEventListener('blur', finish);
+      }
+
+      function onMouseDown(e) {
+        if (state.mode !== 'edit') return;
+        if (e.target.id === 've-resize-handle') return;
+        if (!isEditableTarget(e.target)) return;
+        if (e.target.isContentEditable) return;
+
+        selectElement(e.target);
+        const sel = state.selectedSelector;
+        const edit = ensureEditObj(sel);
+        state.drag = {
+          node: e.target,
+          sel,
+          startX: e.clientX,
+          startY: e.clientY,
+          origX: edit.transform.x || 0,
+          origY: edit.transform.y || 0,
+          moved: false,
+        };
+      }
+
+      function startResize(e) {
+        if (!state.selectedEl || state.mode !== 'edit') return;
+        e.preventDefault();
+        e.stopPropagation();
+        const rect = state.selectedEl.getBoundingClientRect();
+        const computed = frame.contentWindow.getComputedStyle(state.selectedEl);
+        state.resize = {
+          node: state.selectedEl,
+          sel: state.selectedSelector,
+          startX: e.clientX,
+          startY: e.clientY,
+          origW: rect.width,
+          origH: rect.height,
+          origFont: parseFloat(computed.fontSize) || 16,
+          isImg: state.selectedEl.tagName === 'IMG',
+        };
+      }
+
+      function onMouseMove(e) {
+        if (state.drag) {
+          const dx = e.clientX - state.drag.startX;
+          const dy = e.clientY - state.drag.startY;
+          if (Math.abs(dx) > 2 || Math.abs(dy) > 2) state.drag.moved = true;
+          if (!state.drag.moved) return;
+          let nx = state.drag.origX + dx;
+          let ny = state.drag.origY + dy;
+          if (state.snapGrid) {
+            nx = Math.round(nx / 8) * 8;
+            ny = Math.round(ny / 8) * 8;
+          }
+          const edit = ensureEditObj(state.drag.sel);
+          edit.transform.x = Math.round(nx);
+          edit.transform.y = Math.round(ny);
+          applyEditToElement(state.drag.node, edit);
+          updateOverlays();
+          el('posXInput').value = edit.transform.x;
+          el('posYInput').value = edit.transform.y;
+        } else if (state.resize) {
+          const dx = e.clientX - state.resize.startX;
+          const edit = ensureEditObj(state.resize.sel);
+          if (state.resize.isImg) {
+            const newW = Math.max(24, Math.round(state.resize.origW + dx));
+            edit.styles.width = `${newW}px`;
+            edit.styles.height = 'auto';
+          } else {
+            const newFont = Math.max(8, Math.min(180, Math.round(state.resize.origFont + dx * 0.25)));
+            edit.styles.fontSize = `${newFont}px`;
+          }
+          applyEditToElement(state.resize.node, edit);
+          updateOverlays();
+          syncInspector();
+        }
+      }
+
+      function onMouseUp() {
+        if (state.drag) {
+          if (state.drag.moved) {
+            pushHistory();
+            saveLocal();
+          }
+          state.drag = null;
+        }
+        if (state.resize) {
+          pushHistory();
+          saveLocal();
+          state.resize = null;
+        }
+      }
+
+      function onKeyDown(e) {
+        if (e.target && e.target.isContentEditable) return;
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+          e.preventDefault();
+          e.shiftKey ? redo() : undo();
           return;
         }
-
-        const max = Math.max(1, ...days.map(d => d.count));
-        chart.innerHTML = days.map(d => {
-          const pct = d.count > 0 ? Math.max(6, Math.round((d.count / max) * 100)) : 3;
-          const label = d.date.length >= 10 ? `${Number(d.date.slice(8, 10))}.${Number(d.date.slice(5, 7))}.` : d.date;
-          return `
-            <div class="chart-col" title="${esc(d.date)}: ${d.count} návštěv">
-              <span class="chart-val">${d.count}</span>
-              <div class="chart-bar ${d.count === 0 ? "is-zero" : ""}" style="height:${pct}%"></div>
-              <span class="chart-day">${esc(label)}</span>
-            </div>`;
-        }).join("");
-      } catch (err) {
-        chart.innerHTML = "";
-        status.textContent = "Nepodařilo se načíst statistiky (/api/visits): " + (err.message || "chyba připojení");
-        status.style.display = "block";
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+          e.preventDefault();
+          redo();
+          return;
+        }
+        if (!state.selectedEl || state.mode !== 'edit') return;
+        const step = e.shiftKey ? 10 : 1;
+        let moved = false;
+        const edit = ensureEditObj(state.selectedSelector);
+        if (e.key === 'ArrowLeft') { edit.transform.x -= step; moved = true; }
+        if (e.key === 'ArrowRight') { edit.transform.x += step; moved = true; }
+        if (e.key === 'ArrowUp') { edit.transform.y -= step; moved = true; }
+        if (e.key === 'ArrowDown') { edit.transform.y += step; moved = true; }
+        if (moved) {
+          e.preventDefault();
+          applyEditToElement(state.selectedEl, edit);
+          saveLocal();
+          updateOverlays();
+          syncInspector();
+        }
       }
-    }
 
-    function renderAll() {
-      renderGeneral();
-      renderMedia();
-      renderServices();
-      renderMassages();
-      renderPricing();
-      renderGallery();
-      renderFaq();
-      refreshIcons();
-    }
+      function selectElement(node) {
+        const doc = getDoc();
+        if (!doc) return;
+        doc.querySelectorAll('.ve-selected').forEach(el => el.classList.remove('ve-selected'));
+        state.selectedEl = node;
+        state.selectedSelector = getUniqueSelector(node);
+        node.classList.add('ve-selected');
+        updateOverlays();
+        syncInspector();
+      }
 
-    async function publishToGithub() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      const btn = $("#publishBtn");
-      const oldHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.textContent = "Publikuji…";
+      function updateOverlays() {
+        const doc = getDoc();
+        if (!doc) return;
+        const handle = doc.getElementById('ve-resize-handle');
+        if (!state.selectedEl || state.mode !== 'edit') {
+          floatingBar.style.display = 'none';
+          if (handle) handle.style.display = 'none';
+          return;
+        }
+        const rect = state.selectedEl.getBoundingClientRect();
+        const frameRect = frame.getBoundingClientRect();
 
-      try {
-        const res = await fetch("/api/publish", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(state)
-        });
-        const data = await res.json().catch(() => ({}));
+        // Floating toolbar above element
+        floatingBar.style.display = 'flex';
+        el('floatingTag').textContent = state.selectedEl.tagName;
+        const top = Math.max(60, frameRect.top + rect.top - 42);
+        const left = Math.min(window.innerWidth - 520, Math.max(10, frameRect.left + rect.left));
+        floatingBar.style.top = `${top}px`;
+        floatingBar.style.left = `${left}px`;
 
-        if (res.ok) {
-          toast("Publikováno na GitHub! Vercel web do cca 30 sekund aktualizuje.");
+        // Resize handle at bottom-right corner
+        if (handle) {
+          handle.style.display = 'block';
+          handle.style.left = `${rect.right - 7}px`;
+          handle.style.top = `${rect.bottom - 7}px`;
+        }
+      }
+
+      function rgbToHex(rgb) {
+        if (!rgb || rgb === 'transparent' || rgb === 'rgba(0, 0, 0, 0)') return '#ffffff';
+        const m = rgb.match(/\d+/g);
+        if (!m || m.length < 3) return '#000000';
+        return '#' + m.slice(0, 3).map(x => (+x).toString(16).padStart(2, '0')).join('');
+      }
+
+      function syncInspector() {
+        const node = state.selectedEl;
+        if (!node) {
+          el('noSelection').style.display = 'block';
+          el('editorControls').style.display = 'none';
+          return;
+        }
+        el('noSelection').style.display = 'none';
+        el('editorControls').style.display = 'block';
+
+        const isImg = node.tagName === 'IMG';
+        const cs = frame.contentWindow.getComputedStyle(node);
+        const edit = state.edits[state.selectedSelector] || { styles: {}, transform: { x: 0, y: 0, scale: 1, rotate: 0 } };
+        const t = edit.transform || { x: 0, y: 0, scale: 1, rotate: 0 };
+
+        el('selTagLabel').textContent = node.tagName;
+        el('selIdHint').textContent = state.selectedSelector;
+        el('imageSection').style.display = isImg ? 'block' : 'none';
+        el('textSection').style.display = isImg ? 'none' : 'block';
+        el('editTextBtn').style.display = isImg ? 'none' : 'inline-flex';
+
+        if (isImg) {
+          el('imgSrcInput').value = edit.imgSrc || node.getAttribute('src') || '';
+          el('imgAltInput').value = edit.imgAlt ?? node.alt ?? '';
+          el('imgWidthInput').value = parseInt(edit.styles?.width) || '';
+          el('imgHeightInput').value = parseInt(edit.styles?.height) || '';
+          el('imgFitInput').value = edit.styles?.objectFit || '';
         } else {
-          toast(data.error || "Chyba při publikování — zkontroluj proměnné na Vercelu.");
+          el('textContentInput').value = node.innerText || '';
+          const fs = Math.round(parseFloat(cs.fontSize) || 16);
+          el('fontSizeRange').value = Math.min(120, Math.max(8, fs));
+          el('fontSizeNum').value = fs;
+          el('fontSizeVal').textContent = `${fs}px`;
+          el('fontFamilyInput').value = edit.styles?.fontFamily || '';
+          el('fontWeightInput').value = edit.styles?.fontWeight || '';
+          el('lineHeightInput').value = edit.styles?.lineHeight || '';
+          el('letterSpacingInput').value = parseFloat(edit.styles?.letterSpacing) || '';
         }
-      } catch {
-        toast("Nepodařilo se spojit se serverem (/api/publish).");
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = oldHtml;
-        refreshIcons();
+
+        el('colorInput').value = rgbToHex(cs.color);
+        el('bgColorInput').value = rgbToHex(cs.backgroundColor);
+        const rad = parseInt(edit.styles?.borderRadius ?? cs.borderRadius) || 0;
+        el('borderRadiusRange').value = rad;
+        el('radiusVal').textContent = `${rad}px`;
+
+        const op = Math.round((parseFloat(edit.styles?.opacity ?? cs.opacity) || 1) * 100);
+        el('opacityRange').value = op;
+        el('opacityVal').textContent = `${op}%`;
+        el('paddingInput').value = parseInt(edit.styles?.padding) || '';
+        el('shadowInput').value = edit.styles?.boxShadow || '';
+
+        el('posXInput').value = t.x || 0;
+        el('posYInput').value = t.y || 0;
+        el('rotateInput').value = t.rotate || 0;
+        el('scaleRange').value = t.scale ?? 1;
+        el('scaleVal').textContent = `${(t.scale ?? 1).toFixed(2)}×`;
       }
-    }
 
-    $("#logoutBtn").addEventListener("click", async () => {
-      await fetch("/api/logout", { method: "POST" }).catch(() => {});
-      sessionStorage.clear();
-      window.location.href = "/";
-    });
-
-    $("#sideNav").addEventListener("click", e => {
-      const b = e.target.closest(".nav-btn");
-      if (!b) return;
-      $$(".nav-btn").forEach(x => x.classList.toggle("is-active", x === b));
-      $$(".panel").forEach(p => p.classList.toggle("is-active", p.id === `panel-${b.dataset.panel}`));
-      $("#panelTitle").textContent = b.textContent.trim();
-      if (b.dataset.panel === "visits") loadVisits();
-    });
-
-    $("#refreshVisitsBtn").addEventListener("click", () => {
-      loadVisits();
-      toast("Načítám aktuální návštěvnost…");
-    });
-
-    document.addEventListener("input", e => {
-      const t = e.target;
-      if (t.dataset.gen) state[t.dataset.gen] = t.value;
-      if (t.dataset.stat) { const [i, k] = t.dataset.stat.split(":"); state.stats[i][k] = k === "target" ? Number(t.value) : t.value; }
-      if (t.dataset.arr) { const [a, i, k] = t.dataset.arr.split(":"); state[a][i][k] = t.value; }
-      if (t.dataset.pr) { const [i, k] = t.dataset.pr.split(":"); state.pricing[currentPriceCat][i][k] = t.value; }
-      if (t.dataset.url) {
-        const res = getTarget(t.dataset.url);
-        if (res) {
-          res.obj[res.key] = t.value;
-          const img = $(`[data-prev="${t.dataset.url}"]`);
-          if (img) img.src = t.value;
-        }
+      function updateSelectedStyle(prop, value, commit = false) {
+        if (!state.selectedEl) return;
+        const edit = ensureEditObj(state.selectedSelector);
+        edit.styles[prop] = value;
+        applyEditToElement(state.selectedEl, edit);
+        updateOverlays();
+        saveLocal();
+        if (commit) pushHistory();
       }
-      if (t.dataset.crop) {
-        const [prefix, prop] = t.dataset.crop.split(":");
-        const res = getTarget(prefix);
-        if (res) {
-          res.obj[prop] = Number(t.value);
-          const img = $(`[data-prev="${prefix}"]`);
-          if (img) img.style.setProperty(prop === "x" ? "--ox" : prop === "y" ? "--oy" : "--oz", prop === "zoom" ? t.value : `${t.value}%`);
-          if (t.nextElementSibling) t.nextElementSibling.textContent = prop === "zoom" ? `${Number(t.value).toFixed(2)}×` : `${t.value}%`;
-        }
-      }
-    });
 
-    document.addEventListener("change", e => {
-      const t = e.target;
-      if (t.dataset.upload) {
-        const file = t.files?.[0];
-        if (!file) return;
+      function updateSelectedTransform(patch, commit = false) {
+        if (!state.selectedEl) return;
+        const edit = ensureEditObj(state.selectedSelector);
+        Object.assign(edit.transform, patch);
+        applyEditToElement(state.selectedEl, edit);
+        updateOverlays();
+        saveLocal();
+        if (commit) pushHistory();
+      }
+
+      function updateImgFilter() {
+        const b = el('imgBrightness').value;
+        const c = el('imgContrast').value;
+        const bl = el('imgBlur').value;
+        el('brightnessVal').textContent = `${b}%`;
+        el('contrastVal').textContent = `${c}%`;
+        el('blurVal').textContent = `${bl}px`;
+        updateSelectedStyle('filter', `brightness(${b}%) contrast(${c}%) blur(${bl}px)`, false);
+      }
+
+      function compressImageFile(file, callback) {
         const reader = new FileReader();
-        reader.onload = () => {
-          const res = getTarget(t.dataset.upload);
-          if (res) {
-            res.obj[res.key] = reader.result;
-            const img = $(`[data-prev="${t.dataset.upload}"]`);
-            if (img) img.src = reader.result;
-            toast("Fotka nahrána! Uprav ořez a klikni Publikovat na web.");
-          }
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1400;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              const ratio = Math.min(maxDim / w, maxDim / h);
+              w = Math.round(w * ratio);
+              h = Math.round(h * ratio);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            callback(canvas.toDataURL('image/webp', 0.85));
+          };
+          img.src = ev.target.result;
         };
         reader.readAsDataURL(file);
       }
-      if (t.dataset.arr) { const [a, i, k] = t.dataset.arr.split(":"); state[a][i][k] = t.value; }
-    });
 
-    document.addEventListener("click", e => {
-      const d = e.target.closest("[data-del]");
-      if (d) { const [a, i] = d.dataset.del.split(":"); state[a].splice(Number(i), 1); renderAll(); return; }
-      const dp = e.target.closest("[data-del-pr]");
-      if (dp) { state.pricing[currentPriceCat].splice(Number(dp.dataset.delPr), 1); renderPricing(); return; }
-    });
+      function renderEditsList() {
+        const list = el('editsList');
+        const entries = Object.entries(state.edits);
+        if (!entries.length) {
+          list.innerHTML = '<div class="empty-state" style="padding:18px 8px;">Zatím žádné úpravy.</div>';
+          return;
+        }
+        list.innerHTML = '';
+        for (const [sel, edit] of entries) {
+          const item = document.createElement('div');
+          item.className = 'layer-item';
+          const label = edit.hidden ? '🙈 ' : (edit.imgSrc ? '🖼️ ' : '✏️ ');
+          const name = document.createElement('span');
+          name.className = 'layer-item-name';
+          name.textContent = label + (edit.text ? edit.text.slice(0, 24) : sel);
+          name.title = sel;
+          item.appendChild(name);
 
-    $("#addServiceBtn").addEventListener("click", () => { state.services.push({ id: `s-${Date.now()}`, title: "Nová služba", desc: "Popis", meta: "500 Kč", colClass: "bento-col-4", icon: "sparkles", details: [] }); renderServices(); });
-    $("#addMassageBtn").addEventListener("click", () => { state.massages.push({ id: `m-${Date.now()}`, title: "Nová masáž", desc: "Popis", atmosphere: "Klidná", focus: "Celé tělo", duration: "60 min", price: "900 Kč", intensity: 2, intensityLabel: "Střední", image: "", x: 50, y: 50, zoom: 1, details: [] }); renderMassages(); });
-    $("#addPriceBtn").addEventListener("click", () => { state.pricing[currentPriceCat].push({ title: "Nová položka", desc: "Popis", price: "900 Kč", service: "Nová položka" }); renderPricing(); });
-    $("#addGalleryBtn").addEventListener("click", () => { state.gallery.push({ cat: "atmosfera", src: "", cap: "Nová fotka", layout: "", x: 50, y: 50, zoom: 1 }); renderGallery(); });
-    $("#addFaqBtn").addEventListener("click", () => { state.faqs.push({ q: "Nová otázka?", a: "Odpověď…" }); renderFaq(); });
+          const actions = document.createElement('div');
+          if (edit.hidden) {
+            const showBtn = document.createElement('button');
+            showBtn.textContent = 'Zobrazit';
+            showBtn.style.padding = '3px 6px';
+            showBtn.onclick = (e) => {
+              e.stopPropagation();
+              delete edit.hidden;
+              const doc = getDoc();
+              const node = doc?.querySelector(sel);
+              if (node) node.style.removeProperty('display');
+              pushHistory(); saveLocal();
+            };
+            actions.appendChild(showBtn);
+          }
+          const delBtn = document.createElement('button');
+          delBtn.textContent = '×';
+          delBtn.className = 'danger';
+          delBtn.style.padding = '2px 7px';
+          delBtn.onclick = (e) => {
+            e.stopPropagation();
+            delete state.edits[sel];
+            pushHistory(); saveLocal();
+            frame.contentWindow.location.reload();
+          };
+          actions.appendChild(delBtn);
+          item.appendChild(actions);
 
-    $("#pricingCatTabs").addEventListener("click", e => {
-      const b = e.target.closest(".tab-pill");
-      if (!b) return;
-      currentPriceCat = b.dataset.pcat;
-      $$("#pricingCatTabs .tab-pill").forEach(x => x.classList.toggle("is-active", x === b));
-      renderPricing();
-    });
+          item.onclick = () => {
+            const doc = getDoc();
+            const node = doc?.querySelector(sel);
+            if (node) {
+              node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              selectElement(node);
+              switchTab('style');
+            }
+          };
+          list.appendChild(item);
+        }
+      }
 
-    $("#saveLocalBtn").addEventListener("click", saveLocal);
-    $("#publishBtn").addEventListener("click", publishToGithub);
-    $("#downloadJsonBtn").addEventListener("click", () => {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
-      a.download = "site-config.json";
-      a.click();
-    });
-    $("#importJsonInput").addEventListener("change", e => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
+      function switchTab(name) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+        el('tab-style').style.display = name === 'style' ? 'block' : 'none';
+        el('tab-edits').style.display = name === 'edits' ? 'block' : 'none';
+        el('tab-settings').style.display = name === 'settings' ? 'block' : 'none';
+      }
+
+      // --- WIRE UP UI EVENTS ---
+      frame.addEventListener('load', injectEditorHelpers);
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      el('modeEditBtn').onclick = () => {
+        state.mode = 'edit';
+        el('modeEditBtn').classList.add('active');
+        el('modePreviewBtn').classList.remove('active');
+        updateOverlays();
+      };
+      el('modePreviewBtn').onclick = () => {
+        state.mode = 'preview';
+        el('modePreviewBtn').classList.add('active');
+        el('modeEditBtn').classList.remove('active');
+        const doc = getDoc();
+        doc?.querySelectorAll('.ve-selected,.ve-hover').forEach(x => x.classList.remove('ve-selected','ve-hover'));
+        updateOverlays();
+      };
+      el('gridBtn').onclick = () => {
+        state.snapGrid = !state.snapGrid;
+        el('gridBtn').classList.toggle('active', state.snapGrid);
+        toast(state.snapGrid ? 'Mřížka 8 px zapnuta' : 'Mřížka vypnuta');
+      };
+
+      const setDevice = (cls, activeId) => {
+        el('canvasShell').className = 'canvas-shell ' + cls;
+        ['devDesktopBtn','devTabletBtn','devMobileBtn'].forEach(id => el(id).classList.toggle('active', id === activeId));
+        setTimeout(updateOverlays, 250);
+      };
+      el('devDesktopBtn').onclick = () => setDevice('', 'devDesktopBtn');
+      el('devTabletBtn').onclick = () => setDevice('device-tablet', 'devTabletBtn');
+      el('devMobileBtn').onclick = () => setDevice('device-mobile', 'devMobileBtn');
+
+      el('undoBtn').onclick = undo;
+      el('redoBtn').onclick = redo;
+
+      // Floating toolbar
+      el('fbEdit').onclick = () => enableInlineEdit(state.selectedEl);
+      el('fbSizeDown').onclick = () => adjustFont(-2);
+      el('fbSizeUp').onclick = () => adjustFont(2);
+      el('fbHide').onclick = () => el('hideBtn').click();
+
+      function adjustFont(delta) {
+        if (!state.selectedEl || state.selectedEl.tagName === 'IMG') return;
+        const cur = parseFloat(frame.contentWindow.getComputedStyle(state.selectedEl).fontSize) || 16;
+        const next = Math.max(8, Math.min(180, Math.round(cur + delta)));
+        updateSelectedStyle('fontSize', `${next}px`, true);
+        el('fontSizeRange').value = Math.min(120, next);
+        el('fontSizeNum').value = next;
+        el('fontSizeVal').textContent = `${next}px`;
+      }
+
+      // Inspector controls
+      el('editTextBtn').onclick = () => enableInlineEdit(state.selectedEl);
+      el('hideBtn').onclick = () => {
+        if (!state.selectedEl) return;
+        const edit = ensureEditObj(state.selectedSelector);
+        edit.hidden = true;
+        applyEditToElement(state.selectedEl, edit);
+        pushHistory(); saveLocal();
+        state.selectedEl = null;
+        updateOverlays(); syncInspector();
+        toast('Prvek skryt (obnovíš ho v záložce Změny)');
+      };
+      el('duplicateBtn').onclick = () => {
+        if (!state.selectedEl) return;
+        const clone = state.selectedEl.cloneNode(true);
+        clone.classList.remove('ve-selected','ve-hover');
+        state.selectedEl.parentNode.insertBefore(clone, state.selectedEl.nextSibling);
+        toast('Vizuální kopie vytvořena v náhledu');
+      };
+
+      el('textContentInput').addEventListener('input', (e) => {
+        if (!state.selectedEl) return;
+        const edit = ensureEditObj(state.selectedSelector);
+        edit.text = e.target.value;
+        state.selectedEl.innerText = e.target.value;
+        saveLocal();
+      });
+      el('textContentInput').addEventListener('change', pushHistory);
+
+      el('fontFamilyInput').addEventListener('change', (e) => updateSelectedStyle('fontFamily', e.target.value, true));
+      el('fontWeightInput').addEventListener('change', (e) => updateSelectedStyle('fontWeight', e.target.value, true));
+      el('fontMinusBtn').onclick = () => adjustFont(-2);
+      el('fontPlusBtn').onclick = () => adjustFont(2);
+      el('fontSizeRange').addEventListener('input', (e) => {
+        const v = e.target.value;
+        el('fontSizeNum').value = v;
+        el('fontSizeVal').textContent = `${v}px`;
+        updateSelectedStyle('fontSize', `${v}px`, false);
+      });
+      el('fontSizeRange').addEventListener('change', pushHistory);
+      el('fontSizeNum').addEventListener('change', (e) => {
+        const v = Math.max(8, Math.min(200, +e.target.value || 16));
+        el('fontSizeRange').value = Math.min(120, v);
+        el('fontSizeVal').textContent = `${v}px`;
+        updateSelectedStyle('fontSize', `${v}px`, true);
+      });
+
+      el('alignLeftBtn').onclick = () => updateSelectedStyle('textAlign', 'left', true);
+      el('alignCenterBtn').onclick = () => updateSelectedStyle('textAlign', 'center', true);
+      el('alignRightBtn').onclick = () => updateSelectedStyle('textAlign', 'right', true);
+      el('italicBtn').onclick = () => {
+        const cur = state.edits[state.selectedSelector]?.styles?.fontStyle;
+        updateSelectedStyle('fontStyle', cur === 'italic' ? 'normal' : 'italic', true);
+      };
+      el('underlineBtn').onclick = () => {
+        const cur = state.edits[state.selectedSelector]?.styles?.textDecoration;
+        updateSelectedStyle('textDecoration', cur === 'underline' ? 'none' : 'underline', true);
+      };
+
+      el('lineHeightInput').addEventListener('change', (e) => updateSelectedStyle('lineHeight', e.target.value, true));
+      el('letterSpacingInput').addEventListener('change', (e) => updateSelectedStyle('letterSpacing', e.target.value ? `${e.target.value}px` : '', true));
+
+      el('colorInput').addEventListener('input', (e) => updateSelectedStyle('color', e.target.value, false));
+      el('colorInput').addEventListener('change', pushHistory);
+      el('bgColorInput').addEventListener('input', (e) => updateSelectedStyle('backgroundColor', e.target.value, false));
+      el('bgColorInput').addEventListener('change', pushHistory);
+      el('clearBgBtn').onclick = () => updateSelectedStyle('backgroundColor', 'transparent', true);
+
+      el('borderRadiusRange').addEventListener('input', (e) => {
+        el('radiusVal').textContent = `${e.target.value}px`;
+        updateSelectedStyle('borderRadius', `${e.target.value}px`, false);
+      });
+      el('borderRadiusRange').addEventListener('change', pushHistory);
+
+      el('opacityRange').addEventListener('input', (e) => {
+        el('opacityVal').textContent = `${e.target.value}%`;
+        updateSelectedStyle('opacity', (e.target.value / 100).toFixed(2), false);
+      });
+      el('opacityRange').addEventListener('change', pushHistory);
+
+      el('paddingInput').addEventListener('change', (e) => updateSelectedStyle('padding', e.target.value ? `${e.target.value}px` : '', true));
+      el('shadowInput').addEventListener('change', (e) => updateSelectedStyle('boxShadow', e.target.value, true));
+
+      // Image controls
+      const dz = el('imgDropzone');
+      dz.onclick = () => el('imgFileInput').click();
+      dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+      dz.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dz.classList.remove('dragover');
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) {
+          compressImageFile(file, (dataUrl) => {
+            const edit = ensureEditObj(state.selectedSelector);
+            edit.imgSrc = dataUrl;
+            applyEditToElement(state.selectedEl, edit);
+            pushHistory(); saveLocal();
+            toast('Obrázek nahrán a zkomprimován');
+          });
+        }
+      });
+      el('imgFileInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        compressImageFile(file, (dataUrl) => {
+          const edit = ensureEditObj(state.selectedSelector);
+          edit.imgSrc = dataUrl;
+          applyEditToElement(state.selectedEl, edit);
+          pushHistory(); saveLocal();
+          toast('Obrázek změněn');
+        });
+      });
+      el('imgSrcInput').addEventListener('change', (e) => {
+        if (!state.selectedEl) return;
+        const edit = ensureEditObj(state.selectedSelector);
+        edit.imgSrc = e.target.value.trim();
+        applyEditToElement(state.selectedEl, edit);
+        pushHistory(); saveLocal();
+      });
+      el('imgAltInput').addEventListener('change', (e) => {
+        if (!state.selectedEl) return;
+        const edit = ensureEditObj(state.selectedSelector);
+        edit.imgAlt = e.target.value;
+        state.selectedEl.alt = e.target.value;
+        pushHistory(); saveLocal();
+      });
+      el('imgWidthInput').addEventListener('change', (e) => updateSelectedStyle('width', e.target.value ? `${e.target.value}px` : '', true));
+      el('imgHeightInput').addEventListener('change', (e) => updateSelectedStyle('height', e.target.value ? `${e.target.value}px` : '', true));
+      el('imgFitInput').addEventListener('change', (e) => updateSelectedStyle('objectFit', e.target.value, true));
+      el('imgBrightness').addEventListener('input', updateImgFilter);
+      el('imgContrast').addEventListener('input', updateImgFilter);
+      el('imgBlur').addEventListener('input', updateImgFilter);
+
+      // Position controls
+      el('posXInput').addEventListener('change', (e) => updateSelectedTransform({ x: +e.target.value || 0 }, true));
+      el('posYInput').addEventListener('change', (e) => updateSelectedTransform({ y: +e.target.value || 0 }, true));
+      el('rotateInput').addEventListener('change', (e) => updateSelectedTransform({ rotate: +e.target.value || 0 }, true));
+      el('scaleRange').addEventListener('input', (e) => {
+        const s = +e.target.value;
+        el('scaleVal').textContent = `${s.toFixed(2)}×`;
+        updateSelectedTransform({ scale: s }, false);
+      });
+      el('scaleRange').addEventListener('change', pushHistory);
+      el('resetPosBtn').onclick = () => {
+        updateSelectedTransform({ x: 0, y: 0, scale: 1, rotate: 0 }, true);
+        syncInspector();
+      };
+      el('nudgeReset').onclick = () => el('resetPosBtn').click();
+      document.querySelectorAll('[data-nudge]').forEach(btn => {
+        btn.onclick = () => {
+          const [dx, dy] = btn.dataset.nudge.split(',').map(Number);
+          const edit = ensureEditObj(state.selectedSelector);
+          updateSelectedTransform({ x: (edit.transform.x || 0) + dx, y: (edit.transform.y || 0) + dy }, true);
+          syncInspector();
+        };
+      });
+
+      el('resetElBtn').onclick = () => {
+        if (!state.selectedSelector) return;
+        delete state.edits[state.selectedSelector];
+        pushHistory(); saveLocal();
+        frame.contentWindow.location.reload();
+        toast('Prvek vrácen do původního stavu');
+      };
+
+      el('clearAllBtn').onclick = () => {
+        if (!confirm('Opravdu smazat všechny lokální úpravy?')) return;
+        state.edits = {};
+        pushHistory(); saveLocal();
+        frame.contentWindow.location.reload();
+      };
+
+      el('reloadFrameBtn').onclick = () => {
+        frame.src = el('targetUrlInput').value.trim() || '/';
+      };
+
+      // Export / Import JSON
+      el('exportBtn').onclick = () => {
+        const payload = JSON.stringify({ updatedAt: new Date().toISOString(), edits: state.edits }, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'visual-edits.json';
+        a.click();
+        toast('Exportováno visual-edits.json');
+      };
+      el('importBtn').onclick = () => el('importInput').click();
+      el('importInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const parsed = JSON.parse(r.result);
+            state.edits = parsed.edits || parsed;
+            pushHistory(); saveLocal();
+            reapplyAllEdits();
+            toast('Úpravy načteny z JSON');
+          } catch {
+            toast('Neplatný JSON soubor');
+          }
+        };
+        r.readAsText(file);
+      });
+
+      // Publish Modal
+      el('publishBtn').onclick = () => {
+        el('publishStatus').textContent = '';
+        el('publishModal').classList.add('open');
+        el('publishPassword').focus();
+      };
+      el('cancelPublishBtn').onclick = () => el('publishModal').classList.remove('open');
+      el('confirmPublishBtn').onclick = async () => {
+        const password = el('publishPassword').value;
+        const message = el('publishMessage').value.trim() || 'Visual editor update';
+        const endpoint = el('publishEndpointInput').value.trim() || '/api/publish';
+        const status = el('publishStatus');
+
+        if (!password) {
+          status.style.color = '#ff8aa0';
+          status.textContent = 'Zadej admin heslo.';
+          return;
+        }
+
+        el('confirmPublishBtn').disabled = true;
+        status.style.color = '#a8c0ff';
+        status.textContent = 'Odesílám změny na GitHub přes Vercel...';
+
         try {
-          state = { ...structuredClone(DEFAULT_CONFIG), ...JSON.parse(r.result) };
-          renderAll();
-          saveLocal();
-        } catch {
-          toast("Neplatný JSON soubor.");
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              password,
+              message,
+              edits: state.edits,
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || `Chyba HTTP ${res.status}`);
+          status.style.color = '#4ade80';
+          status.textContent = 'Hotovo! Změny jsou uložené, Vercel spouští redeploy.';
+          toast('🚀 Úspěšně publikováno!');
+          setTimeout(() => el('publishModal').classList.remove('open'), 1600);
+        } catch (err) {
+          status.style.color = '#ff8aa0';
+          status.textContent = 'Chyba: ' + err.message;
+        } finally {
+          el('confirmPublishBtn').disabled = false;
         }
       };
-      r.readAsText(f);
-    });
-    $("#clearLocalBtn").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      location.reload();
-    });
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      await loadInitialState();
-      renderAll();
-      loadVisits();
-    });
+    })();
   </script>
 </body>
 </html>
