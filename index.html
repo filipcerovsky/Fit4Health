@@ -23,7 +23,7 @@
   <meta property="og:site_name" content="Fit4Health" />
   <meta property="og:title" content="Fit4Health · Adéla Čeřovská — Fitness, Masáže &amp; Výživa · Prostějov" />
   <meta property="og:description" content="Osobní fitness trénink (500 Kč), sportovní masáž, baňkování, lávové kameny (900 Kč) a stravovací plán na míru (3 000 Kč) v Prostějově. Více než 13 let praxe." />
-  <meta property="og:url" content="https://TVOJE-DOMENA.cz/" />
+  <meta property="og:url" content="https://fit4health.cz/" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&h=630&q=85" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -1121,7 +1121,8 @@
       massages: [],
       pricing: { treninky: [], masaze: [], vyziva: [], balicky: [] },
       gallery: [],
-      faqs: []
+      faqs: [],
+      visualEdits: {}
     };
 
     let SITE_CONFIG = structuredClone(DEFAULT_SITE_CONFIG);
@@ -1153,6 +1154,26 @@
         const local = localStorage.getItem(STORAGE_KEY);
         if (local) SITE_CONFIG = { ...SITE_CONFIG, ...JSON.parse(local) };
       } catch (e) {}
+    }
+
+    function applyVisualEdits() {
+      const edits = SITE_CONFIG.visualEdits;
+      if (!edits || typeof edits !== 'object') return;
+      for (const [selector, data] of Object.entries(edits)) {
+        try {
+          const el = document.querySelector(selector);
+          if (!el || !data) continue;
+          if (data.text !== undefined && el.tagName !== 'IMG') {
+            el.textContent = data.text;
+          }
+          if (data.src !== undefined && el.tagName === 'IMG') {
+            el.src = data.src;
+          }
+          if (data.fontSize) el.style.fontSize = data.fontSize;
+          if (data.color) el.style.color = data.color;
+          if (data.textAlign) el.style.textAlign = data.textAlign;
+        } catch (e) {}
+      }
     }
 
     function applyCrop(el, m) {
@@ -1382,6 +1403,8 @@
     document.addEventListener('DOMContentLoaded', async () => {
       await loadConfig();
       populate(); renderStats(); renderServices(); renderMassages(); renderGallery('all'); renderPricing('treninky'); renderFaq(); renderServiceSelect();
+      applyVisualEdits();
+      setTimeout(applyVisualEdits, 250);
       observeReveals();
       if (window.lucide?.createIcons) window.lucide.createIcons();
 
